@@ -8,10 +8,161 @@ from database import get_db
 from models.beasiswa import Beasiswa
 from routers import auth_router, simulasi_router, mahasiswa_router, admin_router
 
+import os
+from pathlib import Path
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Depends
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
+from database import get_db, Base, engine, SessionLocal
+from models.user import User
+from models.beasiswa import Beasiswa
+from models.riwayat import RiwayatSimulasi
+from services.auth_service import hash_password
+from routers import auth_router, simulasi_router, mahasiswa_router, admin_router
+
+DATA_BEASISWA_DEFAULT = [
+    {
+        "nama": "Beasiswa Djarum Plus",
+        "penyelenggara": "Djarum Foundation",
+        "min_ipk": 3.00,
+        "min_semester": 4,
+        "max_semester": 4,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "kepemimpinan, organisasi, soft skill, karakter, prestasi, aktif, pengembangan perangkat lunak",
+        "nominal_bantuan": "Rp 700.000,-/bulan",
+        "periode": "1 Tahun"
+    },
+    {
+        "nama": "Beasiswa Bank Indonesia (GenBI)",
+        "penyelenggara": "Bank Indonesia",
+        "min_ipk": 3.00,
+        "min_semester": 3,
+        "max_semester": 6,
+        "max_penghasilan_ortu": 5000000,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, peran",
+        "nominal_bantuan": "Rp 1.000.000,-/bulan",
+        "periode": "1 Tahun"
+    },
+    {
+        "nama": "Beasiswa BCA Finance",
+        "penyelenggara": "BCA Finance",
+        "min_ipk": 3.25,
+        "min_semester": 4,
+        "max_semester": 6,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "teknologi, inovasi, fintech, karir, keuangan, pemrograman, sistem",
+        "nominal_bantuan": "Bantuan UKT + Tunjangan",
+        "periode": "1 Tahun"
+    },
+    {
+        "nama": "Beasiswa Karya Salemba Empat (KSE)",
+        "penyelenggara": "Yayasan KSE",
+        "min_ipk": 3.00,
+        "min_semester": 2,
+        "max_semester": 6,
+        "max_penghasilan_ortu": 4000000,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "ekonomi, finansial, perjuangan, keluarga, pendidikan, bantuan",
+        "nominal_bantuan": "Rp 750.000,-/bulan",
+        "periode": "1 Tahun"
+    },
+    {
+        "nama": "Beasiswa Tanoto Foundation",
+        "penyelenggara": "Tanoto Foundation",
+        "min_ipk": 3.00,
+        "min_semester": 1,
+        "max_semester": 2,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "pemimpin, dampak sosial, inovasi, integritas, komitmen, prestasi",
+        "nominal_bantuan": "Tunjangan Bulanan + UKT",
+        "periode": "Selama Studi"
+    },
+    {
+        "nama": "KIP Kuliah (KIPK)",
+        "penyelenggara": "Kemendikbudristek",
+        "min_ipk": 2.75,
+        "min_semester": 1,
+        "max_semester": 6,
+        "max_penghasilan_ortu": 4000000,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "ekonomi, kurang mampu, motivasi belajar, prestasi, keluarga",
+        "nominal_bantuan": "Rp 950.000,-/bulan + UKT",
+        "periode": "Selama Studi"
+    },
+    {
+        "nama": "Beasiswa Unggulan",
+        "penyelenggara": "Kemendikbudristek",
+        "min_ipk": 3.25,
+        "min_semester": 1,
+        "max_semester": 3,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "keywords_esai": "prestasi nasional, inovasi, kontribusi bangsa, akademik",
+        "nominal_bantuan": "Rp 9.000.000,-/semester",
+        "periode": "Selama Studi"
+    }
+]
+
+def seed_database():
+    try:
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            if db.query(User).count() == 0:
+                admin_user = User(
+                    username="admin",
+                    email="admin@polines.ac.id",
+                    password_hash=hash_password("admin123"),
+                    role="admin",
+                    nama_lengkap="Administrator SCHOLARAI",
+                    nim="ADMIN-01",
+                    ipk=4.00,
+                    semester=8,
+                    prodi="Teknik Informatika",
+                    penghasilan_ortu=0
+                )
+                mhs_user = User(
+                    username="3.34.24.0.12",
+                    email="madania@polines.ac.id",
+                    password_hash=hash_password("mhs123"),
+                    role="mahasiswa",
+                    nama_lengkap="Madania Aldanita",
+                    nim="3.34.24.0.12",
+                    ipk=3.45,
+                    semester=4,
+                    prodi="D3 Teknik Informatika",
+                    penghasilan_ortu=3500000
+                )
+                db.add_all([admin_user, mhs_user])
+                db.commit()
+                print("[SCHOLARAI] Akun default admin dan mahasiswa siap.")
+
+            if db.query(Beasiswa).count() == 0:
+                for b in DATA_BEASISWA_DEFAULT:
+                    db.add(Beasiswa(**b))
+                db.commit()
+                print("[SCHOLARAI] Data master 7 beasiswa riil berhasil dimuat.")
+        finally:
+            db.close()
+    except Exception as e:
+        print(f"[SCHOLARAI] Inisialisasi basis data: {e}")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    seed_database()
+    yield
+
 app = FastAPI(
     title="SCHOLARAI — Sistem Simulasi Rekomendasi Beasiswa",
     description="Sistem Rekomendasi Beasiswa Swasta & BUMN Berbasis Hybrid Filtering & Text Similarity",
-    version="2.0.0"
+    version="2.0.0",
+    lifespan=lifespan
 )
 
 # Mount folder static & uploads jika ada

@@ -1,16 +1,58 @@
 import os
+import logging
+from pathlib import Path
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
+from urllib.parse import urlparse, urlunparse
 
+# Memuat konfigurasi .env
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(env_path)
 load_dotenv()
 
-# URL Koneksi MySQL (dibaca dari environment dengan fallback default lokal)
 DATABASE_URL = os.getenv("DATABASE_URL", "mysql+pymysql://root:@localhost/db_simulasi_beasiswa")
+sqlite_fallback_url = f"sqlite:///{Path(__file__).resolve().parent}/scholarai.db"
 
-engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+def get_engine():
+    # Jika menggunakan MySQL, periksa ketersediaan server dan auto-create DB
+    if DATABASE_URL.startswith("mysql"):
+        try:
+            parsed = urlparse(DATABASE_URL)
+            db_name = parsed.path.lstrip("/") or "db_simulasi_beasiswa"
+            server_url = urlunparse((parsed.scheme, parsed.netloc, "", "", "", ""))
+
+            # Ping server MySQL
+            temp_engine = create_engine(
+                server_url,
+                pool_pre_ping=True,
+                connect_args={"connect_timeout": 2}
+            )
+            with temp_engine.connect() as conn:
+                conn.execute(text(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"))
+                conn.commit()
+            temp_engine.dispose()
+
+            # Koneksi ke DB MySQL utama
+            db_engine = create_engine(
+                DATABASE_URL,
+                pool_pre_ping=True,
+                connect_args={"connect_timeout": 3}
+            )
+            with db_engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+            print(f"[SCHOLARAI] Terhubung ke MySQL Database: {db_name}")
+            return db_engine
+        except Exception as e:
+            print(f"[SCHOLARAI] MySQL tidak aktif atau tidak dapat dijangkau ({e}). Beralih otomatis ke SQLite.")
+            return create_engine(sqlite_fallback_url, connect_args={"check_same_thread": False})
+
+    return create_engine(DATABASE_URL)
+
+engine = get_engine()
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def get_db():
     db = SessionLocal()

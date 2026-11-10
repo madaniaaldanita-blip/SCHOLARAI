@@ -36,6 +36,10 @@ uploads/*
 .DS_Store
 Thumbs.db
 
+# SQLite Database lokal
+*.db
+scholarai.db
+
 # Script seed berisiko menghapus tabel database
 seed_real_data.py
 

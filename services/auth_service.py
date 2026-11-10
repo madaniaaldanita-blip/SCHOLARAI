@@ -5,12 +5,17 @@ import base64
 import hmac
 import hashlib
 import secrets
+from pathlib import Path
 from typing import Optional
+from dotenv import load_dotenv
 from fastapi import Request, HTTPException, status, Depends
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from database import get_db
 from models.user import User
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+load_dotenv()
 
 SECRET_KEY_VALUE = os.getenv("SECRET_KEY")
 if not SECRET_KEY_VALUE:
