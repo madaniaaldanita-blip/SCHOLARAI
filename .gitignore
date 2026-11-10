@@ -38,3 +38,6 @@ Thumbs.db
 
 # Script seed berisiko menghapus tabel database
 seed_real_data.py
+
+# Folder kerja Git Worktree lokal
+.worktrees/
