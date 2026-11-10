@@ -1,0 +1,40 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# Environment
+.env.*
+!.env.example
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Cache dan testing
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Data pribadi dan lokal
+data alumni/
+ollama
+
+# Dokumen pribadi / referensi
+*.pdf
+
+# File upload pengguna
+uploads/*
+!uploads/.gitkeep
+
+# Log dan editor
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Script seed berisiko menghapus tabel database
+seed_real_data.py
