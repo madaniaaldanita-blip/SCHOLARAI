@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCHOLARAI — Sistem Rekomendasi Beasiswa Polines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #2284c3;
+      --blue-dark: #166191;
+      --blue-deep: #0d3a5c;
+      --blue-navy: #0a2c46;
+      --yellow: #edc41a;
+      --yellow-light: #ffe27f;
+      --yellow-dark: #d3a30c;
+      --ink: #10222f;
+      --muted: #5b6f80;
+      --line: #e2ecf3;
+      --soft: #f2f7fb;
+      --radius: 18px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background: #fff;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    section { position: relative; }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+    .navbar.scrolled { background: rgba(255,255,255,.96); backdrop-filter: blur(12px); box-shadow: 0 4px 24px rgba(13,58,92,.10); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand .emblem {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: #fff;
+      border: 2px solid rgba(255,255,255,.6);
+      box-shadow: 0 2px 10px rgba(0,0,0,.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand .emblem svg { width: 30px; height: 30px; }
+    .brand .word { line-height: 1.1; }
+    .brand .word .t1 { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+    .brand .word .t1 em { color: var(--yellow); font-style: italic; }
+    .brand .word .t1 b { color: var(--blue); font-weight: 800; }
+    .navbar:not(.scrolled) .brand .word .t1 b { color: #fff; }
+    .brand .word .t2 { font-size: 10px; letter-spacing: 2.5px; color: #33546b; font-weight: 600; text-transform: uppercase; }
+    .navbar:not(.scrolled) .brand .word .t2 { color: rgba(255,255,255,.85); }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a.nlink {
+      font-size: 14px; font-weight: 600;
+      color: rgba(255,255,255,.92);
+      transition: color .25s;
+    }
+    .navbar.scrolled .nav-links a.nlink { color: var(--ink); }
+    .nav-links a.nlink:hover { color: var(--yellow); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 14px; font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all .25s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost-light { color: #fff; border-color: rgba(255,255,255,.55); }
+    .btn-ghost-light:hover { background: rgba(255,255,255,.14); }
+    .navbar.scrolled .btn-ghost-light { color: var(--blue-dark); border-color: var(--blue); }
+    .navbar.scrolled .btn-ghost-light:hover { background: rgba(34,132,195,.08); }
+    .btn-yellow { background: var(--yellow); color: #3d3005; box-shadow: 0 6px 18px rgba(237,196,26,.4); }
+    .btn-yellow:hover { background: var(--yellow-light); transform: translateY(-2px); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .btn-outline-blue { border-color: var(--blue); color: var(--blue-dark); background: #fff; }
+    .btn-outline-blue:hover { background: var(--blue); color: #fff; }
+    .hamburger {
+      display: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.55);
+      background: transparent;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .navbar.scrolled .hamburger { color: var(--ink); border-color: #c9d6e0; }
+    @media (max-width: 940px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .navbar.open { background: #fff; }
+      .navbar.open .brand .word .t1 b { color: var(--blue); }
+      .navbar.open .brand .word .t2 { color: #33546b; }
+      .navbar.open .hamburger { color: var(--ink); border-color: #c9d6e0; }
+      .navbar.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #fff;
+        padding: 24px 28px 28px;
+        box-shadow: 0 20px 30px rgba(13,58,92,.12);
+      }
+      .navbar.open .nav-links a.nlink { color: var(--ink); }
+      .navbar.open .nav-cta { display: flex; position: absolute; top: calc(100% + 150px); left: 28px; }
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 150px 0 70px;
+      background:
+        linear-gradient(rgba(24,110,175,.90), rgba(20,100,160,.88) 50%, rgba(16,88,142,.86)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.16) 1.4px, transparent 1.4px);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(ellipse 90% 80% at 70% 20%, #000 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 640px; height: 640px;
+      border-radius: 50%;
+      right: -180px; top: -160px;
+      border: 90px solid rgba(255,255,255,.05);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 2; }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,.5);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(4px);
+      margin-bottom: 26px;
+    }
+    .badge-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
+    .hero h1 {
+      font-size: clamp(34px, 5.2vw, 60px);
+      font-weight: 800;
+      line-height: 1.14;
+      color: #fff;
+      max-width: 780px;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 .accent { color: var(--yellow); }
+    .hero .lead {
+      margin-top: 22px;
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.75;
+      color: rgba(255,255,255,.92);
+      max-width: 640px;
+      font-weight: 400;
+    }
+    .hero-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 48px;
+      max-width: 860px;
+    }
+    .hero-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: transform .3s ease, background .3s;
+    }
+    .hero-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.2); }
+    .icon-box {
+      width: 58px; height: 58px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 32% 28%, var(--yellow-light), var(--yellow-dark) 75%);
+      box-shadow: 0 8px 20px rgba(211,163,12,.45), inset 0 1px 2px rgba(255,255,255,.6);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-box svg { width: 28px; height: 28px; color: #4a3a06; }
+    .hero-card .hc-text { flex: 1; }
+    .hero-card .hc-text h3 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+    .hero-card .hc-text p { font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,.85); }
+    .hero-card .hc-arrow {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.55);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      transition: .3s;
+    }
+    .hero-card:hover .hc-arrow { background: var(--yellow); border-color: var(--yellow); color: #4a3a06; }
+
+    /* Stats */
+    .stats-panel {
+      margin-top: 56px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 34px 44px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .stat { display: flex; align-items: center; gap: 16px; }
+    .stat + .stat { border-left: 1px solid rgba(255,255,255,.22); padding-left: 30px; }
+    .stat .num {
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 800;
+      color: var(--yellow);
+      letter-spacing: -.5px;
+      white-space: nowrap;
+    }
+    .stat .lbl { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.88); font-weight: 500; }
+    @media (max-width: 820px) {
+      .stats-panel { grid-template-columns: 1fr; padding: 28px; }
+      .stat + .stat { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,.22); padding-top: 22px; }
+      .hero-cards { grid-template-columns: 1fr; }
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 54px; }
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px; font-weight: 800;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(34,132,195,.1);
+      border: 1px solid rgba(34,132,195,.25);
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -.5px; line-height: 1.2; }
+    .sec-head h2 .accent { color: var(--blue); }
+    .sec-head p { margin-top: 14px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+    /* ================= GALERI ================= */
+    .galeri { padding: 100px 0; background: #fff; }
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(13,58,92,.16);
+      min-height: 320px;
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s ease; }
+    .photo-card:hover img { transform: scale(1.05); }
+    .photo-card .chip {
+      position: absolute;
+      top: 18px; left: 18px;
+      background: var(--yellow);
+      color: #3d3005;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    }
+    .photo-card .caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 40px 22px 16px;
+      background: linear-gradient(transparent, rgba(6,28,46,.85));
+      color: rgba(255,255,255,.9);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .galeri-right { display: flex; flex-direction: column; gap: 26px; }
+    .galeri-right .photo-card { flex: 1; min-height: 200px; }
+    @media (max-width: 820px) { .galeri-grid { grid-template-columns: 1fr; } }
+
+    /* ================= TENTANG ================= */
+    .tentang { padding: 100px 0; background: var(--soft); overflow: hidden; }
+    .tentang::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      border: 70px solid rgba(34,132,195,.07);
+      left: -160px; top: -80px;
+      pointer-events: none;
+    }
+    .tentang-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+    }
+    .tentang h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -.5px; margin-bottom: 20px; }
+    .tentang p { color: var(--muted); font-size: 15.5px; line-height: 1.85; margin-bottom: 14px; }
+    .method-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; }
+    .m-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: #fff;
+      border: 1.5px solid rgba(34,132,195,.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .m-chip.y { color: #7a6105; border-color: rgba(237,196,26,.55); }
+    .quote-box {
+      margin-top: 26px;
+      background: #fff;
+      border-left: 5px solid var(--yellow);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      box-shadow: 0 12px 32px rgba(13,58,92,.1);
+      padding: 24px 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .quote-box .qmark {
+      font-family: Georgia, serif;
+      font-size: 60px;
+      line-height: .6;
+      color: var(--yellow);
+      margin-top: 12px;
+    }
+    .quote-box blockquote { font-size: 17px; font-weight: 700; font-style: italic; color: var(--blue-dark); line-height: 1.55; }
+    .tentang-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(13,58,92,.22);
+      position: relative;
+      transform: rotate(1.5deg);
+      transition: transform .5s ease;
+    }
+    .tentang-img:hover { transform: rotate(0deg); }
+    .tentang-img img { width: 100%; height: 440px; object-fit: cover; }
+    .tentang-img .float-badge {
+      position: absolute;
+      bottom: 22px; left: -22px;
+      background: var(--yellow);
+      color: #3d3005;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 12px 28px rgba(211,163,12,.45);
+      display: flex; align-items: center; gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .tentang-grid { grid-template-columns: 1fr; gap: 44px; }
+      .tentang-img img { height: 320px; }
+    }
+
+    /* ================= JOIN ================= */
+    .join { padding: 100px 0; background: #fff; }
+    .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .join-card {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 38px 36px;
+      background: #fff;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+    }
+    .join-card:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(13,58,92,.13); border-color: var(--blue); }
+    .join-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+    .join-icon svg { width: 30px; height: 30px; }
+    .join-icon.blue { background: rgba(34,132,195,.12); color: var(--blue-dark); }
+    .join-icon.yellow { background: rgba(237,196,26,.18); color: var(--yellow-dark); }
+    .join-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+    .join-card > p { color: var(--muted); font-size: 14.5px; line-height: 1.7; margin-bottom: 20px; }
+    .join-card ul { list-style: none; margin-bottom: 28px; }
+    .join-card li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 600; color: var(--ink);
+      padding: 8px 0;
+    }
+    .join-card li .ck {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(34,132,195,.12);
+      color: var(--blue-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 820px) { .join-grid { grid-template-columns: 1fr; } }
+
+    /* ================= FAQ ================= */
+    .faq { padding: 100px 0; background: var(--soft); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .faq-item.open { border-color: var(--blue); box-shadow: 0 14px 34px rgba(13,58,92,.1); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 20px 24px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .faq-q .chev {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue-dark);
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: transform .35s, background .3s, color .3s, border-color .3s;
+    }
+    .faq-item.open .chev { transform: rotate(180deg); background: var(--blue); border-color: var(--blue); color: #fff; }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .faq-a-inner { padding: 0 24px 22px; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+    .faq-a-inner ul { margin: 8px 0 0 18px; }
+    .faq-a-inner li { margin-bottom: 6px; }
+    .faq-a-inner strong { color: var(--ink); }
+
+    /* ================= CTA ================= */
+    .cta {
+      padding: 90px 0;
+      background:
+        linear-gradient(rgba(15,74,116,.92), rgba(11,58,92,.94)),
+        url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1800&q=80') center/cover fixed;
+      text-align: center;
+    }
+    .cta h2 { color: #fff; font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -.5px; margin-bottom: 16px; }
+    .cta h2 .accent { color: var(--yellow); }
+    .cta p { color: rgba(255,255,255,.85); font-size: 16px; margin-bottom: 34px; }
+    .cta .actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ================= FOOTER ================= */
+    footer { background: var(--blue-navy); color: rgba(255,255,255,.82); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 60px;
+      padding: 70px 0 54px;
+    }
+    .footer-brand .brand .word .t1 b { color: #fff; }
+    .footer-brand .brand .word .t2 { color: rgba(255,255,255,.7); }
+    .footer-brand .brand .emblem { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); box-shadow: none; }
+    .footer-brand p { margin-top: 20px; font-size: 14px; line-height: 1.8; max-width: 420px; color: rgba(255,255,255,.72); }
+    .footer-news h4 { color: #fff; font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+    .footer-news p { font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,.72); margin-bottom: 20px; }
+    .news-form { display: flex; gap: 10px; }
+    .news-form input {
+      flex: 1;
+      background: rgba(255,255,255,.1);
+      border: 1.5px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      padding: 13px 22px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .3s, background .3s;
+      min-width: 0;
+    }
+    .news-form input::placeholder { color: rgba(255,255,255,.5); }
+    .news-form input:focus { border-color: var(--yellow); background: rgba(255,255,255,.14); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.14);
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(255,255,255,.6);
+    }
+    .footer-bottom b { color: rgba(255,255,255,.85); font-weight: 600; }
+    @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#beranda" class="brand">
+        <span class="emblem">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="4" width="40" height="40" rx="10" stroke="#2284c3" stroke-width="2.5"/>
+            <path d="M24 12 L36 18 L24 24 L12 18 Z" fill="#2284c3"/>
+            <path d="M17 21 V29 C17 32 20 34 24 34 C28 34 31 32 31 29 V21" stroke="#edc41a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M36 18 V26" stroke="#2284c3" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="36" cy="28" r="1.8" fill="#edc41a"/>
+          </svg>
+        </span>
+        <span class="word">
+          <span class="t1">SCHOLAR<em>AI</em></span><br>
+          <span class="t2">Politeknik Negeri Semarang</span>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#beranda" class="nlink">Beranda</a>
+        <a href="#beasiswa" class="nlink">Beasiswa</a>
+        <a href="#tentang" class="nlink">Cara Kerja</a>
+        <a href="#faq" class="nlink">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#tentang" class="btn btn-ghost-light">Tentang</a>
+        <a href="/app" class="btn btn-yellow">Coba Simulasi</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="beranda">
+    <div class="container">
+      <div class="badge-pill reveal"><span class="dot"></span> SISTEM REKOMENDASI BEASISWA</div>
+      <h1 class="reveal">Temukan beasiswa yang paling <span class="accent">cocok dengan profilmu</span></h1>
+      <p class="lead reveal">SCHOLARAI merekomendasikan beasiswa untuk mahasiswa Polines menggunakan metode Hybrid Filtering — menggabungkan kriteria akademik dan analisis kemiripan esai berbasis AI.</p>
+
+      <div class="hero-cards">
+        <a href="/app" class="hero-card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/>
+            </svg>
+          </span>
+          <span class="hc-text">
+            <h3>Coba Simulasi</h3>
+            <p>Isi profil &amp; draf esaimu, dapatkan rekomendasi beserta skor kelayakan.</p>
+          </span>
+          <span class="hc-arrow">→</span>
+        </a>
+        <a href="#beasiswa" class="hero-card reveal">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <span class="hc-text">
+            <h3>Jelajahi Beasiswa</h3>
+            <p>Lihat katalog beasiswa mitra yang tersedia untuk mahasiswa Polines.</p>
+          </span>
+          <span class="hc-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="stats-panel reveal">
+        <div class="stat">
+          <span class="num" data-target="7" data-suffix="+">0</span>
+          <span class="lbl">Program Beasiswa Mitra</span>
+        </div>
+        <div class="stat">
+          <span class="num" data-target="60" data-suffix="%">0</span>
+          <span class="lbl">Bobot Rule-Based Filtering (Kriteria)</span>
+        </div>
+        <div class="stat">
+          <span class="num" data-target="40" data-suffix="%">0</span>
+          <span class="lbl">Bobot Content-Based Similarity (Esai)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= GALERI / KATALOG ================= -->
+  <section class="galeri" id="beasiswa">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Katalog Beasiswa</span>
+        <h2>Beasiswa mitra yang <span class="accent">masuk sistem rekomendasi</span></h2>
+        <p>SCHOLARAI memuat data beasiswa riil di lingkungan Politeknik Negeri Semarang — dari beasiswa pemerintah hingga program yayasan dan perusahaan.</p>
+      </div>
+      <div class="galeri-grid">
+        <div class="photo-card reveal">
+          <span class="chip">Djarum Plus</span>
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Mahasiswa belajar bersama">
+          <span class="caption">Beasiswa prestasi dari Djarum Foundation untuk mahasiswa aktif semester 3–7</span>
+        </div>
+        <div class="galeri-right reveal">
+          <div class="photo-card">
+            <span class="chip">KIP-Kuliah</span>
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Suasana kelas mahasiswa">
+            <span class="caption">Kartu Indonesia Pintar Kuliah — beasiswa pemerintah bagi mahasiswa berprestasi</span>
+          </div>
+          <div class="photo-card">
+            <span class="chip">Beasiswa Unggulan</span>
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Wisuda mahasiswa">
+            <span class="caption">Program Kemendikdasmen untuk mahasiswa dengan IPK minimal 3,25</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TENTANG ================= -->
+  <section class="tentang" id="tentang">
+    <div class="container tentang-grid">
+      <div class="reveal">
+        <span class="sec-tag">Cara Kerja</span>
+        <h2>Apa itu SCHOLARAI?</h2>
+        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa Polines. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria terstruktur dari basis data (IPK, semester, program studi, penghasilan orang tua) dan kemiripan draf esai terhadap karakteristik beasiswa.</p>
+        <div class="method-chips">
+          <span class="m-chip">Rule-Based Filtering</span>
+          <span class="m-chip">TF-IDF Sastrawi</span>
+          <span class="m-chip">Cosine Similarity</span>
+          <span class="m-chip y">AI Feedback — Qwen 2.5</span>
+        </div>
+        <div class="quote-box">
+          <span class="qmark">“</span>
+          <blockquote>Rekomendasi tepat sasaran, esai semakin matang.</blockquote>
+        </div>
+      </div>
+      <div class="tentang-img reveal">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" alt="Ilustrasi teknologi dan presentasi">
+        <span class="float-badge">★ Skor Hybrid + Evaluasi AI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOIN ================= -->
+  <section class="join" id="mulai">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>Mulai gunakan <span class="accent">SCHOLARAI</span></h2>
+        <p>Dua cara mudah untuk memanfaatkan sistem rekomendasi beasiswa ini.</p>
+      </div>
+      <div class="join-grid">
+        <div class="join-card reveal">
+          <span class="join-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/>
+            </svg>
+          </span>
+          <h3>Untuk Mahasiswa</h3>
+          <p>Isi profil akademik dan draf esai motivasimu, lalu sistem menghitung skor kelayakan setiap beasiswa secara otomatis.</p>
+          <ul>
+            <li><span class="ck">✓</span> Simulasi rekomendasi gratis</li>
+            <li><span class="ck">✓</span> Evaluasi &amp; saran perbaikan esai oleh AI</li>
+            <li><span class="ck">✓</span> Peringkat beasiswa paling sesuai profil</li>
+          </ul>
+          <a href="/app" class="btn btn-outline-blue">Coba Simulasi →</a>
+        </div>
+        <div class="join-card reveal">
+          <span class="join-icon yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>
+            </svg>
+          </span>
+          <h3>Untuk Pengelola / Admin</h3>
+          <p>Kelola katalog beasiswa dan basis data kriteria melalui dashboard, serta pantau hasil simulasi rekomendasi mahasiswa.</p>
+          <ul>
+            <li><span class="ck">✓</span> Katalog 7+ program beasiswa mitra</li>
+            <li><span class="ck">✓</span> Basis data kriteria terstruktur (MySQL)</li>
+            <li><span class="ck">✓</span> API dokumentasi lengkap (Swagger)</li>
+          </ul>
+          <a href="/docs" class="btn btn-blue">Buka Dokumentasi →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">FAQ</span>
+        <h2>Pertanyaan yang <span class="accent">sering ditanyakan</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q">Bagaimana cara kerja rekomendasi SCHOLARAI?
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Sistem menggunakan <strong>Hybrid Filtering</strong> dengan dua komponen:
+            <ul>
+              <li><strong>Rule-Based Filtering (60%)</strong> — verifikasi IPK, semester, program studi, dan penghasilan orang tua dari basis data.</li>
+              <li><strong>Content-Based Similarity (40%)</strong> — analisis kemiripan draf esai terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
+            </ul>
+          </div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">Apa saja beasiswa yang tersedia di katalog?
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Katalog memuat beasiswa riil di lingkungan Polines, antara lain:
+            <ul>
+              <li>Djarum Plus</li>
+              <li>Generasi Baru Indonesia (GenBI)</li>
+              <li>BCA Finance</li>
+              <li>Karya Salemba Empat (KSE)</li>
+              <li>Tanoto Foundation</li>
+              <li>KIP-Kuliah</li>
+              <li>Beasiswa Unggulan</li>
+            </ul>
+          </div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">Apakah evaluasi esai benar-benar menggunakan AI?
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Ya. Setelah skor hybrid dihitung, sistem mengirimkan esai ke model LLM lokal <strong>Ollama (Qwen 2.5)</strong> untuk menghasilkan umpan balik kualitatif dan saran perbaikan. Jika Ollama sedang tidak aktif, rekomendasi skor tetap berjalan dan bagian evaluasi AI menampilkan status offline.
+          </div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">Apakah saya perlu membuat akun untuk mencoba?
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Tidak. Simulasi rekomendasi dapat langsung dicoba melalui halaman simulasi — cukup isi data profil dan draf esai, lalu sistem langsung menampilkan hasil rekomendasi.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta">
+    <div class="container reveal">
+      <h2>Siap menemukan beasiswa <span class="accent">yang paling cocok untukmu?</span></h2>
+      <p>Jalankan simulasi pertama dan lihat peringkat beasiswa sesuai profil akademikmu.</p>
+      <div class="actions">
+        <a href="/app" class="btn btn-yellow">Coba Simulasi →</a>
+        <a href="#beasiswa" class="btn btn-ghost-light">Lihat Katalog Beasiswa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#beranda" class="brand">
+            <span class="emblem">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="4" y="4" width="40" height="40" rx="10" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M24 12 L36 18 L24 24 L12 18 Z" fill="#ffffff"/>
+                <path d="M17 21 V29 C17 32 20 34 24 34 C28 34 31 32 31 29 V21" stroke="#edc41a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M36 18 V26" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="36" cy="28" r="1.8" fill="#edc41a"/>
+              </svg>
+            </span>
+            <span class="word">
+              <span class="t1">SCHOLAR<em>AI</em></span><br>
+              <span class="t2">Politeknik Negeri Semarang</span>
+            </span>
+          </a>
+          <p>Sistem rekomendasi beasiswa berbasis Hybrid Filtering untuk mahasiswa Politeknik Negeri Semarang — kriteria akademik terukur, esai dianalisis AI.</p>
+        </div>
+        <div class="footer-news">
+          <h4>Mulai dari Sini</h4>
+          <p>Isi profil akademik dan temukan beasiswa yang paling sesuai dengan kebutuhanmu.</p>
+          <a href="/app" class="btn btn-yellow">Mulai Simulasi →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <b>SCHOLARAI</b>. Sistem Simulasi Rekomendasi Beasiswa Polines.</span>
+        <span>Politeknik Negeri Semarang — Tugas Akhir</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    document.getElementById('hamburger').addEventListener('click', () => navbar.classList.toggle('open'));
+    document.querySelectorAll('#navLinks a').forEach(a =>
+      a.addEventListener('click', () => navbar.classList.remove('open'))
+    );
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 5) * 0.07 + 's';
+      observer.observe(el);
+    });
+
+    // Animated counters
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { animateCounter(e.target); statObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.stat .num').forEach(el => statObserver.observe(el));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      const q = item.querySelector('.faq-q');
+      const a = item.querySelector('.faq-a');
+      q.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach((o) => {
+          o.classList.remove('open');
+          o.querySelector('.faq-a').style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          a.style.maxHeight = a.scrollHeight + 'px';
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>

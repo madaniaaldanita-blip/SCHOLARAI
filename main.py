@@ -180,8 +180,13 @@ app.include_router(simulasi_router)
 app.include_router(mahasiswa_router)
 app.include_router(admin_router)
 
-# Halaman Utama (SPA / Antarmuka Web)
+# Landing page publik
 @app.get("/")
+def landing():
+    return FileResponse(Path(__file__).with_name("landing.html"))
+
+# Antarmuka simulasi beasiswa
+@app.get("/app")
 def index():
     return FileResponse(Path(__file__).with_name("index.html"))
 
