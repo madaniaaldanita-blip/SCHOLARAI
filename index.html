@@ -70,7 +70,7 @@
           <i class="fa-solid fa-calculator mr-1.5"></i> Simulasi Rekomendasi
         </button>
         <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="tab-btn px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition">
-          <i class="fa-solid fa-book-bookmark mr-1.5"></i> Katalog Beasiswa
+          <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Cari Beasiswa
         </button>
         <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="tab-btn px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition">
           <i class="fa-solid fa-code-compare mr-1.5"></i> Komparasi
@@ -118,7 +118,7 @@
     <!-- Mobile Navigation Sub-bar -->
     <div class="flex lg:hidden overflow-x-auto px-4 py-2.5 bg-slate-100 border-t border-slate-200 gap-2 text-xs font-medium">
       <button onclick="switchTab('simulasi')" id="tab-btn-m-simulasi" class="tab-btn-m px-3 py-1.5 rounded-full bg-[#002D62] text-white shrink-0">Simulasi</button>
-      <button onclick="switchTab('katalog')" id="tab-btn-m-katalog" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">Katalog</button>
+      <button onclick="switchTab('katalog')" id="tab-btn-m-katalog" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">Cari Beasiswa</button>
       <button onclick="switchTab('komparasi')" id="tab-btn-m-komparasi" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">Komparasi</button>
       <button onclick="switchTab('tfidf')" id="tab-btn-m-tfidf" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">TF-IDF</button>
       <!-- Mobile Admin Tab: Tersembunyi default -->
@@ -309,6 +309,14 @@
                   "Esai menunjukkan kekuatan luar biasa pada pengalaman memimpin himpunan mahasiswa dan inisiatif pengembangan software web. Saran perbaikan: tambahkan dampak konkret dari kegiatan pelatihan tersebut agar lebih selaras dengan visi Beasiswa Djarum Plus."
                 </p>
               </div>
+
+              <!-- Tombol Cek Ketentuan & Website Resmi -->
+              <div class="pt-2">
+                <button id="btnTopDetailBeasiswa" onclick="openTopBeasiswaDetail()" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Lihat Syarat Lengkap & Kunjungi Website Resmi Pendaftaran</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -328,27 +336,106 @@
       </div>
     </div>
 
-    <!-- ================= TAB 2: KATALOG BEASISWA ================= -->
+    <!-- ================= TAB 2: CARI BEASISWA (SatuBeasiswa Style) ================= -->
     <div id="tab-content-katalog" class="tab-content hidden space-y-6">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <!-- Search Header & Title -->
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
-          <h2 class="font-serif-luxury text-2xl font-bold text-slate-900">Katalog Lengkap Beasiswa Polines</h2>
-          <p class="text-xs text-slate-500">Daftar program beasiswa terintegrasi dalam basis data MySQL db_simulasi_beasiswa</p>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#002D62] border border-blue-200 mb-2">
+            <i class="fa-solid fa-graduation-cap"></i> Portal Eksplorasi Beasiswa
+          </div>
+          <h2 class="font-serif-luxury text-3xl font-bold text-slate-900">Cari & Eksplorasi Beasiswa</h2>
+          <p class="text-xs text-slate-500">Temukan ribuan peluang beasiswa terverifikasi, saring sesuai status pendaftaran dan tenggat terdekat.</p>
         </div>
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <input type="text" id="katalogSearch" oninput="filterKatalog()" placeholder="Cari nama atau penyelenggara..."
-            class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#002D62] outline-none w-full sm:w-64">
+
+        <!-- Search Bar Input -->
+        <div class="w-full lg:w-96 relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+          <input type="text" id="katalogSearch" oninput="applyAllFilters()" placeholder="Cari nama beasiswa, instansi, atau program..."
+            class="pl-9 pr-4 py-2.5 rounded-2xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#002D62] outline-none w-full bg-white shadow-sm">
         </div>
       </div>
 
-      <!-- Category Filter Chips -->
-      <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="setKatalogCategory('all')" id="cat-chip-all" class="cat-chip px-3.5 py-1.5 rounded-full bg-[#002D62] text-white font-semibold">Semua Beasiswa</button>
-        <button onclick="setKatalogCategory('prestasi')" id="cat-chip-prestasi" class="cat-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Beasiswa Prestasi & Swasta</button>
-        <button onclick="setKatalogCategory('afirmasi')" id="cat-chip-afirmasi" class="cat-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">Beasiswa Afirmasi / Bantuan</button>
+      <!-- SatuBeasiswa Filter & Sorting Panel -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
+            <i class="fa-solid fa-filter text-[#002D62]"></i>
+            <span>Filter & Kriteria Pencarian</span>
+            <span id="filterActiveBadge" class="ml-2 text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium">Semua Ditampilkan</span>
+          </div>
+          
+          <!-- Sorting Control (Urutkan Berdasarkan) -->
+          <div class="flex items-center gap-2 text-xs w-full md:w-auto">
+            <label class="text-slate-500 font-semibold whitespace-nowrap"><i class="fa-solid fa-arrow-down-short-wide text-[#002D62] mr-1"></i> Urutkan:</label>
+            <select id="katalogSort" onchange="applyAllFilters()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50 font-medium text-slate-800 focus:ring-2 focus:ring-[#002D62] outline-none w-full md:w-auto cursor-pointer">
+              <option value="default" selected>Rekomendasi / Paling Sesuai</option>
+              <option value="terbaru">Program Terbaru</option>
+              <option value="ipk_terendah">IPK Min. Paling Fleksibel</option>
+              <option value="nama_asc">Nama Beasiswa (A - Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <!-- Filter 1: Status Pendaftaran (statuses) -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Status Pendaftaran</label>
+            <select id="filterStatus" onchange="applyAllFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-800 focus:ring-2 focus:ring-[#002D62] outline-none cursor-pointer">
+              <option value="all">Semua Status</option>
+              <option value="Dibuka" selected>🟢 Sedang Dibuka (Aktif)</option>
+              <option value="Belum Dimulai">🟡 Belum Dimulai (Segera)</option>
+              <option value="Selesai">🔴 Selesai (Ditutup)</option>
+            </select>
+          </div>
+
+          <!-- Filter 2: Skema Pendanaan -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Skema Pendanaan</label>
+            <select id="filterSkema" onchange="applyAllFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-800 focus:ring-2 focus:ring-[#002D62] outline-none cursor-pointer">
+              <option value="all">Semua Skema</option>
+              <option value="full">Pendanaan Penuh (Full Covered)</option>
+              <option value="partial">Pendanaan Sebagian / Biaya Hidup</option>
+            </select>
+          </div>
+
+          <!-- Filter 3: Jenjang & Prodi -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Jenjang Pendidikan</label>
+            <select id="filterJenjang" onchange="applyAllFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-800 focus:ring-2 focus:ring-[#002D62] outline-none cursor-pointer">
+              <option value="all">D3 / D4 / S1 (Semua Jenjang)</option>
+              <option value="D3">Diploma 3 (D3)</option>
+              <option value="D4">Sarjana Terapan (D4)</option>
+            </select>
+          </div>
+
+          <!-- Filter 4: Kategori Beasiswa -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kategori Program</label>
+            <select id="filterKategori" onchange="applyAllFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-800 focus:ring-2 focus:ring-[#002D62] outline-none cursor-pointer">
+              <option value="all">Semua Kategori</option>
+              <option value="prestasi">Prestasi & Kepemimpinan</option>
+              <option value="afirmasi">Afirmasi / Keringanan UKT</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Filter Tags -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 text-xs">
+          <span class="text-[11px] font-semibold text-slate-400">Pilihan Cepat:</span>
+          <button onclick="setQuickStatus('Dibuka')" id="quick-tag-dibuka" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#002D62] text-white transition">Sedang Dibuka</button>
+          <button onclick="setQuickCategory('prestasi')" id="quick-tag-prestasi" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Prestasi & Swasta</button>
+          <button onclick="setQuickCategory('afirmasi')" id="quick-tag-afirmasi" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Bantuan KIP/Afirmasi</button>
+          <button onclick="resetAllFilters()" class="text-rose-600 hover:underline text-xs ml-auto font-semibold"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Filter</button>
+        </div>
       </div>
 
-      <!-- Catalog Cards Grid -->
+      <!-- Result Counter -->
+      <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+        <div>Menampilkan <strong id="katalogResultCount" class="text-slate-900 font-bold">7</strong> program beasiswa yang sesuai</div>
+      </div>
+
+      <!-- Catalog Cards Grid (SatuBeasiswa Card Layout) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="katalogGrid">
         <!-- Dynamically rendered -->
       </div>
@@ -584,6 +671,82 @@
 
   <!-- ================= MODALS ================= -->
 
+  <!-- Modal 0: Detail & Ketentuan Resmi Beasiswa (Landing Page Popup) -->
+  <div id="beasiswaDetailModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200" id="detailModalCategory">
+            Kategori
+          </div>
+          <h3 class="font-serif-luxury text-2xl font-bold text-slate-900" id="detailModalTitle">Nama Beasiswa</h3>
+          <p class="text-xs text-slate-500" id="detailModalProvider">Penyelenggara Resmi</p>
+        </div>
+        <button onclick="closeBeasiswaDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">&times;</button>
+      </div>
+
+      <!-- Overview Benefit -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+          <span class="block text-[10px] text-slate-400 uppercase font-semibold">Min. IPK</span>
+          <strong class="text-sm font-bold text-slate-900" id="detailModalIpk">3.00</strong>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+          <span class="block text-[10px] text-slate-400 uppercase font-semibold">Target Semester</span>
+          <strong class="text-sm font-bold text-slate-900" id="detailModalSemester">Smt 4</strong>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+          <span class="block text-[10px] text-slate-400 uppercase font-semibold">Batas Gaji Ortu</span>
+          <strong class="text-sm font-bold text-slate-900" id="detailModalGaji">Tidak Dibatasi</strong>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+          <span class="block text-[10px] text-slate-400 uppercase font-semibold">Bantuan Dana</span>
+          <strong class="text-sm font-bold text-[#002D62]" id="detailModalNominal">Rp 750.000/bln</strong>
+        </div>
+      </div>
+
+      <!-- Deskripsi & Kualifikasi Resmi -->
+      <div class="space-y-4 text-xs text-slate-700">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-info text-[#002D62]"></i> Deskripsi & Benefit Program
+          </h4>
+          <p class="text-xs leading-relaxed text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-100" id="detailModalDesc">
+            Deskripsi beasiswa.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-list-check text-[#002D62]"></i> Dokumen & Syarat Pendaftaran Resmi
+          </h4>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-100" id="detailModalSyaratList">
+            <!-- Populated via JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Aksi Tombol -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+        <a id="detailModalWebBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Kunjungi Website Resmi Pendaftaran</span>
+        </a>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="closeBeasiswaDetailModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+            Tutup
+          </button>
+          <button id="detailModalSimulasiBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#002D62] hover:bg-[#001F44] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition">
+            <i class="fa-solid fa-calculator text-[10px]"></i>
+            <span>Simulasikan Profil Ini</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal 1: Autentikasi / Login Modal (Clean Unified Form, No Admin/User choice buttons) -->
   <div id="authModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 border border-slate-200 relative">
@@ -636,25 +799,7 @@
         </button>
       </form>
 
-      <!-- Informasi Password Akun (User & Admin) -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2 text-xs">
-        <div class="flex items-center gap-1.5 text-slate-700 font-bold text-[10px] uppercase tracking-wider">
-          <i class="fa-solid fa-circle-info text-[#002D62]"></i>
-          <span>Kredensial Akun Terdaftar</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <div class="bg-white p-2.5 rounded-xl border border-slate-200">
-            <div class="font-bold text-slate-800 text-[11px] mb-0.5">👤 Mahasiswa</div>
-            <div class="text-slate-500 text-[10px]">NIM: <span class="font-mono text-slate-700 font-bold">3.34.24.0.12</span></div>
-            <div class="text-slate-500 text-[10px]">Pass: <span class="font-mono text-[#002D62] font-bold">mhs123</span></div>
-          </div>
-          <div class="bg-white p-2.5 rounded-xl border border-slate-200">
-            <div class="font-bold text-slate-800 text-[11px] mb-0.5">🛡️ Administrator</div>
-            <div class="text-slate-500 text-[10px]">User: <span class="font-mono text-slate-700 font-bold">admin</span></div>
-            <div class="text-slate-500 text-[10px]">Pass: <span class="font-mono text-[#002D62] font-bold">admin123</span></div>
-          </div>
-        </div>
-      </div>
+
     </div>
   </div>
 
@@ -1230,6 +1375,9 @@
         const badgeColor = item.status === 'Sangat Direkomendasikan' ? 'bg-emerald-100 text-emerald-800' : (isLolos ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
         const icon = isLolos ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-500';
 
+        const matchedBsw = beasiswaData.find(b => b.nama.toLowerCase().includes(item.nama.toLowerCase()) || item.nama.toLowerCase().includes(b.nama.toLowerCase()));
+        const bswId = matchedBsw ? matchedBsw.id : 1;
+
         const row = `
           <div class="p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#002D62]/40 transition flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
@@ -1242,6 +1390,12 @@
                   </span>
                 </div>
                 <p class="text-[11px] text-slate-500 mt-0.5">${item.penyelenggara} • ${item.nominal} • ${item.periode}</p>
+                <div class="mt-1.5">
+                  <button onclick="openBeasiswaDetailModal(${bswId})" class="text-[11px] text-[#002D62] hover:text-[#001733] font-bold flex items-center gap-1">
+                    <span>Lihat Syarat & Tautan Resmi</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </button>
+                </div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -1255,54 +1409,281 @@
     }
 
     // ================= KATALOG BEASISWA =================
-    function renderKatalog(filterText = "", category = "all") {
+    // SatuBeasiswa Comprehensive Filter & Sort Logic
+    function applyAllFilters() {
+      const q = (document.getElementById('katalogSearch').value || '').trim().toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      const skema = document.getElementById('filterSkema').value;
+      const jenjang = document.getElementById('filterJenjang').value;
+      const kategori = document.getElementById('filterKategori').value;
+      const sort = document.getElementById('katalogSort').value;
+
+      let filtered = [...beasiswaData];
+
+      // 1. Text Search (Nama, Penyelenggara, Deskripsi)
+      if (q) {
+        filtered = filtered.filter(b => 
+          b.nama.toLowerCase().includes(q) || 
+          b.penyelenggara.toLowerCase().includes(q) ||
+          (b.deskripsi && b.deskripsi.toLowerCase().includes(q))
+        );
+      }
+
+      // 2. Filter Status Pendaftaran
+      if (status !== 'all') {
+        filtered = filtered.filter(b => (b.status_pendaftaran || 'Dibuka') === status);
+      }
+
+      // 3. Filter Skema Pendanaan
+      if (skema !== 'all') {
+        filtered = filtered.filter(b => {
+          const isFull = (b.nominal || '').toLowerCase().includes('ukt') || (b.nominal || '').toLowerCase().includes('penuh');
+          return skema === 'full' ? isFull : !isFull;
+        });
+      }
+
+      // 4. Filter Jenjang
+      if (jenjang !== 'all') {
+        filtered = filtered.filter(b => (b.prodi || '').includes(jenjang));
+      }
+
+      // 5. Filter Kategori
+      if (kategori !== 'all') {
+        filtered = filtered.filter(b => b.kategori === kategori);
+      }
+
+      // 6. Sorting (Urutkan Berdasarkan)
+      if (sort === 'ipk_terendah') {
+        filtered.sort((a, b) => a.min_ipk - b.min_ipk);
+      } else if (sort === 'terbaru') {
+        filtered.sort((a, b) => b.id - a.id);
+      } else if (sort === 'nama_asc') {
+        filtered.sort((a, b) => a.nama.localeCompare(b.nama));
+      }
+
+      // Update badge filter aktif
+      const badge = document.getElementById('filterActiveBadge');
+      if (status !== 'all' || skema !== 'all' || jenjang !== 'all' || kategori !== 'all' || q) {
+        badge.innerText = 'Filter Kustom Aktif';
+        badge.className = 'ml-2 text-[10px] bg-blue-100 text-[#002D62] px-2 py-0.5 rounded-full font-bold';
+      } else {
+        badge.innerText = 'Semua Ditampilkan';
+        badge.className = 'ml-2 text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium';
+      }
+
+      const countEl = document.getElementById('katalogResultCount');
+      if (countEl) countEl.innerText = filtered.length;
+
+      renderKatalogCards(filtered);
+    }
+
+    function setQuickStatus(statusVal) {
+      document.getElementById('filterStatus').value = statusVal;
+      applyAllFilters();
+    }
+
+    function setQuickCategory(catVal) {
+      document.getElementById('filterKategori').value = catVal;
+      applyAllFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('katalogSearch').value = '';
+      document.getElementById('filterStatus').value = 'all';
+      document.getElementById('filterSkema').value = 'all';
+      document.getElementById('filterJenjang').value = 'all';
+      document.getElementById('filterKategori').value = 'all';
+      document.getElementById('katalogSort').value = 'tenggat_terdekat';
+      applyAllFilters();
+    }
+
+    function renderKatalogCards(list) {
       const grid = document.getElementById('katalogGrid');
       grid.innerHTML = '';
 
-      let filtered = beasiswaData;
-      if (category !== "all") {
-        filtered = filtered.filter(b => b.kategori === category);
-      }
-      if (filterText.trim()) {
-        const q = filterText.toLowerCase();
-        filtered = filtered.filter(b => b.nama.toLowerCase().includes(q) || b.penyelenggara.toLowerCase().includes(q));
-      }
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-3 text-center py-12 text-slate-400 text-xs">Tidak ada program beasiswa yang cocok.</div>`;
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h4 class="font-bold text-slate-800 text-sm">Tidak ada program beasiswa yang sesuai kriteria</h4>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Silakan ubah filter status pendaftaran, skema pendanaan, atau reset filter untuk menampilkan kembali semua pilihan.</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-full bg-[#002D62] text-white text-xs font-semibold">Reset Semua Filter</button>
+          </div>
+        `;
         return;
       }
 
-      filtered.forEach(b => {
+      list.forEach(b => {
         const isPrestasi = b.kategori === 'prestasi';
-        const card = `
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${isPrestasi ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'} uppercase">
-                  ${isPrestasi ? 'Prestasi & Kepemimpinan' : 'Afirmasi / Bantuan'}
-                </span>
-                <span class="text-xs font-semibold text-slate-400">${b.periode}</span>
-              </div>
-              <h3 class="font-serif-luxury text-lg font-bold text-slate-900">${b.nama}</h3>
-              <p class="text-xs text-slate-500">${b.penyelenggara}</p>
+        const status = b.status_pendaftaran || 'Dibuka';
+        const jadwalResmi = b.jadwal_resmi || 'Siklus Tahunan (Sesuai Edaran Resmi)';
 
-              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs space-y-1.5 text-slate-600">
-                <div class="flex justify-between"><span>Min. IPK:</span> <strong class="text-slate-900">${b.min_ipk}</strong></div>
-                <div class="flex justify-between"><span>Semester:</span> <strong class="text-slate-900">Smt ${b.min_smt} - ${b.max_smt}</strong></div>
-                <div class="flex justify-between"><span>Batas Gaji Ortu:</span> <strong class="text-slate-900">${b.max_gaji ? 'Rp ' + b.max_gaji.toLocaleString() : 'Tidak Dibatasi'}</strong></div>
-                <div class="flex justify-between"><span>Nominal:</span> <strong class="text-[#002D62] font-bold">${b.nominal}</strong></div>
+        const statusBadge = status === 'Dibuka' 
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Dibuka Resmi</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 flex items-center gap-1"><i class="fa-regular fa-clock text-[9px]"></i> Siklus Mendatang</span>';
+
+        const card = `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg transition-all space-y-4 flex flex-col justify-between group">
+            <div class="space-y-3">
+              <!-- Top Header Badges (SatuBeasiswa Layout) -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${statusBadge}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isPrestasi ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}">
+                    ${isPrestasi ? 'Prestasi & Kepemimpinan' : 'Afirmasi / UKT'}
+                  </span>
+                </div>
+                <span class="text-[10px] font-medium text-slate-500 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100 flex items-center gap-1">
+                  <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i>
+                  <span>Terverifikasi</span>
+                </span>
+              </div>
+
+              <!-- Title & Institution -->
+              <div>
+                <h3 class="font-serif-luxury text-xl font-bold text-slate-900 group-hover:text-[#002D62] transition leading-snug">${b.nama}</h3>
+                <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
+                  <i class="fa-solid fa-building-columns text-[10px] text-slate-400"></i>
+                  <span>${b.penyelenggara}</span>
+                </p>
+              </div>
+
+              <!-- Key Benefit Tagline -->
+              <div class="text-[11px] text-slate-600 line-clamp-2 leading-relaxed bg-slate-50/70 p-3 rounded-2xl border border-slate-100">
+                ${b.deskripsi || 'Program bantuan dana pendidikan resmi untuk mahasiswa berprestasi.'}
+              </div>
+
+              <!-- Requirements Quick Matrix -->
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-1">
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
+                  <i class="fa-solid fa-chart-line text-[#002D62] text-xs"></i>
+                  <div>
+                    <span class="text-[9px] text-slate-400 uppercase block font-semibold">Min. IPK</span>
+                    <strong class="text-slate-900 text-xs">${b.min_ipk}</strong>
+                  </div>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
+                  <i class="fa-solid fa-layer-group text-[#002D62] text-xs"></i>
+                  <div>
+                    <span class="text-[9px] text-slate-400 uppercase block font-semibold">Semester</span>
+                    <strong class="text-slate-900 text-xs">Smt ${b.min_smt} - ${b.max_smt}</strong>
+                  </div>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
+                  <i class="fa-solid fa-wallet text-[#002D62] text-xs"></i>
+                  <div>
+                    <span class="text-[9px] text-slate-400 uppercase block font-semibold">Bantuan</span>
+                    <strong class="text-emerald-700 text-[11px] font-bold truncate block max-w-[120px]">${b.nominal}</strong>
+                  </div>
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-days text-[#002D62] text-xs"></i>
+                  <div>
+                    <span class="text-[9px] text-slate-400 uppercase block font-semibold">Periode Pembukaan</span>
+                    <strong class="text-slate-800 text-[11px] block truncate" title="${jadwalResmi}">${jadwalResmi}</strong>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <button onclick="switchTab('simulasi')" class="w-full py-2.5 rounded-full bg-slate-900 hover:bg-[#002D62] text-white text-xs font-semibold tracking-wide transition flex items-center justify-center gap-1.5">
-              <span>Simulasikan Profil Ini</span>
-              <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
+            <!-- Card Actions -->
+            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+              <button onclick="openBeasiswaDetailModal(${b.id})" class="flex-1 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#002D62] text-xs font-bold transition flex items-center justify-center gap-1.5 border border-blue-200 shadow-sm">
+                <i class="fa-solid fa-file-lines text-[11px]"></i>
+                <span>Ketentuan & Link Resmi</span>
+              </button>
+              <button onclick="simulasikanBeasiswa(${b.id})" class="py-2.5 px-4 rounded-full bg-[#002D62] hover:bg-[#001F44] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md" title="Mulai Simulasi Kecocokan">
+                <i class="fa-solid fa-calculator text-[10px]"></i>
+                <span class="hidden sm:inline">Simulasi</span>
+              </button>
+            </div>
           </div>
         `;
         grid.insertAdjacentHTML('beforeend', card);
       });
+    }
+
+    function renderKatalog() {
+      applyAllFilters();
+    }
+
+    function openTopBeasiswaDetail() {
+      if (!currentSimulationResult || !currentSimulationResult.top) {
+        showToast('Silakan jalankan simulasi terlebih dahulu.', 'info');
+        return;
+      }
+      const topName = currentSimulationResult.top.nama;
+      const matched = beasiswaData.find(b => b.nama.toLowerCase().includes(topName.toLowerCase()) || topName.toLowerCase().includes(b.nama.toLowerCase()));
+      if (matched) {
+        openBeasiswaDetailModal(matched.id);
+      } else {
+        openBeasiswaDetailModal(1);
+      }
+    }
+
+    // Modal Detail Beasiswa Functions
+    function openBeasiswaDetailModal(bswId) {
+      const b = beasiswaData.find(item => item.id === bswId);
+      if (!b) return;
+
+      const modal = document.getElementById('beasiswaDetailModal');
+      const isPrestasi = b.kategori === 'prestasi';
+
+      document.getElementById('detailModalCategory').innerText = isPrestasi ? 'Prestasi & Kepemimpinan' : 'Afirmasi / Bantuan Pendidikan';
+      document.getElementById('detailModalCategory').className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isPrestasi ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}`;
+      document.getElementById('detailModalTitle').innerText = b.nama;
+      document.getElementById('detailModalProvider').innerText = `${b.penyelenggara} • Periode: ${b.periode}`;
+
+      document.getElementById('detailModalIpk').innerText = `≥ ${b.min_ipk}`;
+      document.getElementById('detailModalSemester').innerText = `Smt ${b.min_smt} - ${b.max_smt}`;
+      document.getElementById('detailModalGaji').innerText = b.max_gaji ? `≤ Rp ${b.max_gaji.toLocaleString()}` : 'Tidak Dibatasi';
+      document.getElementById('detailModalNominal').innerText = b.nominal;
+
+      document.getElementById('detailModalDesc').innerText = b.deskripsi || 'Program beasiswa pendidikan tinggi terakreditasi resmi.';
+
+      const listEl = document.getElementById('detailModalSyaratList');
+      listEl.innerHTML = '';
+      const listSyarat = b.syarat_lengkap || [
+        `Mahasiswa aktif semester ${b.min_smt} - ${b.max_smt}`,
+        `IPK minimal ${b.min_ipk}`,
+        b.max_gaji ? `Penghasilan orang tua maksimal Rp ${b.max_gaji.toLocaleString()}` : 'Terbuka untuk semua latar belakang finansial'
+      ];
+
+      listSyarat.forEach(s => {
+        listEl.insertAdjacentHTML('beforeend', `<li class="leading-relaxed"><span class="text-slate-800 font-medium">${s}</span></li>`);
+      });
+
+      // Update link web resmi
+      const webBtn = document.getElementById('detailModalWebBtn');
+      if (b.url) {
+        webBtn.href = b.url;
+        webBtn.classList.remove('hidden');
+      } else {
+        webBtn.classList.add('hidden');
+      }
+
+      // Action simulasi button in modal
+      const simBtn = document.getElementById('detailModalSimulasiBtn');
+      simBtn.onclick = () => {
+        closeBeasiswaDetailModal();
+        simulasikanBeasiswa(b.id);
+      };
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeBeasiswaDetailModal() {
+      document.getElementById('beasiswaDetailModal').classList.add('hidden');
+    }
+
+    function simulasikanBeasiswa(bswId) {
+      switchTab('simulasi');
+      const b = beasiswaData.find(item => item.id === bswId);
+      if (b) {
+        showToast(`Memfokuskan simulasi pada kriteria ${b.nama}...`, 'info');
+      }
     }
 
     function filterKatalog() {
@@ -1676,29 +2057,43 @@
         if (res.ok) {
           const resData = await res.json();
           if (resData.data && resData.data.length > 0) {
-            beasiswaData = resData.data.map(b => ({
-              id: b.id,
-              nama: b.nama,
-              penyelenggara: b.penyelenggara,
-              kategori: (b.nama.toLowerCase().includes('kip') || b.nama.toLowerCase().includes('kse')) ? 'afirmasi' : 'prestasi',
-              min_ipk: parseFloat(b.min_ipk),
-              min_smt: b.min_semester,
-              max_smt: b.max_semester,
-              max_gaji: b.max_penghasilan_ortu,
-              prodi: b.prodi_diizinkan,
-              nominal: b.nominal_bantuan,
-              periode: b.periode,
-              keywords: typeof b.keywords_esai === 'string' ? b.keywords_esai.split(',').map(s => s.trim()) : (b.keywords || [])
-            }));
+            beasiswaData = resData.data.map(b => {
+              const matchedFallback = beasiswaDataFallback.find(fb => 
+                fb.nama.toLowerCase().includes(b.nama.toLowerCase()) || 
+                b.nama.toLowerCase().includes(fb.nama.toLowerCase())
+              );
+              return {
+                id: b.id,
+                nama: b.nama,
+                penyelenggara: b.penyelenggara,
+                kategori: (b.nama.toLowerCase().includes('kip') || b.nama.toLowerCase().includes('kse')) ? 'afirmasi' : 'prestasi',
+                min_ipk: parseFloat(b.min_ipk),
+                min_smt: b.min_semester,
+                max_smt: b.max_semester,
+                max_gaji: b.max_penghasilan_ortu,
+                prodi: b.prodi_diizinkan,
+                nominal: b.nominal_bantuan,
+                periode: b.periode,
+                url: matchedFallback ? matchedFallback.url : "https://polines.ac.id",
+                deskripsi: matchedFallback ? matchedFallback.deskripsi : "Program beasiswa pendidikan tinggi terakreditasi resmi.",
+                syarat_lengkap: matchedFallback ? matchedFallback.syarat_lengkap : [
+                  `Mahasiswa aktif semester ${b.min_semester} - ${b.max_semester}`,
+                  `IPK minimal ${b.min_ipk}`,
+                  b.max_penghasilan_ortu ? `Penghasilan orang tua maksimal Rp ${Number(b.max_penghasilan_ortu).toLocaleString()}` : "Terbuka untuk semua latar belakang finansial"
+                ],
+                jadwal_resmi: matchedFallback ? matchedFallback.jadwal_resmi : "Siklus Tahunan (Sesuai Edaran Resmi)",
+                status_pendaftaran: matchedFallback ? matchedFallback.status_pendaftaran : "Dibuka",
+                keywords: typeof b.keywords_esai === 'string' ? b.keywords_esai.split(',').map(s => s.trim()) : (b.keywords || [])
+              };
+            });
           }
         }
       } catch (err) {
         console.log("Memuat beasiswa default...", err);
       }
 
-      // Default jika fetch gagal
-      if (beasiswaData.length === 0) {
-        beasiswaData = [
+    // Fallback data lengkap dengan link dan ketentuan resmi
+    const beasiswaDataFallback = [
           {
             id: 1,
             nama: "Beasiswa Djarum Plus",
@@ -1709,8 +2104,22 @@
             max_smt: 4,
             max_gaji: null,
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
-            nominal: "Rp 700.000,-/bulan",
+            nominal: "Rp 1.000.000,-/bulan",
             periode: "1 Tahun",
+            status_pendaftaran: "Dibuka",
+            jadwal_resmi: "Maret – Mei (Tahunan)",
+            url: "https://djarumbeasiswaplus.org",
+            deskripsi: "Program beasiswa prestasi dari Djarum Foundation yang memberikan dana tunjangan bulanan serta pelatihan soft skills komprehensif (Character Building, Leadership Development, Nation Building, Competition Challenges).",
+            syarat_lengkap: [
+              "Sedang menempuh pendidikan D4 atau S1 pada semester IV.",
+              "IPK minimum 3.00 pada semester III dan sanggup mempertahankannya.",
+              "Aktif mengikuti kegiatan organisasi kemahasiswaan intra maupun ekstra kampus.",
+              "Tidak sedang menerima beasiswa dari institusi / pihak lain.",
+              "Mengunggah pasfoto berwarna memakai jas almamater kampus.",
+              "Mengunggah scan KTP, KTM, dan Transkrip Nilai semester 1-3 yang dilegalisir.",
+              "Melampirkan sertifikat keaktifan organisasi atau bukti prestasi lomba/kepanitiaan.",
+              "Surat keterangan resmi dari bagian kemahasiswaan kampus tidak sedang menerima beasiswa lain."
+            ],
             keywords: ["kepemimpinan", "organisasi", "soft skill", "karakter", "prestasi", "aktif", "pengembangan perangkat lunak"]
           },
           {
@@ -1725,6 +2134,20 @@
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
             nominal: "Rp 1.000.000,-/bulan",
             periode: "1 Tahun",
+            status_pendaftaran: "Dibuka",
+            jadwal_resmi: "Juli – Agustus (Siklus Kampus)",
+            url: "https://generasibaruindonesia.com",
+            deskripsi: "Bantuan biaya pendidikan dari Bank Indonesia sekaligus pembinaan kepemimpinan dan wadah komunitas sosial Generasi Baru Indonesia (GenBI) untuk berkontribusi langsung bagi masyarakat.",
+            syarat_lengkap: [
+              "Mahasiswa aktif program D3 (min semester 2/3) atau D4/S1 (min semester 3 / telah menyelesaikan 40 SKS).",
+              "Memiliki IPK minimal 3.00 pada skala 4.00.",
+              "Maksimal berusia 23 tahun saat ditetapkan sebagai penerima beasiswa.",
+              "Diutamakan berasal dari keluarga pra-sejahtera (dibuktikan dengan SKTM / slip gaji ortu max Rp 5.000.000).",
+              "Tidak sedang menerima beasiswa lain dan tidak berstatus ikatan dinas.",
+              "Memiliki pengalaman aktivitas sosial/kemasyarakatan yang berdampak positif.",
+              "Membuat resume / CV terbaru dan motivation letter (surat motivasi personal).",
+              "Bersedia aktif mengelola dan mengikuti agenda komunitas GenBI."
+            ],
             keywords: ["komunitas", "sosial", "ekonomi", "kebangsaan", "kontribusi", "masyarakat", "peran"]
           },
           {
@@ -1737,8 +2160,21 @@
             max_smt: 6,
             max_gaji: null,
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
-            nominal: "Bantuan UKT + Tunjangan",
-            periode: "1 Tahun",
+            nominal: "Bantuan UKT + Tunjangan Bulanan",
+            periode: "1 Tahun (Hingga Semester 8)",
+            status_pendaftaran: "Dibuka",
+            jadwal_resmi: "Juni – Juli (Tahunan)",
+            url: "https://bcafinance.co.id",
+            deskripsi: "Bantuan pembiayaan dana pendidikan perguruan tinggi dan pelatihan persiapan karir terstruktur dari BCA Finance bagi mahasiswa berprestasi nasional.",
+            syarat_lengkap: [
+              "Mahasiswa aktif D4 atau S1 perguruan tinggi negeri (PTN) maupun swasta (PTS).",
+              "Sedang menempuh semester 4 hingga semester 6 saat pendaftaran dibuka.",
+              "IPK minimum 3.25 untuk mahasiswa PTN (IPS semester terakhir min 3.10).",
+              "Tidak sedang menerima beasiswa dari institusi / lembaga lain (surat keterangan fakultas).",
+              "Menyiapkan softcopy SKTM dari kelurahan/desa atau bukti rekening listrik 2 bulan terakhir.",
+              "Diutamakan aktif dalam organisasi kemahasiswaan atau kepemudaan non-politik.",
+              "Bebas dari penyalahgunaan NAPZA dan tidak pernah terlibat kasus hukum pidana."
+            ],
             keywords: ["teknologi", "inovasi", "fintech", "karir", "keuangan", "pemrograman", "sistem"]
           },
           {
@@ -1753,11 +2189,25 @@
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
             nominal: "Rp 750.000,-/bulan",
             periode: "1 Tahun",
+            status_pendaftaran: "Dibuka",
+            jadwal_resmi: "Februari – April (Tahunan)",
+            url: "https://kse.or.id",
+            deskripsi: "Beasiswa tunjangan biaya hidup bulanan disertai program pembinaan kepemimpinan, tatap muka kebangsaan, dan pengabdian masyarakat dari Yayasan Karya Salemba Empat.",
+            syarat_lengkap: [
+              "Mahasiswa aktif program D4 atau S1 di PTN mitra KSE.",
+              "Telah menempuh minimal semester 2 dan belum menikah.",
+              "Memiliki IPK minimal 3.00 dan berkomitmen mempertahankannya.",
+              "Diprioritaskan dari keluarga pra-sejahtera (gaji ortu maks Rp 4.000.000/bulan).",
+              "Tidak sedang menerima beasiswa lain dari pihak kampus maupun swasta.",
+              "Menyiapkan pas foto jas almamater latar putih, scan KTP, KTM, dan KK.",
+              "Slip gaji orang tua atau surat keterangan penghasilan dari kelurahan, serta rekening listrik/air.",
+              "Membuat esai sesuai panduan topik KSE dan video perkenalan diri 1-2 menit."
+            ],
             keywords: ["ekonomi", "finansial", "perjuangan", "keluarga", "pendidikan", "bantuan"]
           },
           {
             id: 5,
-            nama: "Beasiswa Tanoto Foundation",
+            nama: "Beasiswa Tanoto Foundation (TELADAN)",
             penyelenggara: "Tanoto Foundation",
             kategori: "prestasi",
             min_ipk: 3.00,
@@ -1765,27 +2215,53 @@
             max_smt: 2,
             max_gaji: null,
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
-            nominal: "Tunjangan Bulanan + UKT",
-            periode: "Selama Studi",
+            nominal: "Biaya UKT Penuh + Tunjangan Bulanan",
+            periode: "3.5 Tahun (Hingga Lulus)",
+            status_pendaftaran: "Dibuka",
+            jadwal_resmi: "Juli – September (Mahasiswa Baru)",
+            url: "https://tanotofoundation.org",
+            deskripsi: "Program Kepemimpinan TELADAN (Transformasi Edukasi untuk melahirkan Pemimpin Masa Depan) yang mencakup pembiayaan kuliah penuh, tunjangan bulanan, dan jejaring kepemimpinan global.",
+            syarat_lengkap: [
+              "Warga Negara Indonesia (WNI) mahasiswa aktif semester 1 di perguruan tinggi mitra.",
+              "Nilai rata-rata rapor kelas XII SMA/SMK minimal 8.0 dari skala 10 (atau IPK min 3.00).",
+              "Menunjukkan potensi kepemimpinan yang kuat dan rekam jejak aktif berorganisasi/komunitas.",
+              "Berkomitmen mengikuti program pengembangan kepemimpinan selama 3,5 tahun (semester 2 s/d 8).",
+              "Tidak sedang menerima beasiswa lain (penerima KIP Kuliah diperbolehkan mendaftar program kepemimpinannya).",
+              "Mengunggah formulir pendaftaran daring, KTM/Surat keterangan mahasiswa aktif, dan rapor legalisir.",
+              "Sertifikat prestasi lomba/kompetisi akademik atau non-akademik tingkat nasional/internasional."
+            ],
             keywords: ["pemimpin", "dampak sosial", "inovasi", "integritas", "komitmen", "prestasi"]
           },
           {
             id: 6,
-            nama: "KIP Kuliah (KIPK)",
-            penyelenggara: "Kemendikbudristek",
+            nama: "KIP Kuliah (KIP-K Kemendikbud)",
+            penyelenggara: "Puslapdik Kemendikbudristek",
             kategori: "afirmasi",
             min_ipk: 2.75,
             min_smt: 1,
             max_smt: 6,
             max_gaji: 4000000,
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
-            nominal: "Rp 950.000,-/bulan + UKT",
-            periode: "Selama Studi",
+            nominal: "Pembebasan UKT 100% + Rp 950.000/bln",
+            periode: "Selama Masa Studi Normal",
+            status_pendaftaran: "Dibuka",
+            jadwal_resmi: "Siklus SNBP/SNBT/Mandiri",
+            url: "https://kip-kuliah.kemdikbud.go.id",
+            deskripsi: "Bantuan biaya pendidikan tinggi dari Pemerintah Republik Indonesia untuk mahasiswa berpotensi akademik yang memiliki keterbatasan ekonomi keluarga.",
+            syarat_lengkap: [
+              "Lulusan SMA/SMK/sederajat tahun berjalan atau maksimal 2 tahun sebelumnya.",
+              "Memiliki NIK, NISN, dan NPSN yang valid terdaftar di Dapodik.",
+              "Terdata dalam DTKS Kemensos (desil 1-4) atau pemegang KIP/KKS/PKH.",
+              "Bagi non-DTKS: Pendapatan kotor gabungan orang tua maks Rp 4.000.000/bln atau maks Rp 750.000/anggota keluarga.",
+              "Surat Keterangan Tidak Mampu (SKTM) dari Kelurahan/Desa domisili.",
+              "Mempertahankan batas evaluasi IPK minimum perguruan tinggi (umumnya IPK >= 2.75).",
+              "Mengunggah foto kondisi rumah tampak depan, ruang keluarga, dan struk daya listrik."
+            ],
             keywords: ["ekonomi", "kurang mampu", "motivasi belajar", "prestasi", "keluarga"]
           },
           {
             id: 7,
-            nama: "Beasiswa Unggulan",
+            nama: "Beasiswa Unggulan Kemendikbud",
             penyelenggara: "Kemendikbudristek",
             kategori: "prestasi",
             min_ipk: 3.25,
@@ -1793,11 +2269,28 @@
             max_smt: 3,
             max_gaji: null,
             prodi: "D3 Teknik Informatika, D4 Teknik Informatika",
-            nominal: "Rp 9.000.000,-/semester",
-            periode: "Selama Studi",
+            nominal: "Biaya Pendidikan Penuh + Biaya Hidup + Buku",
+            periode: "Selama Masa Studi Normal",
+            status_pendaftaran: "Belum Dimulai",
+            jadwal_resmi: "Juli – Agustus (Tahunan)",
+            url: "https://beasiswaunggulan.kemdikbud.go.id",
+            deskripsi: "Beasiswa bergengsi pemerintah bagi putra-putri terbaik bangsa yang memiliki prestasi tingkat nasional/internasional serta rekam jejak kontribusi akademik luar biasa.",
+            syarat_lengkap: [
+              "Mahasiswa baru (maksimal semester 3 untuk mahasiswa on-going).",
+              "Bagi mahasiswa on-going: Memiliki IPK minimal 3.25 pada skala 4.00.",
+              "Memiliki sertifikat prestasi kejuaraan/olimpiade minimal tingkat kabupaten/provinsi/nasional.",
+              "Melampirkan sertifikat UKBI (Uji Kemahiran Berbahasa Indonesia) dengan predikat minimal Unggul.",
+              "Menulis esai bertema kontribusi untuk Indonesia minimal 1.500 kata.",
+              "Surat rekomendasi akademisi/pembimbing akademik dari institusi asal.",
+              "Surat pernyataan bermeterai tidak sedang menerima beasiswa dari sumber APBN/APBD lain."
+            ],
             keywords: ["prestasi nasional", "inovasi", "kontribusi bangsa", "akademik"]
           }
         ];
+
+      // Jika API tidak memiliki data, gunakan fallback
+      if (beasiswaData.length === 0) {
+        beasiswaData = [...beasiswaDataFallback];
       }
 
       renderKatalog();
