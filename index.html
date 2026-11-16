@@ -75,7 +75,8 @@
         <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="tab-btn px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition">
           <i class="fa-solid fa-code-compare mr-1.5"></i> Komparasi
         </button>
-        <button onclick="switchTab('tfidf')" id="tab-btn-tfidf" class="tab-btn px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition">
+        <!-- Tab TF-IDF: Tersembunyi secara default, hanya muncul saat login sebagai Administrator -->
+        <button onclick="switchTab('tfidf')" id="tab-btn-tfidf" class="tab-btn hidden px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
           <i class="fa-solid fa-brain mr-1.5"></i> Eksplorasi TF-IDF
         </button>
         <!-- Tab Admin: Tersembunyi secara default, hanya muncul saat login sebagai Administrator -->
@@ -87,11 +88,6 @@
 
       <!-- Right Action & Auth Widget -->
       <div class="flex items-center gap-2">
-        <button onclick="openPrintModal()" class="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold tracking-wide transition shadow-sm items-center gap-1.5">
-          <i class="fa-solid fa-print"></i>
-          <span>Cetak</span>
-        </button>
-
         <!-- Dynamic Auth Widget -->
         <div id="authWidgetContainer" class="flex items-center gap-2">
           <!-- Logged Out State: Tombol Login Bersih -->
@@ -120,7 +116,8 @@
       <button onclick="switchTab('simulasi')" id="tab-btn-m-simulasi" class="tab-btn-m px-3 py-1.5 rounded-full bg-[#002D62] text-white shrink-0">Simulasi</button>
       <button onclick="switchTab('katalog')" id="tab-btn-m-katalog" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">Cari Beasiswa</button>
       <button onclick="switchTab('komparasi')" id="tab-btn-m-komparasi" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">Komparasi</button>
-      <button onclick="switchTab('tfidf')" id="tab-btn-m-tfidf" class="tab-btn-m px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">TF-IDF</button>
+      <!-- Mobile TF-IDF: Tersembunyi default, hanya untuk admin -->
+      <button onclick="switchTab('tfidf')" id="tab-btn-m-tfidf" class="tab-btn-m hidden px-3 py-1.5 rounded-full text-slate-600 bg-white border border-slate-200 shrink-0">TF-IDF</button>
       <!-- Mobile Admin Tab: Tersembunyi default -->
       <button onclick="switchTab('admin')" id="tab-btn-m-admin" class="tab-btn-m hidden px-3 py-1.5 rounded-full text-[#002D62] bg-blue-50 border border-blue-200 font-bold shrink-0 items-center gap-1">
         <i class="fa-solid fa-shield-halved text-[#FDB813]"></i> Panel Admin
@@ -158,26 +155,18 @@
             <h2 class="font-serif-luxury text-lg font-bold text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-id-card text-[#002D62]"></i> Formulir Profil Mahasiswa
             </h2>
-            <div class="flex items-center gap-2">
-              <button onclick="fillPrestasiDemo()" type="button" class="text-[11px] font-semibold text-[#002D62] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg transition">
-                Demo Prestasi
-              </button>
-              <button onclick="fillAfirmasiDemo()" type="button" class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg transition">
-                Demo Afirmasi
-              </button>
-            </div>
           </div>
 
           <form id="simForm" onsubmit="calculateSimulation(event)" class="space-y-4 text-xs">
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Mahasiswa</label>
-                <input type="text" id="mhs_nama" required placeholder="Nama Lengkap" value="Muhammad Rizki Pratama"
+                <input type="text" id="mhs_nama" required placeholder="Contoh: Muhammad Rizki" value=""
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">NIM</label>
-                <input type="text" id="mhs_nim" required placeholder="Contoh: 3.34.22.1.18" value="3.34.22.1.18"
+                <input type="text" id="mhs_nim" required placeholder="Contoh: 3.34.22.1.18" value=""
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
               </div>
             </div>
@@ -185,6 +174,7 @@
             <div>
               <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Program Studi</label>
               <select id="mhs_prodi" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none bg-white">
+                <option value="" disabled selected>-- Pilih Program Studi --</option>
                 <option value="D3 Teknik Informatika">D3 Teknik Informatika</option>
                 <option value="D4 Teknik Informatika">D4 Teknik Informatika</option>
                 <option value="D3 Teknik Telekomunikasi">D3 Teknik Telekomunikasi</option>
@@ -196,19 +186,19 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">IPK Terakhir</label>
-                <input type="number" id="mhs_ipk" step="0.01" min="0" max="4.00" value="3.65" required
+                <input type="number" id="mhs_ipk" step="0.01" min="0" max="4.00" placeholder="Contoh: 3.65" value="" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Semester Aktif</label>
-                <input type="number" id="mhs_smt" min="1" max="8" value="4" required
+                <input type="number" id="mhs_smt" min="1" max="8" placeholder="Contoh: 4" value="" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
               </div>
             </div>
 
             <div>
               <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Penghasilan Orang Tua (Rp/Bulan)</label>
-              <input type="number" id="mhs_gaji" step="100000" min="0" value="3500000" required
+              <input type="number" id="mhs_gaji" step="100000" min="0" placeholder="Contoh: 3500000" value="" required
                 class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
             </div>
 
@@ -218,8 +208,8 @@
                 <span class="text-[11px] text-slate-400" id="charCount">0 karakter</span>
               </div>
               <textarea id="mhs_esai" rows="5" oninput="updateCharCounter()" required
-                placeholder="Tuliskan draf esai motivasi, kepemimpinan, atau latar belakang finansial Anda di sini..."
-                class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none leading-relaxed text-xs">Saya aktif memimpin organisasi kemahasiswaan Himpunan Mahasiswa Informatika Polines dan sering mengadakan pelatihan pengembangan perangkat lunak berbasis teknologi web. Melalui kegiatan kepemimpinan ini, saya mengasah karakter dan soft skill dalam berkolaborasi dan memecahkan masalah masyarakat.</textarea>
+                placeholder="Tuliskan draf esai motivasi, kepemimpinan, prestasi, atau latar belakang finansial Anda di sini..."
+                class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none leading-relaxed text-xs"></textarea>
             </div>
 
             <button type="submit" id="btnSubmitSim"
@@ -234,101 +224,131 @@
         <!-- Right: Real-time Recommendation Results (7 Cols) -->
         <div class="lg:col-span-7 space-y-6">
           
-          <!-- Top 1 Recommendation Spotlight Card -->
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#002D62] shadow-xl relative overflow-hidden">
-            <div class="absolute -top-12 -right-12 w-40 h-40 bg-blue-50/70 rounded-full pointer-events-none"></div>
-
-            <div class="relative z-10 space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full bg-[#002D62] text-white text-[11px] font-black tracking-widest uppercase">
-                    Peringkat #1
-                  </span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
-                    <i class="fa-solid fa-circle-check"></i> Sangat Direkomendasikan
-                  </span>
-                </div>
-                <div class="text-right">
-                  <span class="text-3xl font-black text-[#002D62] tracking-tight" id="resTopHybrid">71.4%</span>
-                  <span class="block text-[10px] text-slate-400 uppercase font-semibold">Skor Hybrid</span>
-                </div>
+          <!-- Empty State: Tampil sebelum pengguna melakukan kalkulasi -->
+          <div id="resultsEmptyState" class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center space-y-5">
+            <div class="w-16 h-16 rounded-2xl bg-blue-50 text-[#002D62] flex items-center justify-center mx-auto text-2xl shadow-inner">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="space-y-2 max-w-md mx-auto">
+              <h3 class="font-serif-luxury text-xl font-bold text-slate-900">Hasil Simulasi Rekomendasi</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Silakan isi data profil, IPK, semester, penghasilan orang tua, dan draf esai pada formulir di sebelah kiri, kemudian klik tombol <span class="font-bold text-[#002D62]">Jalankan Kalkulasi Rekomendasi</span> untuk melihat peringkat beasiswa yang paling sesuai.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 max-w-lg mx-auto text-left">
+              <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
+                <span class="text-[10px] font-bold text-[#002D62] uppercase block"><i class="fa-solid fa-database mr-1"></i> Syarat 60%</span>
+                <p class="text-[11px] text-slate-600">Verifikasi aturan IPK, semester, prodi & batas gaji secara otomatis.</p>
               </div>
-
-              <div>
-                <h3 class="font-serif-luxury text-2xl font-bold text-slate-900" id="resTopNama">Beasiswa Djarum Plus</h3>
-                <p class="text-xs text-slate-500 mt-1" id="resTopPenyelenggara">Djarum Foundation &bull; Nominal: Rp 700.000,-/bulan &bull; Periode: 1 Tahun</p>
+              <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
+                <span class="text-[10px] font-bold text-indigo-700 uppercase block"><i class="fa-solid fa-brain mr-1"></i> Esai 40%</span>
+                <p class="text-[11px] text-slate-600">Cosine similarity teks esai terhadap kata kunci beasiswa.</p>
               </div>
-
-              <!-- Score Breakdown Grid -->
-              <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
-                <div class="space-y-1">
-                  <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Kriteria Terstruktur (Bobot 60%)</span>
-                  <div class="flex items-baseline gap-2">
-                    <span class="text-lg font-black text-slate-800" id="resTopTerstruktur">100%</span>
-                    <span class="text-[11px] text-emerald-600 font-semibold">(4/4 Syarat Lolos)</span>
-                  </div>
-                </div>
-                <div class="space-y-1">
-                  <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Text Similarity Esai (Bobot 40%)</span>
-                  <div class="flex items-baseline gap-2">
-                    <span class="text-lg font-black text-slate-800" id="resTopTfidf">28.4%</span>
-                    <span class="text-[11px] text-[#002D62] font-semibold">TF-IDF Sastrawi</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Verification Checklist -->
-              <div class="space-y-2 text-xs">
-                <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px] block">Verifikasi Persyaratan Basis Data:</span>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]" id="verificationList">
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkIpk">
-                    <i class="fa-solid fa-check"></i> <span>IPK Memenuhi</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkSmt">
-                    <i class="fa-solid fa-check"></i> <span>Semester Sesuai</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkProdi">
-                    <i class="fa-solid fa-check"></i> <span>Prodi Informatika</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkGaji">
-                    <i class="fa-solid fa-check"></i> <span>Gaji Memenuhi</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- AI Qualitative Feedback Section -->
-              <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 space-y-2">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2 text-xs font-bold text-[#002D62]">
-                    <i class="fa-solid fa-robot"></i>
-                    <span>Ulasan AI Evaluator (Ollama Qwen 2.5)</span>
-                  </div>
-                  <span class="text-[10px] font-semibold bg-blue-100 text-[#002D62] px-2 py-0.5 rounded-full">Kualitatif</span>
-                </div>
-                <p class="text-xs text-slate-700 italic leading-relaxed" id="resTopAiFeedback">
-                  "Esai menunjukkan kekuatan luar biasa pada pengalaman memimpin himpunan mahasiswa dan inisiatif pengembangan software web. Saran perbaikan: tambahkan dampak konkret dari kegiatan pelatihan tersebut agar lebih selaras dengan visi Beasiswa Djarum Plus."
-                </p>
-              </div>
-
-              <!-- Tombol Cek Ketentuan & Website Resmi -->
-              <div class="pt-2">
-                <button id="btnTopDetailBeasiswa" onclick="openTopBeasiswaDetail()" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>Lihat Syarat Lengkap & Kunjungi Website Resmi Pendaftaran</span>
-                </button>
+              <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
+                <span class="text-[10px] font-bold text-emerald-700 uppercase block"><i class="fa-solid fa-robot mr-1"></i> Evaluasi AI</span>
+                <p class="text-[11px] text-slate-600">Ulasan kualitatif kekuatan & masukan perbaikan draf esai.</p>
               </div>
             </div>
           </div>
 
-          <!-- Other Recommendation Rankings -->
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <h4 class="font-serif-luxury text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
-              <span class="flex items-center gap-2"><i class="fa-solid fa-ranking-star text-[#002D62]"></i> Peringkat Beasiswa Lainnya</span>
-              <span class="text-xs font-normal text-slate-400" id="totalAnalyzedCount">Total 7 Beasiswa Dianalisis</span>
-            </h4>
+          <!-- Results Container (Tampil setelah simulasi dijalankan) -->
+          <div id="resultsContainer" class="hidden space-y-6">
+            <!-- Top 1 Recommendation Spotlight Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#002D62] shadow-xl relative overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-40 h-40 bg-blue-50/70 rounded-full pointer-events-none"></div>
 
-            <div class="space-y-3" id="otherRankingsList">
-              <!-- Dynamically populated via JS -->
+              <div class="relative z-10 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#002D62] text-white text-[11px] font-black tracking-widest uppercase">
+                      Peringkat #1
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
+                      <i class="fa-solid fa-circle-check"></i> Sangat Direkomendasikan
+                    </span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-3xl font-black text-[#002D62] tracking-tight" id="resTopHybrid">0%</span>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Skor Hybrid</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="font-serif-luxury text-2xl font-bold text-slate-900" id="resTopNama">-</h3>
+                  <p class="text-xs text-slate-500 mt-1" id="resTopPenyelenggara">-</p>
+                </div>
+
+                <!-- Score Breakdown Grid -->
+                <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Kriteria Terstruktur (Bobot 60%)</span>
+                    <div class="flex items-baseline gap-2">
+                      <span class="text-lg font-black text-slate-800" id="resTopTerstruktur">0%</span>
+                      <span class="text-[11px] text-emerald-600 font-semibold" id="resTopTerstrukturDetail">-</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Text Similarity Esai (Bobot 40%)</span>
+                    <div class="flex items-baseline gap-2">
+                      <span class="text-lg font-black text-slate-800" id="resTopTfidf">0%</span>
+                      <span class="text-[11px] text-[#002D62] font-semibold">TF-IDF Sastrawi</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Verification Checklist -->
+                <div class="space-y-2 text-xs">
+                  <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px] block">Verifikasi Persyaratan Basis Data:</span>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]" id="verificationList">
+                    <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkIpk">
+                      <i class="fa-solid fa-check"></i> <span>IPK Memenuhi</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkSmt">
+                      <i class="fa-solid fa-check"></i> <span>Semester Sesuai</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkProdi">
+                      <i class="fa-solid fa-check"></i> <span>Prodi Informatika</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkGaji">
+                      <i class="fa-solid fa-check"></i> <span>Gaji Memenuhi</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- AI Qualitative Feedback Section -->
+                <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs font-bold text-[#002D62]">
+                      <i class="fa-solid fa-robot"></i>
+                      <span>Ulasan AI Evaluator (Ollama Qwen 2.5)</span>
+                    </div>
+                    <span class="text-[10px] font-semibold bg-blue-100 text-[#002D62] px-2 py-0.5 rounded-full">Kualitatif</span>
+                  </div>
+                  <p class="text-xs text-slate-700 italic leading-relaxed" id="resTopAiFeedback">
+                    -
+                  </p>
+                </div>
+
+                <!-- Tombol Cek Ketentuan & Website Resmi -->
+                <div class="pt-2">
+                  <button id="btnTopDetailBeasiswa" onclick="openTopBeasiswaDetail()" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Lihat Syarat Lengkap & Kunjungi Website Resmi Pendaftaran</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Other Recommendation Rankings -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h4 class="font-serif-luxury text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-ranking-star text-[#002D62]"></i> Peringkat Beasiswa Lainnya</span>
+                <span class="text-xs font-normal text-slate-400" id="totalAnalyzedCount">Total Beasiswa Dianalisis</span>
+              </h4>
+
+              <div class="space-y-3" id="otherRankingsList">
+                <!-- Dynamically populated via JS -->
+              </div>
             </div>
           </div>
 
@@ -891,48 +911,6 @@
     </div>
   </div>
 
-  <!-- Modal 3: Print Modal Component -->
-  <div id="printModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl space-y-6 border border-slate-200">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-[#002D62] text-white font-serif-luxury font-black flex items-center justify-center text-sm">P</div>
-          <div>
-            <h4 class="font-serif-luxury font-bold text-slate-900 text-sm">Lembar Rekomendasi Resmi</h4>
-            <span class="text-[10px] text-slate-500">Sistem Simulasi Rekomendasi Beasiswa Polines</span>
-          </div>
-        </div>
-        <button onclick="closePrintModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
-      </div>
-
-      <div class="space-y-4 text-xs">
-        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1.5">
-          <div class="flex justify-between"><span>Nama Mahasiswa:</span> <strong id="printMhsNama" class="text-slate-900">-</strong></div>
-          <div class="flex justify-between"><span>NIM:</span> <strong id="printMhsNim" class="text-slate-900">-</strong></div>
-          <div class="flex justify-between"><span>Program Studi:</span> <strong id="printMhsProdi" class="text-slate-900">-</strong></div>
-          <div class="flex justify-between"><span>IPK / Semester:</span> <strong id="printMhsIpkSmt" class="text-slate-900">-</strong></div>
-        </div>
-
-        <div class="border border-[#002D62] p-4 rounded-2xl bg-blue-50/40 space-y-2">
-          <span class="text-[10px] font-bold text-[#002D62] uppercase">Rekomendasi Tertinggi</span>
-          <h5 class="text-base font-bold text-slate-900" id="printTopBsw">-</h5>
-          <div class="flex justify-between text-[11px] text-slate-600">
-            <span>Skor Hybrid: <strong id="printTopScore" class="text-[#002D62]">-</strong></span>
-            <span>Status: <strong class="text-emerald-700">Sangat Direkomendasikan</strong></span>
-          </div>
-        </div>
-
-        <div class="text-[11px] text-slate-500 italic bg-slate-50 p-3 rounded-xl border border-slate-100" id="printTopAi">
-          -
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-        <button onclick="closePrintModal()" class="px-5 py-2 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Tutup</button>
-        <button onclick="window.print()" class="px-5 py-2 rounded-full text-xs font-bold text-white bg-[#002D62] hover:bg-[#001F44] transition shadow-md">Cetak Sekarang (Print/PDF)</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Footer (Academic Deep Navy) -->
   <footer class="bg-[#001833] text-slate-300 border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 text-xs mt-12">
@@ -1049,30 +1027,6 @@
       document.getElementById('charCount').innerText = `${val.length} karakter`;
     }
 
-    // Demos
-    function fillPrestasiDemo() {
-      document.getElementById('mhs_nama').value = 'Muhammad Rizki Pratama';
-      document.getElementById('mhs_nim').value = '3.34.22.1.18';
-      document.getElementById('mhs_prodi').value = 'D3 Teknik Informatika';
-      document.getElementById('mhs_ipk').value = '3.65';
-      document.getElementById('mhs_smt').value = '4';
-      document.getElementById('mhs_gaji').value = '3500000';
-      document.getElementById('mhs_esai').value = 'Saya aktif memimpin organisasi kemahasiswaan Himpunan Mahasiswa Informatika Polines dan sering mengadakan pelatihan pengembangan perangkat lunak berbasis teknologi web. Melalui kegiatan kepemimpinan ini, saya mengasah karakter dan soft skill dalam berkolaborasi dan memecahkan masalah masyarakat.';
-      updateCharCounter();
-      calculateSimulation(new Event('submit'));
-    }
-
-    function fillAfirmasiDemo() {
-      document.getElementById('mhs_nama').value = 'Siti Aisyah Nurrahma';
-      document.getElementById('mhs_nim').value = '3.34.23.0.09';
-      document.getElementById('mhs_prodi').value = 'D4 Teknik Informatika';
-      document.getElementById('mhs_ipk').value = '3.40';
-      document.getElementById('mhs_smt').value = '2';
-      document.getElementById('mhs_gaji').value = '1800000';
-      document.getElementById('mhs_esai').value = 'Saya berasal dari keluarga sederhana dengan tekad kuat untuk menempuh pendidikan tinggi. Meskipun menghadapi tantangan finansial dan keterbatasan ekonomi keluarga, motivasi belajar saya tetap tinggi demi meraih prestasi akademik dan membantu orang tua.';
-      updateCharCounter();
-      calculateSimulation(new Event('submit'));
-    }
 
     // ================= AUTENTIKASI LOGIC =================
     function openAuthModal() {
@@ -1120,7 +1074,7 @@
         roleBadge.className = 'text-[10px] uppercase font-extrabold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800';
         dot.className = 'w-2 h-2 rounded-full bg-[#FDB813]';
         
-        // Tampilkan tab admin
+        // Tampilkan tab admin & TF-IDF
         if (adminTabBtn) {
           adminTabBtn.classList.remove('hidden');
           adminTabBtn.classList.add('flex');
@@ -1129,14 +1083,24 @@
           adminTabBtnM.classList.remove('hidden');
           adminTabBtnM.classList.add('flex');
         }
+        // Tampilkan tab TF-IDF khusus admin
+        const tfidfTabBtn = document.getElementById('tab-btn-tfidf');
+        const tfidfTabBtnM = document.getElementById('tab-btn-m-tfidf');
+        if (tfidfTabBtn) { tfidfTabBtn.classList.remove('hidden'); tfidfTabBtn.classList.add('flex'); }
+        if (tfidfTabBtnM) { tfidfTabBtnM.classList.remove('hidden'); tfidfTabBtnM.classList.add('flex'); }
       } else {
         roleBadge.innerText = 'Mahasiswa';
         roleBadge.className = 'text-[10px] uppercase font-extrabold px-1.5 py-0.2 rounded bg-blue-100 text-[#002D62]';
         dot.className = 'w-2 h-2 rounded-full bg-blue-600';
 
-        // Sembunyikan tab admin untuk mahasiswa
+        // Sembunyikan tab admin & TF-IDF untuk mahasiswa
         if (adminTabBtn) adminTabBtn.classList.add('hidden');
         if (adminTabBtnM) adminTabBtnM.classList.add('hidden');
+        // Sembunyikan TF-IDF dari mahasiswa
+        const tfidfTabBtn = document.getElementById('tab-btn-tfidf');
+        const tfidfTabBtnM = document.getElementById('tab-btn-m-tfidf');
+        if (tfidfTabBtn) tfidfTabBtn.classList.add('hidden');
+        if (tfidfTabBtnM) tfidfTabBtnM.classList.add('hidden');
       }
     }
 
@@ -1147,15 +1111,21 @@
       badge.classList.add('hidden');
       badge.classList.remove('flex');
 
-      // Pastikan tab admin langsung disembunyikan saat logout
+      // Pastikan tab admin & TF-IDF langsung disembunyikan saat logout
       const adminTabBtn = document.getElementById('tab-btn-admin');
       const adminTabBtnM = document.getElementById('tab-btn-m-admin');
       if (adminTabBtn) adminTabBtn.classList.add('hidden');
       if (adminTabBtnM) adminTabBtnM.classList.add('hidden');
+      const tfidfTabBtn = document.getElementById('tab-btn-tfidf');
+      const tfidfTabBtnM = document.getElementById('tab-btn-m-tfidf');
+      if (tfidfTabBtn) tfidfTabBtn.classList.add('hidden');
+      if (tfidfTabBtnM) tfidfTabBtnM.classList.add('hidden');
 
-      // Kembali ke tab simulasi jika sebelumnya ada di admin
+      // Kembali ke tab simulasi jika sebelumnya ada di admin atau tfidf
       const adminTabContent = document.getElementById('tab-content-admin');
-      if (adminTabContent && !adminTabContent.classList.contains('hidden')) {
+      const tfidfTabContent = document.getElementById('tab-content-tfidf');
+      if ((adminTabContent && !adminTabContent.classList.contains('hidden')) ||
+          (tfidfTabContent && !tfidfTabContent.classList.contains('hidden'))) {
         switchTab('simulasi');
       }
     }
@@ -1324,6 +1294,10 @@
       }
 
       if (currentSimulationResult) {
+        const emptyEl = document.getElementById('resultsEmptyState');
+        const resEl = document.getElementById('resultsContainer');
+        if (emptyEl) emptyEl.classList.add('hidden');
+        if (resEl) resEl.classList.remove('hidden');
         renderSimulationUI(currentSimulationResult);
       }
 
@@ -1477,13 +1451,42 @@
       renderKatalogCards(filtered);
     }
 
+    let currentQuickTag = 'dibuka';
+
+    function updateQuickTagUI(activeTag) {
+      currentQuickTag = activeTag;
+      const tagList = [
+        { id: 'quick-tag-dibuka', name: 'dibuka' },
+        { id: 'quick-tag-prestasi', name: 'prestasi' },
+        { id: 'quick-tag-afirmasi', name: 'afirmasi' }
+      ];
+
+      tagList.forEach(t => {
+        const btn = document.getElementById(t.id);
+        if (!btn) return;
+        if (t.name === activeTag) {
+          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#002D62] text-white shadow-sm transition";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+        }
+      });
+    }
+
     function setQuickStatus(statusVal) {
       document.getElementById('filterStatus').value = statusVal;
+      document.getElementById('filterKategori').value = 'all';
+      updateQuickTagUI('dibuka');
       applyAllFilters();
     }
 
     function setQuickCategory(catVal) {
       document.getElementById('filterKategori').value = catVal;
+      document.getElementById('filterStatus').value = 'all';
+      if (catVal === 'prestasi') {
+        updateQuickTagUI('prestasi');
+      } else if (catVal === 'afirmasi') {
+        updateQuickTagUI('afirmasi');
+      }
       applyAllFilters();
     }
 
@@ -1493,7 +1496,8 @@
       document.getElementById('filterSkema').value = 'all';
       document.getElementById('filterJenjang').value = 'all';
       document.getElementById('filterKategori').value = 'all';
-      document.getElementById('katalogSort').value = 'tenggat_terdekat';
+      document.getElementById('katalogSort').value = 'default';
+      updateQuickTagUI(null);
       applyAllFilters();
     }
 
@@ -1521,21 +1525,21 @@
         const jadwalResmi = b.jadwal_resmi || 'Siklus Tahunan (Sesuai Edaran Resmi)';
 
         const statusBadge = status === 'Dibuka' 
-          ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Dibuka Resmi</span>'
-          : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 flex items-center gap-1"><i class="fa-regular fa-clock text-[9px]"></i> Siklus Mendatang</span>';
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Dibuka Resmi</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 flex items-center gap-1 shrink-0"><i class="fa-regular fa-clock text-[9px]"></i> Siklus Mendatang</span>';
 
         const card = `
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-lg transition-all space-y-4 flex flex-col justify-between group">
             <div class="space-y-3">
               <!-- Top Header Badges (SatuBeasiswa Layout) -->
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   ${statusBadge}
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isPrestasi ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isPrestasi ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}">
                     ${isPrestasi ? 'Prestasi & Kepemimpinan' : 'Afirmasi / UKT'}
                   </span>
                 </div>
-                <span class="text-[10px] font-medium text-slate-500 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100 flex items-center gap-1">
+                <span class="text-[10px] font-medium text-slate-500 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100 flex items-center gap-1 shrink-0">
                   <i class="fa-solid fa-circle-check text-emerald-600 text-[10px]"></i>
                   <span>Terverifikasi</span>
                 </span>
@@ -1543,46 +1547,46 @@
 
               <!-- Title & Institution -->
               <div>
-                <h3 class="font-serif-luxury text-xl font-bold text-slate-900 group-hover:text-[#002D62] transition leading-snug">${b.nama}</h3>
-                <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-1">
-                  <i class="fa-solid fa-building-columns text-[10px] text-slate-400"></i>
-                  <span>${b.penyelenggara}</span>
+                <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#002D62] transition leading-tight min-h-[2.75rem] flex items-center">${b.nama}</h3>
+                <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-1 truncate">
+                  <i class="fa-solid fa-building-columns text-[10px] text-slate-400 shrink-0"></i>
+                  <span class="truncate">${b.penyelenggara}</span>
                 </p>
               </div>
 
-              <!-- Key Benefit Tagline -->
-              <div class="text-[11px] text-slate-600 line-clamp-2 leading-relaxed bg-slate-50/70 p-3 rounded-2xl border border-slate-100">
-                ${b.deskripsi || 'Program bantuan dana pendidikan resmi untuk mahasiswa berprestasi.'}
+              <!-- Key Benefit Tagline (Tinggi seimbang dan teks utuh) -->
+              <div class="text-xs text-slate-600 leading-relaxed bg-slate-50/70 p-3 rounded-2xl border border-slate-100 min-h-[64px] flex items-center">
+                <span class="line-clamp-2">${b.deskripsi || 'Program bantuan dana pendidikan resmi untuk mahasiswa berprestasi.'}</span>
               </div>
 
-              <!-- Requirements Quick Matrix -->
+              <!-- Requirements Quick Matrix (Tanpa potong teks bantuan/periode) -->
               <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-1">
-                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
-                  <i class="fa-solid fa-chart-line text-[#002D62] text-xs"></i>
-                  <div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-start gap-2">
+                  <i class="fa-solid fa-chart-line text-[#002D62] text-xs mt-0.5 shrink-0"></i>
+                  <div class="min-w-0 flex-1">
                     <span class="text-[9px] text-slate-400 uppercase block font-semibold">Min. IPK</span>
-                    <strong class="text-slate-900 text-xs">${b.min_ipk}</strong>
+                    <strong class="text-slate-900 text-xs block">${b.min_ipk}</strong>
                   </div>
                 </div>
-                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
-                  <i class="fa-solid fa-layer-group text-[#002D62] text-xs"></i>
-                  <div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-start gap-2">
+                  <i class="fa-solid fa-layer-group text-[#002D62] text-xs mt-0.5 shrink-0"></i>
+                  <div class="min-w-0 flex-1">
                     <span class="text-[9px] text-slate-400 uppercase block font-semibold">Semester</span>
-                    <strong class="text-slate-900 text-xs">Smt ${b.min_smt} - ${b.max_smt}</strong>
+                    <strong class="text-slate-900 text-xs block">Smt ${b.min_smt} - ${b.max_smt}</strong>
                   </div>
                 </div>
-                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
-                  <i class="fa-solid fa-wallet text-[#002D62] text-xs"></i>
-                  <div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-start gap-2 min-h-[60px]">
+                  <i class="fa-solid fa-wallet text-[#002D62] text-xs mt-0.5 shrink-0"></i>
+                  <div class="min-w-0 flex-1">
                     <span class="text-[9px] text-slate-400 uppercase block font-semibold">Bantuan</span>
-                    <strong class="text-emerald-700 text-[11px] font-bold truncate block max-w-[120px]">${b.nominal}</strong>
+                    <strong class="text-emerald-700 text-[11px] font-bold block leading-snug break-words" title="${b.nominal}">${b.nominal}</strong>
                   </div>
                 </div>
-                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-center gap-2">
-                  <i class="fa-solid fa-calendar-days text-[#002D62] text-xs"></i>
-                  <div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 flex items-start gap-2 min-h-[60px]">
+                  <i class="fa-solid fa-calendar-days text-[#002D62] text-xs mt-0.5 shrink-0"></i>
+                  <div class="min-w-0 flex-1">
                     <span class="text-[9px] text-slate-400 uppercase block font-semibold">Periode Pembukaan</span>
-                    <strong class="text-slate-800 text-[11px] block truncate" title="${jadwalResmi}">${jadwalResmi}</strong>
+                    <strong class="text-slate-800 text-[11px] font-semibold block leading-snug break-words" title="${jadwalResmi}">${jadwalResmi}</strong>
                   </div>
                 </div>
               </div>
@@ -1590,13 +1594,13 @@
 
             <!-- Card Actions -->
             <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
-              <button onclick="openBeasiswaDetailModal(${b.id})" class="flex-1 py-2.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#002D62] text-xs font-bold transition flex items-center justify-center gap-1.5 border border-blue-200 shadow-sm">
+              <button onclick="openBeasiswaDetailModal(${b.id})" class="flex-1 py-2.5 px-3 rounded-full bg-blue-50 hover:bg-blue-100 text-[#002D62] text-xs font-bold transition flex items-center justify-center gap-1.5 border border-blue-200 shadow-sm whitespace-nowrap">
                 <i class="fa-solid fa-file-lines text-[11px]"></i>
-                <span>Ketentuan & Link Resmi</span>
+                <span class="truncate">Ketentuan & Link Resmi</span>
               </button>
-              <button onclick="simulasikanBeasiswa(${b.id})" class="py-2.5 px-4 rounded-full bg-[#002D62] hover:bg-[#001F44] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md" title="Mulai Simulasi Kecocokan">
+              <button onclick="simulasikanBeasiswa(${b.id})" class="py-2.5 px-4 rounded-full bg-[#002D62] hover:bg-[#001F44] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md shrink-0" title="Mulai Simulasi Kecocokan">
                 <i class="fa-solid fa-calculator text-[10px]"></i>
-                <span class="hidden sm:inline">Simulasi</span>
+                <span>Simulasi</span>
               </button>
             </div>
           </div>
@@ -2298,32 +2302,10 @@
       renderKeywordGrid();
     }
 
-    // Print Modal Helpers
-    function openPrintModal() {
-      if (!currentSimulationResult) {
-        fillPrestasiDemo();
-      }
-      const data = currentSimulationResult;
-      document.getElementById('printMhsNama').innerText = data.mhs.nama;
-      document.getElementById('printMhsNim').innerText = data.mhs.nim;
-      document.getElementById('printMhsProdi').innerText = data.mhs.prodi;
-      document.getElementById('printMhsIpkSmt').innerText = `${data.mhs.ipk} (Semester ${data.mhs.smt})`;
-      document.getElementById('printTopBsw').innerText = `${data.top.nama} (${data.top.penyelenggara})`;
-      document.getElementById('printTopScore').innerText = `${data.top.hybridScore}%`;
-      document.getElementById('printTopAi').innerText = `"${data.top.aiFeedback || 'Draf esai telah memenuhi kriteria.'}"`;
-
-      document.getElementById('printModal').classList.remove('hidden');
-    }
-
-    function closePrintModal() {
-      document.getElementById('printModal').classList.add('hidden');
-    }
-
     // App Initialization
     window.addEventListener('DOMContentLoaded', async () => {
       await fetchLiveBeasiswa();
       await checkAuthStatus();
-      fillPrestasiDemo();
     });
   </script>
 </body>
