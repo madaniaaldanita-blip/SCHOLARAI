@@ -771,31 +771,41 @@
     </div>
   </div>
 
-  <!-- Modal 1: Autentikasi / Login Modal (Clean Unified Form, No Admin/User choice buttons) -->
+  <!-- Modal 1: Autentikasi / Login, Daftar Mahasiswa Polines & Verifikasi OTP -->
   <div id="authModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 border border-slate-200 relative">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 border border-slate-200 relative max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-[#002D62] text-white font-serif-luxury font-black flex items-center justify-center text-base">
             P
           </div>
           <div>
-            <h4 class="font-serif-luxury font-bold text-slate-900 text-base">Masuk ke Akun SCHOLARAI</h4>
-            <span class="text-[11px] text-slate-500">Silakan masukkan kredensial akun Anda</span>
+            <h4 id="authModalTitle" class="font-serif-luxury font-bold text-slate-900 text-base">Masuk ke Akun SCHOLARAI</h4>
+            <span id="authModalSubtitle" class="text-[11px] text-slate-500">Satu pintu login untuk Mahasiswa Polines & Administrator</span>
           </div>
         </div>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
       </div>
 
-      <!-- Clean Login Form (Standard Single Form) -->
+      <!-- Mode Switcher: Masuk | Daftar Mahasiswa (Tanpa pilihan Admin/User) -->
+      <div id="authModeTabs" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200 text-xs font-bold">
+        <button type="button" id="authTabLogin" onclick="switchAuthView('login')" class="py-2 rounded-xl bg-[#002D62] text-white shadow-sm transition">
+          Masuk Akun
+        </button>
+        <button type="button" id="authTabRegister" onclick="switchAuthView('register')" class="py-2 rounded-xl text-slate-600 hover:text-[#002D62] transition">
+          Daftar Mahasiswa
+        </button>
+      </div>
+
+      <!-- View 1: Clean Login Form (Single Form untuk Mahasiswa & Admin via Email Polines) -->
       <form id="authLoginForm" onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
         <div>
-          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Username / NIM</label>
+          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Email Polines</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-sm">
-              <i class="fa-solid fa-user"></i>
+              <i class="fa-solid fa-envelope"></i>
             </span>
-            <input type="text" id="loginUsername" required placeholder="Masukkan Username atau NIM"
+            <input type="text" id="loginUsername" required placeholder="Contoh: salma.33424021@mhs.polines.ac.id"
               class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
           </div>
         </div>
@@ -823,6 +833,84 @@
         </button>
       </form>
 
+      <!-- View 2: Form Registrasi Khusus Mahasiswa Polines -->
+      <form id="authRegisterForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-blue-50/80 border border-blue-100 text-[11px] text-[#002D62] flex items-start gap-2">
+          <i class="fa-solid fa-shield-halved mt-0.5 text-[#FDB813]"></i>
+          <span>Khusus mahasiswa <strong>Polines</strong>: gunakan email resmi <strong>@mhs.polines.ac.id</strong> (contoh: <code>salma.33424021@mhs.polines.ac.id</code>) untuk verifikasi OTP.</span>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap</label>
+          <input type="text" id="regNama" required placeholder="Contoh: Salma Adinda Aishella"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Email Resmi Polines</label>
+          <input type="email" id="regEmail" required placeholder="nama.33424021@mhs.polines.ac.id"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Password Akun</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Konfirmasi Password Akun</label>
+          <input type="password" id="regConfirmPassword" required minlength="6" placeholder="Ulangi password akun Anda"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+        </div>
+
+        <div id="regErrorMessage" class="hidden text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-xs font-medium"></div>
+
+        <button type="submit" id="btnSubmitRegister"
+          class="w-full py-3 rounded-full bg-[#002D62] hover:bg-[#001F44] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Daftar &amp; Kirim Kode OTP</span>
+        </button>
+      </form>
+
+      <!-- View 3: Verifikasi Kode OTP 6 Digit -->
+      <form id="authOtpForm" onsubmit="handleVerifyOtpSubmit(event)" class="hidden space-y-4 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-1">
+          <span class="text-[11px] text-slate-500 block">Kode OTP 6 digit telah dikirim ke email Polines:</span>
+          <strong id="otpTargetEmailDisplay" class="text-sm font-bold text-[#002D62] break-all">-</strong>
+        </div>
+
+        <div id="otpDevHintBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] space-y-1">
+          <div class="font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-flask"></i>
+            <span>Mode Demo Lokal (SMTP belum dikonfigurasi)</span>
+          </div>
+          <div>Gunakan kode OTP simulasi ini: <strong id="otpDevCodeValue" class="font-mono text-sm tracking-widest bg-white px-2 py-0.5 rounded border border-amber-300">000000</strong></div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1 text-center">Masukkan 6 Digit Kode OTP</label>
+          <input type="text" id="otpCodeInput" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="• • • • • •"
+            class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none text-center font-mono text-xl font-black tracking-[0.5em]">
+        </div>
+
+        <div id="otpErrorMessage" class="hidden text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-xs font-medium"></div>
+
+        <button type="submit" id="btnSubmitOtp"
+          class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Verifikasi &amp; Masuk</span>
+        </button>
+
+        <div class="flex items-center justify-between pt-1 text-[11px]">
+          <button type="button" onclick="switchAuthView('login')" class="text-slate-500 hover:text-slate-800 font-semibold">
+            &larr; Kembali ke Login
+          </button>
+          <button type="button" id="btnResendOtp" onclick="handleResendOtp()" class="text-[#002D62] hover:underline font-bold">
+            Kirim Ulang OTP
+          </button>
+        </div>
+      </form>
 
     </div>
   </div>
@@ -1043,9 +1131,66 @@
     }
 
 
-    // ================= AUTENTIKASI LOGIC =================
-    function openAuthModal() {
-      document.getElementById('authErrorMessage').classList.add('hidden');
+    // ================= AUTENTIKASI LOGIC (3 ROLE + EMAIL POLINES + OTP) =================
+    let pendingOtpEmail = '';
+
+    function switchAuthView(view) {
+      const loginForm = document.getElementById('authLoginForm');
+      const regForm = document.getElementById('authRegisterForm');
+      const otpForm = document.getElementById('authOtpForm');
+      const tabs = document.getElementById('authModeTabs');
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabReg = document.getElementById('authTabRegister');
+      const title = document.getElementById('authModalTitle');
+      const subtitle = document.getElementById('authModalSubtitle');
+
+      ['authErrorMessage', 'regErrorMessage', 'otpErrorMessage'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      loginForm.classList.add('hidden');
+      regForm.classList.add('hidden');
+      otpForm.classList.add('hidden');
+
+      if (view === 'register') {
+        tabs.classList.remove('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.className = 'py-2 rounded-xl bg-[#002D62] text-white shadow-sm transition';
+        tabLogin.className = 'py-2 rounded-xl text-slate-600 hover:text-[#002D62] transition';
+        title.innerText = 'Daftar Mahasiswa Polines';
+        subtitle.innerText = 'Verifikasi identitas menggunakan Email @mhs.polines.ac.id';
+      } else if (view === 'otp') {
+        tabs.classList.add('hidden');
+        otpForm.classList.remove('hidden');
+        title.innerText = 'Verifikasi OTP Email Polines';
+        subtitle.innerText = 'Masukkan 6 digit kode verifikasi untuk mengaktifkan akun';
+      } else {
+        tabs.classList.remove('hidden');
+        loginForm.classList.remove('hidden');
+        tabLogin.className = 'py-2 rounded-xl bg-[#002D62] text-white shadow-sm transition';
+        tabReg.className = 'py-2 rounded-xl text-slate-600 hover:text-[#002D62] transition';
+        title.innerText = 'Masuk ke Akun SCHOLARAI';
+        subtitle.innerText = 'Satu pintu login untuk Mahasiswa Polines & Administrator';
+      }
+    }
+
+    function openOtpPanel(email, devOtp = null) {
+      pendingOtpEmail = email;
+      document.getElementById('otpTargetEmailDisplay').innerText = email;
+      document.getElementById('otpCodeInput').value = '';
+      const hintBox = document.getElementById('otpDevHintBox');
+      if (devOtp) {
+        document.getElementById('otpDevCodeValue').innerText = devOtp;
+        hintBox.classList.remove('hidden');
+      } else {
+        hintBox.classList.add('hidden');
+      }
+      switchAuthView('otp');
+    }
+
+    function openAuthModal(initialView = 'login') {
+      switchAuthView(initialView);
       document.getElementById('authModal').classList.remove('hidden');
     }
 
@@ -1058,8 +1203,9 @@
         const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
         if (res.ok) {
           const data = await res.json();
-          if (data.authenticated && data.user) {
-            setUserLoggedIn(data.user);
+          const userObj = (data.authenticated && data.user) ? data.user : (data.id ? data : null);
+          if (userObj) {
+            setUserLoggedIn(userObj);
             return;
           }
         }
@@ -1067,6 +1213,26 @@
         console.log("Status auth belum aktif:", err);
       }
       setUserLoggedOut();
+    }
+
+    function prefillMahasiswaForm(user) {
+      if (!user || user.role !== 'mahasiswa') return;
+      const namaEl = document.getElementById('mhs_nama');
+      const nimEl = document.getElementById('mhs_nim');
+      const prodiEl = document.getElementById('mhs_prodi');
+      const ipkEl = document.getElementById('mhs_ipk');
+      const smtEl = document.getElementById('mhs_smt');
+      const gajiEl = document.getElementById('mhs_gaji');
+
+      if (namaEl && !namaEl.value && user.nama_lengkap) namaEl.value = user.nama_lengkap;
+      if (nimEl && !nimEl.value && (user.nim || user.username)) nimEl.value = user.nim || user.username;
+      if (prodiEl && user.prodi) {
+        const optExists = Array.from(prodiEl.options).some(o => o.value === user.prodi);
+        if (optExists) prodiEl.value = user.prodi;
+      }
+      if (ipkEl && !ipkEl.value && user.ipk && Number(user.ipk) > 0) ipkEl.value = user.ipk;
+      if (smtEl && !smtEl.value && user.semester && Number(user.semester) > 0) smtEl.value = user.semester;
+      if (gajiEl && !gajiEl.value && user.penghasilan_ortu && Number(user.penghasilan_ortu) > 0) gajiEl.value = user.penghasilan_ortu;
     }
 
     function setUserLoggedIn(user) {
@@ -1116,6 +1282,9 @@
         const tfidfTabBtnM = document.getElementById('tab-btn-m-tfidf');
         if (tfidfTabBtn) tfidfTabBtn.classList.add('hidden');
         if (tfidfTabBtnM) tfidfTabBtnM.classList.add('hidden');
+
+        // Isi otomatis data profil mahasiswa yang tersimpan
+        prefillMahasiswaForm(user);
       }
     }
 
@@ -1165,8 +1334,13 @@
         });
 
         const data = await res.json();
+        if (res.status === 403 && data.requires_otp && data.email) {
+          showToast('Akun belum diverifikasi. Silakan masukkan OTP email Polines Anda.', 'info');
+          openOtpPanel(data.email);
+          return;
+        }
         if (!res.ok) {
-          throw new Error(data.detail || 'Username atau password tidak sesuai.');
+          throw new Error(data.detail || 'Email/NIM atau password tidak sesuai.');
         }
 
         closeAuthModal();
@@ -1183,6 +1357,115 @@
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Masuk ke Akun</span>';
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const nama_lengkap = document.getElementById('regNama').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm_password = document.getElementById('regConfirmPassword').value;
+      const btn = document.getElementById('btnSubmitRegister');
+      const errEl = document.getElementById('regErrorMessage');
+
+      errEl.classList.add('hidden');
+      if (password !== confirm_password) {
+        errEl.innerText = 'Konfirmasi password tidak cocok dengan password akun.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mendaftarkan...';
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ nama_lengkap, email, password, confirm_password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || 'Pendaftaran gagal. Gunakan email resmi @mhs.polines.ac.id.');
+        }
+
+        showToast(data.message || 'Kode OTP telah dikirim!', 'success');
+        openOtpPanel(data.email || email, data.dev_otp || null);
+      } catch (err) {
+        errEl.innerText = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Daftar &amp; Kirim Kode OTP</span>';
+      }
+    }
+
+    async function handleVerifyOtpSubmit(e) {
+      e.preventDefault();
+      const otp_code = document.getElementById('otpCodeInput').value.trim();
+      const btn = document.getElementById('btnSubmitOtp');
+      const errEl = document.getElementById('otpErrorMessage');
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memverifikasi...';
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/auth/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ email: pendingOtpEmail, otp_code })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || 'Kode OTP tidak valid.');
+        }
+
+        closeAuthModal();
+        showToast(data.message || 'Verifikasi berhasil! Anda kini login.', 'success');
+        setUserLoggedIn(data.user);
+      } catch (err) {
+        errEl.innerText = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Verifikasi &amp; Masuk</span>';
+      }
+    }
+
+    async function handleResendOtp() {
+      if (!pendingOtpEmail) return;
+      const btn = document.getElementById('btnResendOtp');
+      const errEl = document.getElementById('otpErrorMessage');
+      btn.disabled = true;
+      btn.innerText = 'Mengirim...';
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/auth/resend-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ email: pendingOtpEmail })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || 'Gagal mengirim ulang OTP.');
+        }
+        showToast(data.message || 'Kode OTP baru dikirim!', 'success');
+        if (data.dev_otp) {
+          document.getElementById('otpDevCodeValue').innerText = data.dev_otp;
+          document.getElementById('otpDevHintBox').classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.innerText = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Kirim Ulang OTP';
       }
     }
 

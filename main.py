@@ -108,10 +108,12 @@ DATA_BEASISWA_DEFAULT = [
 ]
 
 def ensure_schema_migrations():
-    """Migrasi ringan otomatis untuk menambahkan kolom wajib_esai pada tabel beasiswa lama."""
+    """Migrasi ringan otomatis untuk menambahkan kolom baru pada tabel lama (SQLite/MySQL)."""
     try:
         inspector = inspect(engine)
-        if "beasiswa" in inspector.get_table_names():
+        table_names = inspector.get_table_names()
+
+        if "beasiswa" in table_names:
             cols = [c["name"] for c in inspector.get_columns("beasiswa")]
             if "wajib_esai" not in cols:
                 with engine.begin() as conn:
@@ -122,6 +124,19 @@ def ensure_schema_migrations():
                         "WHERE LOWER(nama) LIKE '%kip%' OR LOWER(nama) LIKE '%bca finance%'"
                     ))
                 print("[SCHOLARAI] Migrasi kolom 'wajib_esai' pada tabel beasiswa berhasil.")
+
+        if "users" in table_names:
+            user_cols = [c["name"] for c in inspector.get_columns("users")]
+            with engine.begin() as conn:
+                if "is_verified" not in user_cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN is_verified BOOLEAN NOT NULL DEFAULT 1"))
+                    print("[SCHOLARAI] Migrasi kolom 'is_verified' pada tabel users berhasil.")
+                if "otp_code" not in user_cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN otp_code VARCHAR(10)"))
+                    print("[SCHOLARAI] Migrasi kolom 'otp_code' pada tabel users berhasil.")
+                if "otp_expires_at" not in user_cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN otp_expires_at DATETIME"))
+                    print("[SCHOLARAI] Migrasi kolom 'otp_expires_at' pada tabel users berhasil.")
     except Exception as e:
         print(f"[SCHOLARAI] Catatan migrasi skema: {e}")
 
@@ -146,7 +161,7 @@ def seed_database():
                 )
                 mhs_user = User(
                     username="3.34.24.0.12",
-                    email="madania@polines.ac.id",
+                    email="madania.33424012@mhs.polines.ac.id",
                     password_hash=hash_password("mhs123"),
                     role="mahasiswa",
                     nama_lengkap="Madania Aldanita",

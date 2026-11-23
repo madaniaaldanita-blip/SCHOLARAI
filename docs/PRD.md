@@ -65,9 +65,9 @@ Mahasiswa Politeknik Negeri Semarang (Polines) memiliki beragam peluang beasiswa
 Karena aplikasi belum terhubung langsung ke API internal SIAKAD UPT TIK Polines, pembatasan akses khusus lingkup Polines diterapkan melalui validasi identitas akademik:
 
 1. **Registrasi / Aktivasi Akun Mahasiswa Polines:**
-   - **Validasi Format NIM Polines:** Input `username`/`nim` harus mengikuti format resmi NIM Polines (contoh: `3.34.24.0.12`, pola `\d\.\d{2}\.\d{2}\.\d\.\d{2}`).
-   - **Validasi Domain Email Institusi:** Email pendaftar wajib menggunakan domain kampus Polines (`@polines.ac.id` atau `@student.polines.ac.id`). Email publik umum (`@gmail.com`, `@yahoo.com`, dll.) ditolak pada level validasi backend.
-   - **Opsi Penguatan (Whitelist NIM Aktif):** Admin Kemahasiswaan dapat mengelola/mengimpor daftar NIM mahasiswa aktif Polines per semester sehingga hanya NIM yang terdaftar yang dapat mengaktifkan akun.
+   - **Validasi Domain Email Resmi Mahasiswa Polines:** Email pendaftar wajib menggunakan domain **`@mhs.polines.ac.id`** (format resmi Polines: `<nama>.<8-digit-nim>@mhs.polines.ac.id`, contoh: `salma.33424021@mhs.polines.ac.id`). Email publik umum (`@gmail.com`, `@yahoo.com`, dll.) ditolak pada level validasi backend.
+   - **Form Registrasi Ringkas:** Nama Lengkap, Email Resmi Polines (`@mhs.polines.ac.id`), Password Akun, dan Konfirmasi Password Akun. Jika email memuat 8 digit NIM, NIM otomatis diekstrak ke profil (misal `33424021` → `3.34.24.0.21`).
+   - **Verifikasi OTP 6 Digit:** Kode OTP dikirim ke email `@mhs.polines.ac.id` via SMTP (dengan fallback simulasi lokal jika SMTP belum dikonfigurasi) untuk memastikan akun benar-benar milik mahasiswa Polines.
 2. **Pembuatan Akun Administrator:**
    - Akun `admin` **tidak dapat dibuat melalui registrasi mandiri**. Akun admin hanya dibuat melalui *seeding* awal sistem atau oleh Super Admin Kemahasiswaan Polines.
 3. **Alur Proses Login:**
@@ -180,13 +180,13 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
 - **Frontend:** HTML5, Tailwind CSS (CDN), Font Awesome, Vanilla JavaScript SPA
 
 ### 5.2 Skema Entitas Basis Data
-1. **`users`**: `id`, `username` (unik, NIM/admin), `email` (unik), `password_hash`, `role` (`mahasiswa`/`admin`), `nama_lengkap`, `nim`, `ipk`, `semester`, `prodi`, `penghasilan_ortu`, `created_at`.
+1. **`users`**: `id`, `username` (unik, NIM/admin), `email` (unik, domain Polines), `password_hash`, `role` (`mahasiswa`/`admin`), `is_verified` (boolean), `otp_code`, `otp_expires_at`, `nama_lengkap`, `nim`, `ipk`, `semester`, `prodi`, `penghasilan_ortu`, `created_at`.
 2. **`beasiswa`**: `id`, `nama`, `penyelenggara`, `min_ipk`, `min_semester`, `max_semester`, `max_penghasilan_ortu`, `prodi_diizinkan`, `wajib_esai` (boolean: menentukan mode Hybrid 60/40 vs 100% Rule-Based), `keywords_esai` (opsional jika `wajib_esai = false`), `nominal_bantuan`, `periode`.
 3. **`riwayat_simulasi`**: `id`, `user_id`, `nama`, `nim`, `ipk`, `semester`, `prodi`, `penghasilan_ortu`, `draf_esai`, `top_rekomendasi`, `top_score_hybrid`, `top_status`, `hasil_lengkap_json`, `created_at`.
 
 ### 5.3 Ringkasan Endpoint API
 - **Halaman & Publik:** `GET /` (landing), `GET /app` (SPA utama), `GET /api/beasiswa`
-- **Autentikasi (`/api/auth`):** `POST /login`, `POST /register`, `GET /me`, `POST /logout`
+- **Autentikasi (`/api/auth`):** `POST /login` (menerima Email Polines atau NIM/Username), `POST /register` (validasi NIM & email Polines + kirim OTP 6 digit), `POST /verify-otp`, `POST /resend-otp`, `GET /me`, `POST /logout`
 - **Simulasi:** `POST /api/simulasi-rekomendasi`
 - **Mahasiswa (`/api/mahasiswa`, role `mahasiswa`):** `GET /profil`, `PUT /profil`, `GET /riwayat`, `GET /riwayat/{id}`
 - **Admin (`/api/admin`, role `admin`):** `GET /stats`, `GET /beasiswa`, `POST /beasiswa`, `GET /beasiswa/{id}`, `PUT /beasiswa/{id}`, `DELETE /beasiswa/{id}`, `GET /riwayat`
@@ -216,10 +216,10 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
 - [x] Pembersihan UX (formulir awal kosong, hapus tombol demo, hapus fitur cetak, perbaikan tata letak kartu)
 
 ### Fase 2 — Penguatan Lingkup Polines (Rencana Lanjutan)
-- [ ] Implementasi flag `wajib_esai` pada model `beasiswa`, Panel Admin, dan engine rekomendasi (mode 100% Content-Based / Rule-Based untuk beasiswa tanpa syarat esai)
-- [ ] Validasi ketat format NIM Polines & domain email `@polines.ac.id` pada registrasi mahasiswa
+- [x] Implementasi flag `wajib_esai` pada model `beasiswa`, Panel Admin, dan engine rekomendasi (mode 100% Content-Based / Rule-Based untuk beasiswa tanpa syarat esai)
+- [x] Validasi ketat email mahasiswa `@mhs.polines.ac.id` (contoh: `nama.33424021@mhs.polines.ac.id`) + konfirmasi password + verifikasi OTP 6 digit via SMTP (dengan fallback simulasi lokal) pada registrasi mahasiswa
+- [x] Perbaikan sinkronisasi penuh tautan resmi beasiswa pemerintah di basis data & frontend (`kip-kuliah.kemdiktisaintek.go.id`, `beasiswaunggulan.kemendikdasmen.go.id`)
 - [ ] Manajemen Whitelist NIM aktif oleh Admin (impor CSV/Excel)
-- [ ] Perbaikan sinkronisasi penuh tautan resmi beasiswa pemerintah di basis data & frontend (`kip-kuliah.kemdiktisaintek.go.id`, `beasiswaunggulan.kemendikdasmen.go.id`)
 - [ ] Ekspansi master data ke seluruh jurusan/prodi di Politeknik Negeri Semarang
 
 ### Fase 3 — Integrasi Produksi Kampus (Pengembangan Jangka Panjang)
