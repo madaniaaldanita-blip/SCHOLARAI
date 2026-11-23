@@ -1,19 +1,10 @@
 import os
 from pathlib import Path
-from fastapi import FastAPI, Depends
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
-from sqlalchemy.orm import Session
-from database import get_db
-from models.beasiswa import Beasiswa
-from routers import auth_router, simulasi_router, mahasiswa_router, admin_router
-
-import os
-from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 from database import get_db, Base, engine, SessionLocal
 from models.user import User
@@ -31,6 +22,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 4,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "wajib_esai": True,
         "keywords_esai": "kepemimpinan, organisasi, soft skill, karakter, prestasi, aktif, pengembangan perangkat lunak",
         "nominal_bantuan": "Rp 700.000,-/bulan",
         "periode": "1 Tahun"
@@ -43,6 +35,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 6,
         "max_penghasilan_ortu": 5000000,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "wajib_esai": True,
         "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, peran",
         "nominal_bantuan": "Rp 1.000.000,-/bulan",
         "periode": "1 Tahun"
@@ -55,7 +48,8 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 6,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
-        "keywords_esai": "teknologi, inovasi, fintech, karir, keuangan, pemrograman, sistem",
+        "wajib_esai": False,
+        "keywords_esai": "",
         "nominal_bantuan": "Bantuan UKT + Tunjangan",
         "periode": "1 Tahun"
     },
@@ -67,6 +61,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 6,
         "max_penghasilan_ortu": 4000000,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "wajib_esai": True,
         "keywords_esai": "ekonomi, finansial, perjuangan, keluarga, pendidikan, bantuan",
         "nominal_bantuan": "Rp 750.000,-/bulan",
         "periode": "1 Tahun"
@@ -79,6 +74,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 2,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "wajib_esai": True,
         "keywords_esai": "pemimpin, dampak sosial, inovasi, integritas, komitmen, prestasi",
         "nominal_bantuan": "Tunjangan Bulanan + UKT",
         "periode": "Selama Studi"
@@ -91,7 +87,8 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 6,
         "max_penghasilan_ortu": 4000000,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
-        "keywords_esai": "ekonomi, kurang mampu, motivasi belajar, prestasi, keluarga",
+        "wajib_esai": False,
+        "keywords_esai": "",
         "nominal_bantuan": "Rp 950.000,-/bulan + UKT",
         "periode": "Selama Studi"
     },
@@ -103,15 +100,35 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 3,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "wajib_esai": True,
         "keywords_esai": "prestasi nasional, inovasi, kontribusi bangsa, akademik",
         "nominal_bantuan": "Rp 9.000.000,-/semester",
         "periode": "Selama Studi"
     }
 ]
 
+def ensure_schema_migrations():
+    """Migrasi ringan otomatis untuk menambahkan kolom wajib_esai pada tabel beasiswa lama."""
+    try:
+        inspector = inspect(engine)
+        if "beasiswa" in inspector.get_table_names():
+            cols = [c["name"] for c in inspector.get_columns("beasiswa")]
+            if "wajib_esai" not in cols:
+                with engine.begin() as conn:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_esai BOOLEAN NOT NULL DEFAULT 1"))
+                    # Set default tanpa esai untuk beasiswa administratif (KIP Kuliah & BCA Finance)
+                    conn.execute(text(
+                        "UPDATE beasiswa SET wajib_esai = 0 "
+                        "WHERE LOWER(nama) LIKE '%kip%' OR LOWER(nama) LIKE '%bca finance%'"
+                    ))
+                print("[SCHOLARAI] Migrasi kolom 'wajib_esai' pada tabel beasiswa berhasil.")
+    except Exception as e:
+        print(f"[SCHOLARAI] Catatan migrasi skema: {e}")
+
 def seed_database():
     try:
         Base.metadata.create_all(bind=engine)
+        ensure_schema_migrations()
         db = SessionLocal()
         try:
             if db.query(User).count() == 0:

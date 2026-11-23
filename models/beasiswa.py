@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, Numeric
+from sqlalchemy import Column, Integer, String, Text, Numeric, Boolean
 from database import Base
 
 class Beasiswa(Base):
@@ -12,7 +12,8 @@ class Beasiswa(Base):
     max_semester = Column(Integer, nullable=False)
     max_penghasilan_ortu = Column(Integer, nullable=True)
     prodi_diizinkan = Column(Text, nullable=False)
-    keywords_esai = Column(Text, nullable=False)
+    wajib_esai = Column(Boolean, nullable=False, default=True)
+    keywords_esai = Column(Text, nullable=True, default="")
     nominal_bantuan = Column(String(100), nullable=False)
     periode = Column(String(50), nullable=False)
 

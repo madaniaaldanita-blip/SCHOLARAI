@@ -141,7 +141,7 @@
             <span class="italic text-[#FDE047] font-light">Mahasiswa Polines</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-200 font-light leading-relaxed max-w-2xl">
-            Sistem menggabungkan verifikasi kriteria terstruktur basis data (bobot 60%) dan analisis kemiripan konten draf esai berbasis TF-IDF Sastrawi (bobot 40%), serta diperkaya ulasan kualitatif model AI Ollama Qwen 2.5.
+            Sistem menggunakan <strong>Adaptive Hybrid Filtering</strong>: verifikasi kriteria terstruktur (60%) + kemiripan esai TF-IDF Sastrawi (40%) untuk beasiswa bersyarat esai, serta <strong>100% Content-Based / Rule-Based Filtering</strong> untuk beasiswa tanpa syarat esai.
           </p>
         </div>
       </div>
@@ -204,11 +204,11 @@
 
             <div>
               <div class="flex justify-between items-center mb-1">
-                <label class="font-semibold text-slate-700 uppercase tracking-wider">Draf Esai Motivasi & Prestasi</label>
+                <label class="font-semibold text-slate-700 uppercase tracking-wider">Draf Esai Motivasi & Prestasi <span class="normal-case font-normal text-slate-400">(Opsional)</span></label>
                 <span class="text-[11px] text-slate-400" id="charCount">0 karakter</span>
               </div>
-              <textarea id="mhs_esai" rows="5" oninput="updateCharCounter()" required
-                placeholder="Tuliskan draf esai motivasi, kepemimpinan, prestasi, atau latar belakang finansial Anda di sini..."
+              <textarea id="mhs_esai" rows="5" oninput="updateCharCounter()"
+                placeholder="Opsional: Tuliskan draf esai motivasi/prestasi untuk beasiswa yang mewajibkan esai. Beasiswa tanpa syarat esai otomatis dihitung 100% Rule-Based."
                 class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none leading-relaxed text-xs"></textarea>
             </div>
 
@@ -237,12 +237,12 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 max-w-lg mx-auto text-left">
               <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
-                <span class="text-[10px] font-bold text-[#002D62] uppercase block"><i class="fa-solid fa-database mr-1"></i> Syarat 60%</span>
-                <p class="text-[11px] text-slate-600">Verifikasi aturan IPK, semester, prodi & batas gaji secara otomatis.</p>
+                <span class="text-[10px] font-bold text-[#002D62] uppercase block"><i class="fa-solid fa-database mr-1"></i> Rule-Based 60% / 100%</span>
+                <p class="text-[11px] text-slate-600">Verifikasi IPK, semester, prodi & gaji (100% untuk beasiswa tanpa esai).</p>
               </div>
               <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
-                <span class="text-[10px] font-bold text-indigo-700 uppercase block"><i class="fa-solid fa-brain mr-1"></i> Esai 40%</span>
-                <p class="text-[11px] text-slate-600">Cosine similarity teks esai terhadap kata kunci beasiswa.</p>
+                <span class="text-[10px] font-bold text-indigo-700 uppercase block"><i class="fa-solid fa-brain mr-1"></i> Esai TF-IDF 40%</span>
+                <p class="text-[11px] text-slate-600">Cosine similarity teks esai (khusus beasiswa dengan syarat esai).</p>
               </div>
               <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
                 <span class="text-[10px] font-bold text-emerald-700 uppercase block"><i class="fa-solid fa-robot mr-1"></i> Evaluasi AI</span>
@@ -259,17 +259,20 @@
 
               <div class="relative z-10 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="px-3 py-1 rounded-full bg-[#002D62] text-white text-[11px] font-black tracking-widest uppercase">
                       Peringkat #1
                     </span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
+                    <span id="resTopStatusBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
                       <i class="fa-solid fa-circle-check"></i> Sangat Direkomendasikan
+                    </span>
+                    <span id="resTopMethodBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#002D62] text-[10px] font-bold">
+                      Hybrid 60/40
                     </span>
                   </div>
                   <div class="text-right">
                     <span class="text-3xl font-black text-[#002D62] tracking-tight" id="resTopHybrid">0%</span>
-                    <span class="block text-[10px] text-slate-400 uppercase font-semibold">Skor Hybrid</span>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold" id="resTopScoreLabel">Skor Hybrid</span>
                   </div>
                 </div>
 
@@ -281,17 +284,17 @@
                 <!-- Score Breakdown Grid -->
                 <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
                   <div class="space-y-1">
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Kriteria Terstruktur (Bobot 60%)</span>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" id="resTopTerstrukturLabel">Kriteria Terstruktur (Bobot 60%)</span>
                     <div class="flex items-baseline gap-2">
                       <span class="text-lg font-black text-slate-800" id="resTopTerstruktur">0%</span>
                       <span class="text-[11px] text-emerald-600 font-semibold" id="resTopTerstrukturDetail">-</span>
                     </div>
                   </div>
                   <div class="space-y-1">
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Text Similarity Esai (Bobot 40%)</span>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" id="resTopTfidfLabel">Text Similarity Esai (Bobot 40%)</span>
                     <div class="flex items-baseline gap-2">
                       <span class="text-lg font-black text-slate-800" id="resTopTfidf">0%</span>
-                      <span class="text-[11px] text-[#002D62] font-semibold">TF-IDF Sastrawi</span>
+                      <span class="text-[11px] text-[#002D62] font-semibold" id="resTopTfidfDetail">TF-IDF Sastrawi</span>
                     </div>
                   </div>
                 </div>
@@ -529,9 +532,10 @@
           <p class="text-xs text-slate-600 leading-relaxed">
             Draf esai dan kata kunci beasiswa diubah menjadi vektor pembobotan TF-IDF lalu dihitung sudut kemiripannya:
           </p>
-          <div class="bg-indigo-50/60 p-3 rounded-xl border border-indigo-100 text-[11px] space-y-1 text-slate-700">
-            <div><strong>Skor Hybrid</strong> = (Skor Terstruktur &times; 60%) + (Skor Teks TF-IDF &times; 40%)</div>
-            <div class="text-[10px] text-slate-500">Memberikan keseimbangan antara kepatuhan syarat administratif dan kedalaman esai.</div>
+          <div class="bg-indigo-50/60 p-3 rounded-xl border border-indigo-100 text-[11px] space-y-1.5 text-slate-700">
+            <div><strong>Mode Hybrid (Beasiswa Wajib Esai):</strong> (Skor Terstruktur &times; 60%) + (Skor Teks TF-IDF &times; 40%)</div>
+            <div><strong>Mode Rule-Based (Tanpa Esai):</strong> Skor Terstruktur &times; 100% (tanpa penalti esai/TF-IDF)</div>
+            <div class="text-[10px] text-slate-500">Pembobotan otomatis menyesuaikan apakah penyelenggara beasiswa mensyaratkan unggahan esai atau tidak.</div>
           </div>
         </div>
       </div>
@@ -893,7 +897,18 @@
             class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
         </div>
 
-        <div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalWajibEsai" checked onchange="toggleModalKeywordsField()"
+              class="w-4 h-4 rounded text-[#002D62] focus:ring-[#002D62]">
+            <span class="font-bold text-slate-800">Beasiswa Mensyaratkan Upload Esai (Mode Hybrid 60/40)</span>
+          </label>
+          <p class="text-[10px] text-slate-500 pl-6">
+            Jika <strong>tidak dicentang</strong>, beasiswa ini dihitung <strong>100% Content-Based / Rule-Based Filtering</strong> (hanya IPK, semester, prodi, dan penghasilan orang tua) tanpa penalti TF-IDF.
+          </p>
+        </div>
+
+        <div id="modalKeywordsWrapper">
           <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Kata Kunci Esai (TF-IDF Similarity)</label>
           <textarea id="modalKeywords" rows="2.5" required placeholder="Pisahkan dengan tanda koma, contoh: kepemimpinan, organisasi, prestasi"
             class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none leading-relaxed">kepemimpinan, organisasi, soft skill, karakter, prestasi, aktif, pengembangan perangkat lunak</textarea>
@@ -982,8 +997,8 @@
 
     // Tab Switching Logic
     function switchTab(tabId) {
-      // Guard: Panel admin hanya bisa dibuka jika user adalah admin
-      if (tabId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+      // Guard: Panel admin & Eksplorasi TF-IDF hanya bisa dibuka jika user adalah admin
+      if ((tabId === 'admin' || tabId === 'tfidf') && (!currentUser || currentUser.role !== 'admin')) {
         showToast('Akses khusus Administrator. Silakan login terlebih dahulu.', 'error');
         openAuthModal();
         return;
@@ -1215,6 +1230,8 @@
               penyelenggara: b.penyelenggara,
               nominal: b.nominal_bantuan || "Bantuan UKT",
               periode: b.periode || "1 Tahun",
+              wajibEsai: b.wajib_esai !== undefined ? Boolean(b.wajib_esai) : true,
+              metode: b.metode_perhitungan || (b.wajib_esai === false ? "100% Rule-Based Filtering (Tanpa Esai)" : "Hybrid (60% Rule-Based + 40% TF-IDF)"),
               hybridScore: b.score_hybrid,
               matchTerstruktur: b.match_rate_terstruktur,
               textSim: b.score_text_similarity,
@@ -1236,7 +1253,7 @@
 
       // Fallback lokal jika backend tidak terhubung
       if (!apiSuccess && beasiswaData.length > 0) {
-        const esaiLower = esai.toLowerCase();
+        const esaiLower = (esai || "").toLowerCase();
         const results = beasiswaData.map(bsw => {
           const ipkOk = ipk >= bsw.min_ipk;
           const smtOk = smt >= bsw.min_smt && smt <= bsw.max_smt;
@@ -1245,15 +1262,24 @@
 
           const kriteriaLolos = [ipkOk, smtOk, prodiOk, gajiOk].filter(Boolean).length;
           const matchTerstruktur = (kriteriaLolos / 4.0) * 100;
+          const kws = Array.isArray(bsw.keywords) ? bsw.keywords.filter(Boolean) : [];
+          const wajibEsai = bsw.wajib_esai !== false && kws.length > 0;
 
-          let matchedKw = 0;
-          bsw.keywords.forEach(kw => {
-            if (esaiLower.includes(kw.toLowerCase()) || esaiLower.includes(kw.slice(0, 5))) {
-              matchedKw += 1;
-            }
-          });
-          const textSim = Math.min(95, Math.round((matchedKw / Math.max(1, bsw.keywords.length)) * 100 * 1.2));
-          const hybridScore = Math.round(((matchTerstruktur * 0.6) + (textSim * 0.4)) * 10) / 10;
+          let textSim = null;
+          let hybridScore = matchTerstruktur;
+          let metode = "100% Rule-Based Filtering (Tanpa Esai)";
+
+          if (wajibEsai) {
+            let matchedKw = 0;
+            kws.forEach(kw => {
+              if (esaiLower.includes(kw.toLowerCase()) || (kw.length >= 5 && esaiLower.includes(kw.slice(0, 5)))) {
+                matchedKw += 1;
+              }
+            });
+            textSim = esaiLower.trim() ? Math.min(95, Math.round((matchedKw / Math.max(1, kws.length)) * 100 * 1.2)) : 0;
+            hybridScore = Math.round(((matchTerstruktur * 0.6) + (textSim * 0.4)) * 10) / 10;
+            metode = "Hybrid (60% Rule-Based + 40% TF-IDF)";
+          }
 
           let status = "Tidak Lolos Kriteria Minimum";
           if (kriteriaLolos === 4) {
@@ -1262,6 +1288,8 @@
 
           return {
             ...bsw,
+            wajibEsai,
+            metode,
             matchTerstruktur,
             textSim,
             hybridScore,
@@ -1284,7 +1312,11 @@
           list: results
         };
 
-        if (currentSimulationResult.top.nama.includes("Djarum")) {
+        if (!currentSimulationResult.top.wajibEsai) {
+          currentSimulationResult.top.aiFeedback = "Beasiswa ini tidak mensyaratkan unggahan esai. Skor kelayakan dihitung 100% menggunakan Content-Based / Rule-Based Filtering berdasarkan persyaratan administratif.";
+        } else if (!esaiLower.trim()) {
+          currentSimulationResult.top.aiFeedback = "Draf esai belum diisi. Tambahkan draf esai motivasi untuk meningkatkan skor TF-IDF (40%) dan memperoleh ulasan AI.";
+        } else if (currentSimulationResult.top.nama.includes("Djarum")) {
           currentSimulationResult.top.aiFeedback = "Esai menunjukkan kekuatan luar biasa pada pengalaman memimpin himpunan mahasiswa dan inisiatif pengembangan software web. Saran perbaikan: tambahkan dampak konkret dari kegiatan pelatihan tersebut agar lebih selaras dengan visi Beasiswa Djarum Plus.";
         } else if (currentSimulationResult.top.nama.includes("KIP") || currentSimulationResult.top.nama.includes("KSE")) {
           currentSimulationResult.top.aiFeedback = "Esai sangat kuat dalam menggambarkan tekad belajar di tengah keterbatasan ekonomi keluarga. Saran perbaikan: tambahkan komitmen kontribusi Anda bagi Polines dan masyarakat setelah lulus studi.";
@@ -1309,11 +1341,62 @@
 
     function renderSimulationUI(data) {
       const top = data.top;
+      const isWajibEsai = top.wajibEsai !== false;
+
       document.getElementById('resTopNama').innerText = top.nama;
       document.getElementById('resTopPenyelenggara').innerText = `${top.penyelenggara} • Nominal: ${top.nominal} • Periode: ${top.periode}`;
       document.getElementById('resTopHybrid').innerText = `${top.hybridScore}%`;
       document.getElementById('resTopTerstruktur').innerText = `${top.matchTerstruktur}%`;
-      document.getElementById('resTopTfidf').innerText = `${top.textSim}%`;
+      document.getElementById('resTopTerstrukturDetail').innerText = top.matchTerstruktur === 100 ? '4/4 Syarat Lolos' : `${Math.round(top.matchTerstruktur / 25)}/4 Syarat Lolos`;
+
+      // Dynamic Status Badge
+      const statusBadge = document.getElementById('resTopStatusBadge');
+      if (statusBadge) {
+        const isTopLolos = top.status !== 'Tidak Lolos Kriteria Minimum';
+        const statusCls = top.status === 'Sangat Direkomendasikan'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (isTopLolos ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
+        const statusIcon = isTopLolos ? 'fa-circle-check' : 'fa-circle-xmark';
+        statusBadge.className = `px-2.5 py-0.5 rounded-full ${statusCls} text-[11px] font-bold flex items-center gap-1`;
+        statusBadge.innerHTML = `<i class="fa-solid ${statusIcon}"></i> ${top.status}`;
+      }
+
+      // Dynamic Method & Breakdown Labels (Hybrid 60/40 vs 100% Rule-Based)
+      const methodBadge = document.getElementById('resTopMethodBadge');
+      const scoreLabel = document.getElementById('resTopScoreLabel');
+      const terstrukturLabel = document.getElementById('resTopTerstrukturLabel');
+      const tfidfLabel = document.getElementById('resTopTfidfLabel');
+      const tfidfVal = document.getElementById('resTopTfidf');
+      const tfidfDetail = document.getElementById('resTopTfidfDetail');
+
+      if (isWajibEsai) {
+        if (methodBadge) {
+          methodBadge.className = 'px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold';
+          methodBadge.innerText = 'Hybrid 60/40 (Wajib Esai)';
+        }
+        if (scoreLabel) scoreLabel.innerText = 'Skor Hybrid';
+        if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur (Bobot 60%)';
+        if (tfidfLabel) tfidfLabel.innerText = 'Text Similarity Esai (Bobot 40%)';
+        if (tfidfVal) tfidfVal.innerText = `${top.textSim !== null && top.textSim !== undefined ? top.textSim : 0}%`;
+        if (tfidfDetail) {
+          tfidfDetail.innerText = 'TF-IDF Sastrawi';
+          tfidfDetail.className = 'text-[11px] text-[#002D62] font-semibold';
+        }
+      } else {
+        if (methodBadge) {
+          methodBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold';
+          methodBadge.innerText = '100% Rule-Based (Tanpa Esai)';
+        }
+        if (scoreLabel) scoreLabel.innerText = 'Skor Rule-Based';
+        if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur (Bobot 100%)';
+        if (tfidfLabel) tfidfLabel.innerText = 'Text Similarity Esai';
+        if (tfidfVal) tfidfVal.innerText = 'N/A';
+        if (tfidfDetail) {
+          tfidfDetail.innerText = 'Tidak Dipersyaratkan';
+          tfidfDetail.className = 'text-[11px] text-slate-500 font-semibold';
+        }
+      }
+
       document.getElementById('resTopAiFeedback').innerText = `"${top.aiFeedback || 'Draf esai telah diverifikasi dan siap dikirim.'}"`;
 
       // Verification Checkmarks
@@ -1348,6 +1431,10 @@
         const isLolos = item.status !== 'Tidak Lolos Kriteria Minimum';
         const badgeColor = item.status === 'Sangat Direkomendasikan' ? 'bg-emerald-100 text-emerald-800' : (isLolos ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
         const icon = isLolos ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-500';
+        const itemWajibEsai = item.wajibEsai !== false;
+        const methodPill = itemWajibEsai
+          ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Hybrid 60/40</span>'
+          : '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">100% Rule-Based</span>';
 
         const matchedBsw = beasiswaData.find(b => b.nama.toLowerCase().includes(item.nama.toLowerCase()) || item.nama.toLowerCase().includes(b.nama.toLowerCase()));
         const bswId = matchedBsw ? matchedBsw.id : 1;
@@ -1357,11 +1444,12 @@
             <div class="flex items-center gap-3">
               <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">#${idx + 2}</span>
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <h5 class="font-bold text-xs text-slate-900">${item.nama}</h5>
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">
                     <i class="fa-solid ${icon} mr-1"></i>${item.status}
                   </span>
+                  ${methodPill}
                 </div>
                 <p class="text-[11px] text-slate-500 mt-0.5">${item.penyelenggara} • ${item.nominal} • ${item.periode}</p>
                 <div class="mt-1.5">
@@ -1374,7 +1462,7 @@
             </div>
             <div class="text-right shrink-0">
               <span class="text-base font-black text-slate-800">${item.hybridScore}%</span>
-              <span class="block text-[9px] text-slate-400 uppercase font-semibold">Skor</span>
+              <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemWajibEsai ? 'Hybrid' : 'Rule-Based'}</span>
             </div>
           </div>
         `;
@@ -1740,7 +1828,8 @@
         { label: "Syarat Minimum IPK", valA: a.min_ipk, valB: b.min_ipk },
         { label: "Syarat Semester Aktif", valA: `Semester ${a.min_smt} s/d ${a.max_smt}`, valB: `Semester ${b.min_smt} s/d ${b.max_smt}` },
         { label: "Batasan Gaji Orang Tua", valA: a.max_gaji ? `Maks. Rp ${a.max_gaji.toLocaleString()}/bln` : "Tanpa batasan", valB: b.max_gaji ? `Maks. Rp ${b.max_gaji.toLocaleString()}/bln` : "Tanpa batasan" },
-        { label: "Fokus Kata Kunci Esai", valA: a.keywords.slice(0, 4).join(", "), valB: b.keywords.slice(0, 4).join(", ") }
+        { label: "Metode Seleksi Esai", valA: a.wajib_esai === false ? "Tanpa Esai (100% Rule-Based)" : "Wajib Esai (Hybrid 60/40)", valB: b.wajib_esai === false ? "Tanpa Esai (100% Rule-Based)" : "Wajib Esai (Hybrid 60/40)" },
+        { label: "Fokus Kata Kunci Esai", valA: a.wajib_esai === false ? "Tidak dipersyaratkan" : (a.keywords.slice(0, 4).join(", ") || "-"), valB: b.wajib_esai === false ? "Tidak dipersyaratkan" : (b.keywords.slice(0, 4).join(", ") || "-") }
       ];
 
       const tbody = document.getElementById('compTableBody');
@@ -1761,11 +1850,20 @@
       const grid = document.getElementById('tfidfKeywordGrid');
       grid.innerHTML = '';
       beasiswaData.forEach(b => {
+        const isEsai = b.wajib_esai !== false && Array.isArray(b.keywords) && b.keywords.filter(Boolean).length > 0;
         const item = `
           <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
-            <h4 class="font-bold text-xs text-slate-900">${b.nama}</h4>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-xs text-slate-900">${b.nama}</h4>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${isEsai ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-900'}">
+                ${isEsai ? 'Hybrid 60/40' : '100% Rule-Based'}
+              </span>
+            </div>
             <div class="flex flex-wrap gap-1.5">
-              ${b.keywords.map(kw => `<span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-mono text-slate-700">${kw}</span>`).join('')}
+              ${isEsai
+                ? b.keywords.filter(Boolean).map(kw => `<span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-mono text-slate-700">${kw}</span>`).join('')
+                : '<span class="text-[11px] text-slate-500 italic">Tidak mensyaratkan esai — dinilai 100% berdasarkan kriteria administratif (Rule-Based).</span>'
+              }
             </div>
           </div>
         `;
@@ -1836,7 +1934,8 @@
         const maxSmt = b.max_semester !== undefined ? b.max_semester : b.max_smt;
         const maxGaji = b.max_penghasilan_ortu !== undefined ? b.max_penghasilan_ortu : b.max_gaji;
         const nominal = b.nominal_bantuan || b.nominal || '-';
-        const keywords = Array.isArray(b.keywords) ? b.keywords.slice(0, 3).join(', ') : (b.keywords_esai ? b.keywords_esai.split(',').slice(0, 3).join(', ') : '-');
+        const isWajibEsai = b.wajib_esai !== false;
+        const keywords = Array.isArray(b.keywords) ? b.keywords.filter(Boolean).slice(0, 3).join(', ') : (b.keywords_esai ? b.keywords_esai.split(',').map(s => s.trim()).filter(Boolean).slice(0, 3).join(', ') : '');
 
         const row = `
           <tr class="hover:bg-slate-50 transition">
@@ -1856,8 +1955,11 @@
               <strong class="text-[#002D62] font-bold block">${nominal}</strong>
               <span class="text-[10px] text-slate-500">${b.periode || '1 Tahun'}</span>
             </td>
-            <td class="p-3.5 max-w-xs truncate text-[11px] font-mono text-slate-600">
-              ${keywords}...
+            <td class="p-3.5 max-w-xs text-[11px]">
+              ${isWajibEsai
+                ? `<span class="inline-block mb-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[9px] font-bold">Hybrid 60/40</span><div class="truncate font-mono text-slate-600">${keywords || '-'}</div>`
+                : `<span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">100% Rule-Based (Tanpa Esai)</span>`
+              }
             </td>
             <td class="p-3.5 text-center">
               <div class="flex items-center justify-center gap-1.5">
@@ -1880,6 +1982,21 @@
       loadAdminBeasiswa(q);
     }
 
+    function toggleModalKeywordsField() {
+      const isChecked = document.getElementById('modalWajibEsai').checked;
+      const kwInput = document.getElementById('modalKeywords');
+      const kwWrap = document.getElementById('modalKeywordsWrapper');
+      if (isChecked) {
+        kwInput.required = true;
+        kwInput.disabled = false;
+        kwWrap.classList.remove('opacity-50');
+      } else {
+        kwInput.required = false;
+        kwInput.disabled = true;
+        kwWrap.classList.add('opacity-50');
+      }
+    }
+
     // Modal Tambah / Edit
     function openTambahModal() {
       document.getElementById('beasiswaModalTitle').innerText = 'Tambah Beasiswa Baru';
@@ -1893,7 +2010,9 @@
       document.getElementById('modalNominal').value = 'Rp 1.000.000,-/bulan';
       document.getElementById('modalPeriode').value = '1 Tahun';
       document.getElementById('modalProdi').value = 'D3 Teknik Informatika, D4 Teknik Informatika';
+      document.getElementById('modalWajibEsai').checked = true;
       document.getElementById('modalKeywords').value = 'teknologi, kepemimpinan, prestasi, akademik';
+      toggleModalKeywordsField();
       document.getElementById('beasiswaModal').classList.remove('hidden');
     }
 
@@ -1922,7 +2041,9 @@
       document.getElementById('modalNominal').value = item.nominal_bantuan || item.nominal || '';
       document.getElementById('modalPeriode').value = item.periode || '1 Tahun';
       document.getElementById('modalProdi').value = item.prodi_diizinkan || item.prodi || 'D3 Teknik Informatika, D4 Teknik Informatika';
+      document.getElementById('modalWajibEsai').checked = item.wajib_esai !== false;
       document.getElementById('modalKeywords').value = Array.isArray(item.keywords) ? item.keywords.join(', ') : (item.keywords_esai || '');
+      toggleModalKeywordsField();
 
       document.getElementById('beasiswaModal').classList.remove('hidden');
     }
@@ -1937,6 +2058,7 @@
       const isEdit = !!id;
       const btn = document.getElementById('btnSubmitBswModal');
 
+      const wajibEsai = document.getElementById('modalWajibEsai').checked;
       const payload = {
         nama: document.getElementById('modalNama').value.trim(),
         penyelenggara: document.getElementById('modalPenyelenggara').value.trim(),
@@ -1947,7 +2069,8 @@
         nominal_bantuan: document.getElementById('modalNominal').value.trim(),
         periode: document.getElementById('modalPeriode').value.trim(),
         prodi_diizinkan: document.getElementById('modalProdi').value.trim(),
-        keywords_esai: document.getElementById('modalKeywords').value.trim()
+        wajib_esai: wajibEsai,
+        keywords_esai: wajibEsai ? document.getElementById('modalKeywords').value.trim() : ""
       };
 
       btn.disabled = true;
@@ -2055,54 +2178,14 @@
     }
 
     // ================= INITIAL DATA LOADING =================
-    async function fetchLiveBeasiswa() {
-      try {
-        const res = await fetch('/api/beasiswa');
-        if (res.ok) {
-          const resData = await res.json();
-          if (resData.data && resData.data.length > 0) {
-            beasiswaData = resData.data.map(b => {
-              const matchedFallback = beasiswaDataFallback.find(fb => 
-                fb.nama.toLowerCase().includes(b.nama.toLowerCase()) || 
-                b.nama.toLowerCase().includes(fb.nama.toLowerCase())
-              );
-              return {
-                id: b.id,
-                nama: b.nama,
-                penyelenggara: b.penyelenggara,
-                kategori: (b.nama.toLowerCase().includes('kip') || b.nama.toLowerCase().includes('kse')) ? 'afirmasi' : 'prestasi',
-                min_ipk: parseFloat(b.min_ipk),
-                min_smt: b.min_semester,
-                max_smt: b.max_semester,
-                max_gaji: b.max_penghasilan_ortu,
-                prodi: b.prodi_diizinkan,
-                nominal: b.nominal_bantuan,
-                periode: b.periode,
-                url: matchedFallback ? matchedFallback.url : "https://polines.ac.id",
-                deskripsi: matchedFallback ? matchedFallback.deskripsi : "Program beasiswa pendidikan tinggi terakreditasi resmi.",
-                syarat_lengkap: matchedFallback ? matchedFallback.syarat_lengkap : [
-                  `Mahasiswa aktif semester ${b.min_semester} - ${b.max_semester}`,
-                  `IPK minimal ${b.min_ipk}`,
-                  b.max_penghasilan_ortu ? `Penghasilan orang tua maksimal Rp ${Number(b.max_penghasilan_ortu).toLocaleString()}` : "Terbuka untuk semua latar belakang finansial"
-                ],
-                jadwal_resmi: matchedFallback ? matchedFallback.jadwal_resmi : "Siklus Tahunan (Sesuai Edaran Resmi)",
-                status_pendaftaran: matchedFallback ? matchedFallback.status_pendaftaran : "Dibuka",
-                keywords: typeof b.keywords_esai === 'string' ? b.keywords_esai.split(',').map(s => s.trim()) : (b.keywords || [])
-              };
-            });
-          }
-        }
-      } catch (err) {
-        console.log("Memuat beasiswa default...", err);
-      }
-
-    // Fallback data lengkap dengan link dan ketentuan resmi
+    // Fallback data lengkap dengan link dan ketentuan resmi (dideklarasikan sebelum fetchLiveBeasiswa)
     const beasiswaDataFallback = [
           {
             id: 1,
             nama: "Beasiswa Djarum Plus",
             penyelenggara: "Djarum Foundation",
             kategori: "prestasi",
+            wajib_esai: true,
             min_ipk: 3.00,
             min_smt: 4,
             max_smt: 4,
@@ -2131,6 +2214,7 @@
             nama: "Beasiswa Bank Indonesia (GenBI)",
             penyelenggara: "Bank Indonesia",
             kategori: "prestasi",
+            wajib_esai: true,
             min_ipk: 3.00,
             min_smt: 3,
             max_smt: 6,
@@ -2159,6 +2243,7 @@
             nama: "Beasiswa BCA Finance",
             penyelenggara: "BCA Finance",
             kategori: "prestasi",
+            wajib_esai: false,
             min_ipk: 3.25,
             min_smt: 4,
             max_smt: 6,
@@ -2169,7 +2254,7 @@
             status_pendaftaran: "Dibuka",
             jadwal_resmi: "Juni – Juli (Tahunan)",
             url: "https://bcafinance.co.id",
-            deskripsi: "Bantuan pembiayaan dana pendidikan perguruan tinggi dan pelatihan persiapan karir terstruktur dari BCA Finance bagi mahasiswa berprestasi nasional.",
+            deskripsi: "Bantuan pembiayaan dana pendidikan perguruan tinggi dan pelatihan persiapan karir terstruktur dari BCA Finance bagi mahasiswa berprestasi nasional (seleksi administratif & tes daring tanpa syarat upload esai).",
             syarat_lengkap: [
               "Mahasiswa aktif D4 atau S1 perguruan tinggi negeri (PTN) maupun swasta (PTS).",
               "Sedang menempuh semester 4 hingga semester 6 saat pendaftaran dibuka.",
@@ -2179,13 +2264,14 @@
               "Diutamakan aktif dalam organisasi kemahasiswaan atau kepemudaan non-politik.",
               "Bebas dari penyalahgunaan NAPZA dan tidak pernah terlibat kasus hukum pidana."
             ],
-            keywords: ["teknologi", "inovasi", "fintech", "karir", "keuangan", "pemrograman", "sistem"]
+            keywords: []
           },
           {
             id: 4,
             nama: "Beasiswa Karya Salemba Empat (KSE)",
             penyelenggara: "Yayasan KSE",
             kategori: "afirmasi",
+            wajib_esai: true,
             min_ipk: 3.00,
             min_smt: 2,
             max_smt: 6,
@@ -2214,6 +2300,7 @@
             nama: "Beasiswa Tanoto Foundation (TELADAN)",
             penyelenggara: "Tanoto Foundation",
             kategori: "prestasi",
+            wajib_esai: true,
             min_ipk: 3.00,
             min_smt: 1,
             max_smt: 2,
@@ -2238,9 +2325,10 @@
           },
           {
             id: 6,
-            nama: "KIP Kuliah (KIP-K Kemendikbud)",
-            penyelenggara: "Puslapdik Kemendikbudristek",
+            nama: "KIP Kuliah (KIP-K Kemdiktisaintek)",
+            penyelenggara: "Puslapdik Kemdiktisaintek",
             kategori: "afirmasi",
+            wajib_esai: false,
             min_ipk: 2.75,
             min_smt: 1,
             max_smt: 6,
@@ -2250,8 +2338,8 @@
             periode: "Selama Masa Studi Normal",
             status_pendaftaran: "Dibuka",
             jadwal_resmi: "Siklus SNBP/SNBT/Mandiri",
-            url: "https://kip-kuliah.kemdikbud.go.id",
-            deskripsi: "Bantuan biaya pendidikan tinggi dari Pemerintah Republik Indonesia untuk mahasiswa berpotensi akademik yang memiliki keterbatasan ekonomi keluarga.",
+            url: "https://kip-kuliah.kemdiktisaintek.go.id",
+            deskripsi: "Bantuan biaya pendidikan tinggi dari Pemerintah Republik Indonesia untuk mahasiswa berpotensi akademik yang memiliki keterbatasan ekonomi keluarga (verifikasi administratif & ekonomi tanpa syarat esai).",
             syarat_lengkap: [
               "Lulusan SMA/SMK/sederajat tahun berjalan atau maksimal 2 tahun sebelumnya.",
               "Memiliki NIK, NISN, dan NPSN yang valid terdaftar di Dapodik.",
@@ -2261,13 +2349,14 @@
               "Mempertahankan batas evaluasi IPK minimum perguruan tinggi (umumnya IPK >= 2.75).",
               "Mengunggah foto kondisi rumah tampak depan, ruang keluarga, dan struk daya listrik."
             ],
-            keywords: ["ekonomi", "kurang mampu", "motivasi belajar", "prestasi", "keluarga"]
+            keywords: []
           },
           {
             id: 7,
-            nama: "Beasiswa Unggulan Kemendikbud",
-            penyelenggara: "Kemendikbudristek",
+            nama: "Beasiswa Unggulan Kemendikdasmen",
+            penyelenggara: "Kemendikdasmen",
             kategori: "prestasi",
+            wajib_esai: true,
             min_ipk: 3.25,
             min_smt: 1,
             max_smt: 3,
@@ -2277,7 +2366,7 @@
             periode: "Selama Masa Studi Normal",
             status_pendaftaran: "Belum Dimulai",
             jadwal_resmi: "Juli – Agustus (Tahunan)",
-            url: "https://beasiswaunggulan.kemdikbud.go.id",
+            url: "https://beasiswaunggulan.kemendikdasmen.go.id",
             deskripsi: "Beasiswa bergengsi pemerintah bagi putra-putri terbaik bangsa yang memiliki prestasi tingkat nasional/internasional serta rekam jejak kontribusi akademik luar biasa.",
             syarat_lengkap: [
               "Mahasiswa baru (maksimal semester 3 untuk mahasiswa on-going).",
@@ -2291,6 +2380,53 @@
             keywords: ["prestasi nasional", "inovasi", "kontribusi bangsa", "akademik"]
           }
         ];
+
+    async function fetchLiveBeasiswa() {
+      try {
+        const res = await fetch('/api/beasiswa');
+        if (res.ok) {
+          const resData = await res.json();
+          if (resData.data && resData.data.length > 0) {
+            beasiswaData = resData.data.map(b => {
+              const matchedFallback = beasiswaDataFallback.find(fb => 
+                fb.nama.toLowerCase().includes(b.nama.toLowerCase()) || 
+                b.nama.toLowerCase().includes(fb.nama.toLowerCase()) ||
+                (b.nama.toLowerCase().includes('kip') && fb.nama.toLowerCase().includes('kip')) ||
+                (b.nama.toLowerCase().includes('unggulan') && fb.nama.toLowerCase().includes('unggulan'))
+              );
+              const kws = typeof b.keywords_esai === 'string'
+                ? b.keywords_esai.split(',').map(s => s.trim()).filter(Boolean)
+                : (b.keywords || []);
+              return {
+                id: b.id,
+                nama: b.nama,
+                penyelenggara: b.penyelenggara,
+                kategori: (b.nama.toLowerCase().includes('kip') || b.nama.toLowerCase().includes('kse')) ? 'afirmasi' : 'prestasi',
+                wajib_esai: b.wajib_esai !== undefined ? Boolean(b.wajib_esai) : (matchedFallback ? matchedFallback.wajib_esai : kws.length > 0),
+                min_ipk: parseFloat(b.min_ipk),
+                min_smt: b.min_semester,
+                max_smt: b.max_semester,
+                max_gaji: b.max_penghasilan_ortu,
+                prodi: b.prodi_diizinkan,
+                nominal: b.nominal_bantuan,
+                periode: b.periode,
+                url: matchedFallback ? matchedFallback.url : "https://polines.ac.id",
+                deskripsi: matchedFallback ? matchedFallback.deskripsi : "Program beasiswa pendidikan tinggi terakreditasi resmi.",
+                syarat_lengkap: matchedFallback ? matchedFallback.syarat_lengkap : [
+                  `Mahasiswa aktif semester ${b.min_semester} - ${b.max_semester}`,
+                  `IPK minimal ${b.min_ipk}`,
+                  b.max_penghasilan_ortu ? `Penghasilan orang tua maksimal Rp ${Number(b.max_penghasilan_ortu).toLocaleString()}` : "Terbuka untuk semua latar belakang finansial"
+                ],
+                jadwal_resmi: matchedFallback ? matchedFallback.jadwal_resmi : "Siklus Tahunan (Sesuai Edaran Resmi)",
+                status_pendaftaran: matchedFallback ? matchedFallback.status_pendaftaran : "Dibuka",
+                keywords: kws
+              };
+            });
+          }
+        }
+      } catch (err) {
+        console.log("Memuat beasiswa default...", err);
+      }
 
       // Jika API tidak memiliki data, gunakan fallback
       if (beasiswaData.length === 0) {
