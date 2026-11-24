@@ -43,7 +43,7 @@ DATA_BEASISWA_DEFAULT = [
     {
         "nama": "Beasiswa BCA Finance",
         "penyelenggara": "BCA Finance",
-        "min_ipk": 3.30,
+        "min_ipk": 3.50,
         "min_semester": 4,
         "max_semester": 6,
         "max_penghasilan_ortu": None,
@@ -75,6 +75,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_penghasilan_ortu": 2327386,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
         "wajib_esai": False,
+        "untuk_mahasiswa_aktif": False,
         "keywords_esai": "",
         "nominal_bantuan": "Biaya pendidikan + biaya hidup Rp 800.000-1.400.000/bln",
         "periode": "Selama masa studi (maks. 8 semester)"
@@ -111,6 +112,20 @@ def ensure_schema_migrations():
                         "WHERE LOWER(nama) LIKE '%kip%' OR LOWER(nama) LIKE '%bca finance%'"
                     ))
                 print("[SCHOLARAI] Migrasi kolom 'wajib_esai' pada tabel beasiswa berhasil.")
+
+            cols = [c["name"] for c in inspector.get_columns("beasiswa")]
+            if "untuk_mahasiswa_aktif" not in cols:
+                with engine.begin() as conn:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN untuk_mahasiswa_aktif BOOLEAN NOT NULL DEFAULT 1"))
+                    conn.execute(text(
+                        "UPDATE beasiswa SET untuk_mahasiswa_aktif = 0 "
+                        "WHERE nama = 'KIP Kuliah (KIPK)'"
+                    ))
+                    conn.execute(text(
+                        "UPDATE beasiswa SET min_ipk = 3.50 "
+                        "WHERE nama = 'Beasiswa BCA Finance'"
+                    ))
+                print("[SCHOLARAI] Migrasi sasaran pendaftar dan koreksi IPK BCA selesai.")
 
         if "users" in table_names:
             user_cols = [c["name"] for c in inspector.get_columns("users")]
@@ -166,7 +181,7 @@ def seed_database():
                 for b in DATA_BEASISWA_DEFAULT:
                     db.add(Beasiswa(**b))
                 db.commit()
-                print("[SCHOLARAI] Data master 7 beasiswa riil berhasil dimuat.")
+                print(f"[SCHOLARAI] Data master {len(DATA_BEASISWA_DEFAULT)} beasiswa riil berhasil dimuat.")
         finally:
             db.close()
     except Exception as e:
@@ -179,7 +194,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="SCHOLARAI — Sistem Simulasi Rekomendasi Beasiswa",
-    description="Sistem Rekomendasi Beasiswa Swasta & BUMN Berbasis Hybrid Filtering & Text Similarity",
+    description="Sistem Simulasi Rekomendasi Beasiswa Berbasis Kriteria Terstruktur dan Kemiripan Esai",
     version="2.0.0",
     lifespan=lifespan
 )

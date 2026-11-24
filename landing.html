@@ -264,6 +264,8 @@
       white-space: nowrap;
     }
     .stat .lbl { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.88); font-weight: 500; }
+    .hero-note { margin-top: 18px; max-width: 900px; color: rgba(255,255,255,.72); font-size: 12.5px; line-height: 1.7; }
+    .image-note { margin-top: 18px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; }
     @media (max-width: 820px) {
       .stats-panel { grid-template-columns: 1fr; padding: 28px; }
       .stat + .stat { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,.22); padding-top: 22px; }
@@ -594,7 +596,7 @@
     <div class="container">
       <div class="badge-pill reveal"><span class="dot"></span> SISTEM REKOMENDASI BEASISWA</div>
       <h1 class="reveal">Temukan beasiswa yang paling <span class="accent">cocok dengan profilmu</span></h1>
-      <p class="lead reveal">SCHOLARAI merekomendasikan beasiswa untuk mahasiswa Polines menggunakan metode Hybrid Filtering — menggabungkan kriteria akademik dan analisis kemiripan esai berbasis AI.</p>
+      <p class="lead reveal">SCHOLARAI memeringkat beasiswa untuk mahasiswa Polines dengan menggabungkan kriteria akademik dan kemiripan esai TF-IDF. Ulasan AI melalui Ollama bersifat opsional dan tidak menentukan skor inti.</p>
 
       <div class="hero-cards">
         <a href="/app" class="hero-card reveal">
@@ -605,7 +607,7 @@
           </span>
           <span class="hc-text">
             <h3>Coba Simulasi</h3>
-            <p>Isi profil &amp; draf esaimu, dapatkan rekomendasi beserta skor kelayakan.</p>
+            <p>Isi profil &amp; draf esaimu, dapatkan rekomendasi beserta skor simulasi.</p>
           </span>
           <span class="hc-arrow">→</span>
         </a>
@@ -617,7 +619,7 @@
           </span>
           <span class="hc-text">
             <h3>Jelajahi Beasiswa</h3>
-            <p>Lihat katalog beasiswa mitra yang tersedia untuk mahasiswa Polines.</p>
+            <p>Lihat katalog master data dan ringkasan syarat dari sumber resmi.</p>
           </span>
           <span class="hc-arrow">→</span>
         </a>
@@ -625,18 +627,19 @@
 
       <div class="stats-panel reveal">
         <div class="stat">
-          <span class="num" data-target="7" data-suffix="+">0</span>
-          <span class="lbl">Program Beasiswa Mitra</span>
+          <span class="num" id="catalogCount">—</span>
+          <span class="lbl" id="catalogCountLabel">Program di Master Data</span>
         </div>
         <div class="stat">
           <span class="num" data-target="60" data-suffix="%">0</span>
-          <span class="lbl">Bobot Rule-Based Filtering (Kriteria)</span>
+          <span class="lbl">Bobot Dasar Kriteria (Hybrid)</span>
         </div>
         <div class="stat">
           <span class="num" data-target="40" data-suffix="%">0</span>
-          <span class="lbl">Bobot Content-Based Similarity (Esai)</span>
+          <span class="lbl">Bobot Dasar Esai TF-IDF (Hybrid)</span>
         </div>
       </div>
+      <p class="hero-note reveal">Bobot 60:40 adalah parameter awal desain, bukan bobot yang terbukti optimal. TF-IDF mengukur kemiripan kata, bukan prediksi kelolosan. SCHOLARAI bukan portal pendaftaran resmi dan tidak menjamin penerimaan beasiswa.</p>
     </div>
   </header>
 
@@ -645,8 +648,8 @@
     <div class="container">
       <div class="sec-head reveal">
         <span class="sec-tag">Katalog Beasiswa</span>
-        <h2>Beasiswa mitra yang <span class="accent">masuk sistem rekomendasi</span></h2>
-        <p>SCHOLARAI memuat data beasiswa riil di lingkungan Politeknik Negeri Semarang — dari beasiswa pemerintah hingga program yayasan dan perusahaan.</p>
+        <h2>Program beasiswa yang <span class="accent">dirujuk oleh SCHOLARAI</span></h2>
+        <p>Katalog diambil dari master data aplikasi, mencakup program pemerintah, yayasan, dan perusahaan. Status pendaftaran tidak dipantau real-time.</p>
       </div>
       <div class="galeri-grid">
         <div class="photo-card reveal">
@@ -658,15 +661,16 @@
           <div class="photo-card">
             <span class="chip">KIP-Kuliah</span>
             <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Suasana kelas mahasiswa">
-            <span class="caption">Kartu Indonesia Pintar Kuliah — beasiswa pemerintah bagi mahasiswa berprestasi</span>
+            <span class="caption">KIP Kuliah — bantuan pemerintah bagi calon mahasiswa yang memenuhi ketentuan ekonomi; tidak masuk peringkat mahasiswa aktif</span>
           </div>
           <div class="photo-card">
             <span class="chip">Beasiswa Unggulan</span>
             <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Wisuda mahasiswa">
-            <span class="caption">Program Kemendikdasmen untuk mahasiswa dengan IPK minimal 2,75 dan prestasi nasional</span>
+            <span class="caption">Program Kemendikdasmen; jalur on-going antara lain mensyaratkan IPK minimum 2,75, dengan ketentuan lain sesuai jalur</span>
           </div>
         </div>
       </div>
+      <p class="image-note reveal">Foto bersifat ilustratif dari Unsplash, bukan dokumentasi kegiatan SCHOLARAI. Ringkasan program dikurasi per 23 November 2026; periksa situs resmi untuk ketentuan terkini.</p>
     </div>
   </section>
 
@@ -681,16 +685,16 @@
           <span class="m-chip">Rule-Based Filtering</span>
           <span class="m-chip">TF-IDF Sastrawi</span>
           <span class="m-chip">Cosine Similarity</span>
-          <span class="m-chip y">AI Feedback — Qwen 2.5</span>
+          <span class="m-chip y">Ulasan AI Opsional — Ollama</span>
         </div>
         <div class="quote-box">
           <span class="qmark">“</span>
-          <blockquote>Rekomendasi tepat sasaran, esai semakin matang.</blockquote>
+          <blockquote>Skor membantu membandingkan profil dengan master data; keputusan akhir tetap berada pada penyelenggara beasiswa.</blockquote>
         </div>
       </div>
       <div class="tentang-img reveal">
         <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" alt="Ilustrasi teknologi dan presentasi">
-        <span class="float-badge">★ Skor Hybrid + Evaluasi AI</span>
+        <span class="float-badge">★ TF-IDF + Ulasan AI Opsional</span>
       </div>
     </div>
   </section>
@@ -710,11 +714,11 @@
             </svg>
           </span>
           <h3>Untuk Mahasiswa</h3>
-          <p>Isi profil akademik dan draf esai motivasimu, lalu sistem menghitung skor kelayakan setiap beasiswa secara otomatis.</p>
+          <p>Isi profil akademik dan draf esai motivasimu, lalu sistem menghitung skor rekomendasi untuk beasiswa yang berlaku dalam simulasi mahasiswa aktif.</p>
           <ul>
             <li><span class="ck">✓</span> Simulasi rekomendasi gratis</li>
-            <li><span class="ck">✓</span> Evaluasi &amp; saran perbaikan esai oleh AI</li>
-            <li><span class="ck">✓</span> Peringkat beasiswa paling sesuai profil</li>
+            <li><span class="ck">✓</span> Ulasan AI opsional jika layanan Ollama aktif</li>
+            <li><span class="ck">✓</span> Peringkat berdasarkan profil dan master data</li>
           </ul>
           <a href="/app" class="btn btn-outline-blue">Coba Simulasi →</a>
         </div>
@@ -727,8 +731,8 @@
           <h3>Untuk Pengelola / Admin</h3>
           <p>Kelola katalog beasiswa dan basis data kriteria melalui dashboard, serta pantau hasil simulasi rekomendasi mahasiswa.</p>
           <ul>
-            <li><span class="ck">✓</span> Katalog 6 program beasiswa mitra</li>
-            <li><span class="ck">✓</span> Basis data kriteria terstruktur (MySQL)</li>
+            <li><span class="ck">✓</span> Katalog mengikuti master data server</li>
+            <li><span class="ck">✓</span> Basis data kriteria terstruktur</li>
             <li><span class="ck">✓</span> API dokumentasi lengkap (Swagger)</li>
           </ul>
           <a href="/docs" class="btn btn-blue">Buka Dokumentasi →</a>
@@ -755,7 +759,7 @@
               <li><strong>Rule-Based Filtering (60%)</strong> — verifikasi IPK, semester, program studi, dan penghasilan orang tua dari basis data.</li>
               <li><strong>Content-Based Similarity (40%)</strong> — analisis kemiripan draf esai terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
             </ul>
-            Khusus beasiswa yang <strong>tidak mensyaratkan esai</strong> (BCA Finance dan KIP-Kuliah), skor dihitung <strong>100% Rule-Based</strong> tanpa komponen TF-IDF.
+            Bobot <strong>60:40</strong> adalah parameter awal desain, bukan bobot yang telah dibuktikan optimal. Khusus beasiswa mahasiswa aktif yang <strong>tidak mensyaratkan esai</strong> (BCA Finance), skor dihitung <strong>100% Rule-Based</strong>. KIP Kuliah tetap menjadi referensi katalog untuk calon mahasiswa dan tidak masuk peringkat simulasi mahasiswa aktif.
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -763,15 +767,7 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Katalog memuat beasiswa riil di lingkungan Polines, antara lain:
-            <ul>
-              <li>Djarum Plus</li>
-              <li>Generasi Baru Indonesia (GenBI)</li>
-              <li>BCA Finance</li>
-              <li>Karya Salemba Empat (KSE)</li>
-              <li>KIP-Kuliah</li>
-              <li>Beasiswa Unggulan</li>
-            </ul>
+            Daftar dan jumlah program diambil langsung dari <strong>master data server</strong>, sehingga dapat berubah ketika pengelola memperbarui katalog. Program untuk calon mahasiswa ditandai sebagai referensi dan tidak masuk peringkat simulasi mahasiswa aktif. Status buka/tutup tidak dipantau real-time.
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -779,7 +775,7 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Ya. Setelah skor hybrid dihitung, sistem mengirimkan esai ke model LLM lokal <strong>Ollama (Qwen 2.5)</strong> untuk menghasilkan umpan balik kualitatif dan saran perbaikan. Jika Ollama sedang tidak aktif, rekomendasi skor tetap berjalan dan bagian evaluasi AI menampilkan status offline.
+            Skor kemiripan esai dihitung dengan <strong>TF-IDF dan Cosine Similarity</strong>, bukan oleh AI. Untuk peringkat pertama yang memenuhi kriteria dan mensyaratkan esai, sistem dapat meminta <strong>Ollama</strong> memberi ulasan kualitatif. Jika layanan tidak aktif, skor tetap berjalan dan aplikasi menampilkan status bahwa ulasan AI tidak tersedia.
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -787,7 +783,15 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Tidak. Simulasi rekomendasi dapat langsung dicoba melalui halaman simulasi — cukup isi data profil, lalu sistem langsung menampilkan hasil rekomendasi. Draf esai hanya diperlukan untuk beasiswa yang mensyaratkan esai; beasiswa tanpa esai otomatis dinilai 100% rule-based.
+            Tidak. Simulasi dapat langsung dicoba melalui halaman simulasi dengan mengisi data profil. Draf esai opsional di formulir, tetapi digunakan untuk menghitung komponen TF-IDF pada beasiswa yang mensyaratkan esai; tanpa draf esai, skor kemiripan tersebut akan rendah.
+          </div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">Apakah hasil simulasi menjamin saya diterima beasiswa?
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Tidak. Hasil simulasi hanya memeringkat kecocokan berdasarkan empat kriteria yang dimodelkan dan, bila berlaku, kemiripan leksikal esai. Sistem tidak mengakses status pendaftaran real-time, tidak menilai seluruh dokumen, dan tidak menggantikan keputusan penyelenggara.
           </div></div>
         </div>
       </div>
@@ -797,8 +801,8 @@
   <!-- ================= CTA ================= -->
   <section class="cta">
     <div class="container reveal">
-      <h2>Siap menemukan beasiswa <span class="accent">yang paling cocok untukmu?</span></h2>
-      <p>Jalankan simulasi pertama dan lihat peringkat beasiswa sesuai profil akademikmu.</p>
+      <h2>Siap melihat peringkat beasiswa <span class="accent">berdasarkan profilmu?</span></h2>
+      <p>Jalankan simulasi untuk membandingkan profil akademikmu dengan master data beasiswa.</p>
       <div class="actions">
         <a href="/app" class="btn btn-yellow">Coba Simulasi →</a>
         <a href="#beasiswa" class="btn btn-ghost-light">Lihat Katalog Beasiswa</a>
@@ -826,11 +830,11 @@
               <span class="t2">Politeknik Negeri Semarang</span>
             </span>
           </a>
-          <p>Sistem rekomendasi beasiswa berbasis Hybrid Filtering untuk mahasiswa Politeknik Negeri Semarang — kriteria akademik terukur, esai dianalisis AI.</p>
+          <p>Sistem simulasi rekomendasi beasiswa untuk mahasiswa Politeknik Negeri Semarang — kriteria terstruktur, kemiripan esai TF-IDF, dan ulasan AI opsional. Bukan portal pendaftaran resmi.</p>
         </div>
         <div class="footer-news">
           <h4>Mulai dari Sini</h4>
-          <p>Isi profil akademik dan temukan beasiswa yang paling sesuai dengan kebutuhanmu.</p>
+          <p>Isi profil akademik dan lihat peringkat beasiswa berdasarkan data yang dimodelkan.</p>
           <a href="/app" class="btn btn-yellow">Mulai Simulasi →</a>
         </div>
       </div>
@@ -853,6 +857,35 @@
     document.querySelectorAll('#navLinks a').forEach(a =>
       a.addEventListener('click', () => navbar.classList.remove('open'))
     );
+
+    async function loadCatalogCount() {
+      const countEl = document.getElementById('catalogCount');
+      const labelEl = document.getElementById('catalogCountLabel');
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const res = await fetch('/api/beasiswa', { credentials: 'same-origin', signal: controller.signal });
+        const data = await res.json().catch(() => {
+          throw new Error(`Respons katalog tidak valid (HTTP ${res.status}).`);
+        });
+        if (!res.ok) {
+          throw new Error(typeof data?.detail === 'string' ? data.detail : `Katalog ditolak server (HTTP ${res.status}).`);
+        }
+        if (!Array.isArray(data?.data)) {
+          throw new Error('Format katalog dari server tidak valid.');
+        }
+        countEl.textContent = data.data.length;
+        labelEl.textContent = 'Program di Master Data';
+      } catch (err) {
+        countEl.textContent = '—';
+        labelEl.textContent = 'Program di Master Data (gagal dimuat)';
+        console.warn('Jumlah katalog tidak dapat dimuat:', err);
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+    loadCatalogCount();
 
     // Reveal on scroll
     const observer = new IntersectionObserver((entries) => {
@@ -885,7 +918,7 @@
         if (e.isIntersecting) { animateCounter(e.target); statObserver.unobserve(e.target); }
       });
     }, { threshold: 0.4 });
-    document.querySelectorAll('.stat .num').forEach(el => statObserver.observe(el));
+    document.querySelectorAll('.stat .num[data-target]').forEach(el => statObserver.observe(el));
 
     // FAQ accordion
     document.querySelectorAll('.faq-item').forEach((item) => {

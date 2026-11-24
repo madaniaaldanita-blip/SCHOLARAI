@@ -135,9 +135,9 @@ bagian ini. Rincian per profil tersedia di `docs/KEYWORDS_VALIDATION.md`.
 pada enam beasiswa. Rincian sumber dan kutipan ada di `docs/CRITERIA_SOURCE.md`. Tanoto TELADAN dikeluarkan
 karena hanya untuk 10 kampus mitra (Polines tidak termasuk), sehingga dataset menjadi 6 beasiswa.
 
-Perubahan utama: Djarum/BCA/KSE/Unggulan dibatasi ke D4; BCA IPK 3.30 dan nominal Rp 3,5 jt/semester;
+Perubahan utama: Djarum/BCA/KSE/Unggulan dibatasi ke D4; BCA menggunakan IPK 3,30 untuk PTN dan 3,50 untuk PTS/Polines, sehingga master data Polines memakai 3,50; nominal BCA Rp 3,5 jt/semester;
 KIPK hanya semester 1, tanpa IPK minimum, ambang penghasilan di bawah UMP Jawa Tengah (Rp 2.327.386);
-Unggulan IPK 2.75.
+Unggulan IPK 2,75.
 
 **Audit lanjutan (23 November 2026, sore):** seluruh angka dicek ulang ke halaman resmi. Plafon penghasilan
 **GenBI (Rp 5 jt)** dan **KSE (Rp 4 jt)** dihapus karena tidak tercantum di sumber resmi — keduanya hanya
@@ -158,13 +158,105 @@ terhadap profil tersimpan di riwayat #35–#37.
   #3 KSE 61.56, #4 GenBI 61.44; keempatnya lolos 4/4 kriteria.
 - **Uji Coba 2 (D4 TI, IPK 3.20, smt 4, gaji Rp 4,5 jt, esai sosial/ekonomi):**
   #1 GenBI 80.84 (Sangat Direkomendasikan), #2 KSE 67.92, #3 Djarum 61.41; BCA 75.00 tetapi hanya 75%
-  struktur (IPK 3.20 < 3.30) sehingga berstatus Tidak Lolos dan diurutkan setelah kandidat 4/4.
+  struktur (IPK 3.20 < 3.50 untuk PTS/Polines) sehingga berstatus Tidak Lolos dan diurutkan setelah kandidat 4/4.
   Umpan balik AI terisi.
 - **Uji Coba 3 (D3 TI, IPK 3.40, smt 4, gaji Rp 3 jt, esai ekonomi/komunitas):**
-  #1 GenBI 74.24 (Lolos Syarat Minimum); BCA 75.00, KSE 51.47, Djarum 48.42 tertahan di struktur 75%
-  karena jenjang D3 tidak diizinkan. Mengonfirmasi bahwa gerbang kriteria tetap bekerja setelah koreksi.
+  #1 GenBI 74.24 (Lolos Syarat Minimum); BCA 50.00, KSE 51.47, Djarum 48.42 tertahan di struktur 50–75%
+  karena jenjang D3 tidak diizinkan; BCA juga tidak memenuhi IPK 3.50. Mengonfirmasi bahwa gerbang kriteria tetap bekerja setelah koreksi.
 
 **Kesimpulan:** filter jenjang, semester, dan penghasilan bereaksi sesuai data resmi; skoring adaptif membuat
 BCA (tanpa esai) unggul di profil D4 yang memenuhi semua syarat, sementara urutan gate-first mencegah kandidat
 Tidak Lolos tampil di atas kandidat yang lolos; Ollama tetap berfungsi (umpan balik terisi) dengan respons 10–12 detik.
 **Status**: **PASS**.
+
+---
+
+## 10. Uji Sensitivitas Bobot Esai (25 November 2026)
+
+**Tujuan:** menguji apakah perubahan bobot esai mengubah peringkat dan status rekomendasi secara material.
+
+**Metode:**
+- Menggunakan fungsi `proses_rekomendasi_hybrid` dengan master data terbaru.
+- Profil uji diambil dari riwayat simulasi #35–#37 tanpa menggunakan nama atau NIM.
+- Bobot esai divariasikan: 0,30; 0,40; 0,50; 0,60; dan 0,70.
+- Bobot terstruktur dihitung sebagai `1 - bobot esai`.
+- Ollama dinonaktifkan selama pengukuran agar hanya komponen skor yang diuji.
+- Bobot produksi tidak diubah; setelah pengujian konstanta kembali ke 0,60 terstruktur dan 0,40 esai.
+- KIP Kuliah tidak masuk perhitungan karena ditandai sebagai referensi calon mahasiswa; setiap profil menghasilkan 5 kandidat.
+- Master data BCA Finance untuk Polines menggunakan ambang IPK PTS 3,50.
+
+Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syarat Minimum;
+**Tidak Lolos** = Tidak Lolos Kriteria Minimum.
+
+| Profil | Bobot esai | Peringkat 1 | Peringkat 2 | Peringkat 3 |
+|---|---:|---|---|---|
+| #35 | 0,30 | BCA 100,00 (Sangat) | Djarum 79,50 (Sangat) | KSE 71,17 (Lolos) |
+| #35 | 0,40 | BCA 100,00 (Sangat) | Djarum 72,67 (Lolos) | KSE 61,56 (Lolos) |
+| #35 | 0,50 | BCA 100,00 (Sangat) | Djarum 65,84 (Lolos) | KSE 51,95 (Lolos) |
+| #35 | 0,60 | BCA 100,00 (Sangat) | Djarum 59,01 (Lolos) | KSE 42,35 (Lolos) |
+| #35 | 0,70 | BCA 100,00 (Sangat) | Djarum 52,18 (Lolos) | KSE 32,74 (Lolos) |
+| #36 | 0,30 | GenBI 85,63 (Sangat) | KSE 75,94 (Sangat) | Djarum 71,06 (Lolos) |
+| #36 | 0,40 | GenBI 80,84 (Sangat) | KSE 67,92 (Lolos) | Djarum 61,41 (Lolos) |
+| #36 | 0,50 | GenBI 76,05 (Sangat) | KSE 59,89 (Lolos) | Djarum 51,76 (Lolos) |
+| #36 | 0,60 | GenBI 71,26 (Lolos) | KSE 51,87 (Lolos) | Djarum 42,11 (Lolos) |
+| #36 | 0,70 | GenBI 66,47 (Lolos) | KSE 43,85 (Lolos) | Djarum 32,46 (Lolos) |
+| #37 | 0,30 | GenBI 80,68 (Sangat) | KSE 57,35 (Tidak Lolos) | Djarum 55,06 (Tidak Lolos) |
+| #37 | 0,40 | GenBI 74,24 (Lolos) | KSE 51,47 (Tidak Lolos) | BCA 50,00 (Tidak Lolos) |
+| #37 | 0,50 | GenBI 67,80 (Lolos) | BCA 50,00 (Tidak Lolos) | KSE 45,59 (Tidak Lolos) |
+| #37 | 0,60 | GenBI 61,35 (Lolos) | BCA 50,00 (Tidak Lolos) | KSE 39,70 (Tidak Lolos) |
+| #37 | 0,70 | GenBI 54,91 (Lolos) | BCA 50,00 (Tidak Lolos) | KSE 33,82 (Tidak Lolos) |
+
+**Temuan:**
+1. **Peringkat pertama stabil pada 15/15 eksekusi.** Profil #35 selalu dipimpin BCA, sedangkan #36 dan #37 selalu dipimpin GenBI.
+2. **Urutan tiga besar tetap pada 13/15 eksekusi.** Pada profil #37, Djarum menempati peringkat ketiga saat bobot 0,30; BCA masuk pada 0,40; lalu BCA naik ke peringkat kedua sejak 0,50.
+3. **Status lebih sensitif daripada peringkat.** Djarum pada #35 berubah dari Sangat ke Lolos mulai bobot 0,40; GenBI pada #36 berubah dari Sangat ke Lolos mulai bobot 0,60; GenBI pada #37 berubah dari Sangat ke Lolos mulai bobot 0,40.
+4. **Skor 100% rule-based mendominasi ketika beasiswa non-esai memenuhi semua kriteria.** Karena BCA selalu bernilai 100 pada profil #35, bobot esai tidak dapat menggeser BCA dari peringkat pertama.
+5. Perubahan status terjadi karena skor melintasi ambang tetap 75. Label status lebih peka terhadap bobot dibandingkan urutan rekomendasi.
+
+**Kesimpulan:** pada tiga profil uji, peringkat pertama stabil terhadap bobot esai 0,30–0,70, tetapi urutan tiga besar dan status tidak sepenuhnya stabil. Bobot 60:40 tetap digunakan sebagai baseline desain, bukan bobot yang terbukti optimal. Pengujian ini hanya mengukur ketahanan fungsi terhadap perubahan parameter; belum mengukur akurasi prediksi penerimaan beasiswa karena profil uji bersifat sintetis dan tidak tersedia data pendaftar dengan label lolos/tidak lolos.
+
+**Status**: **PASS sebagai uji sensitivitas fungsional, dengan keterbatasan validasi prediktif**.
+
+---
+
+## 11. Audit Konten, Fallback, dan Kegagalan API (25 November 2026)
+
+**Tujuan:** memastikan aplikasi tidak menampilkan data contoh, skor lokal, status pendaftaran rekaan, atau klaim yang tidak didukung ketika server bermasalah.
+
+**Hasil pengamatan:**
+
+1. **Master data dan sasaran simulasi**
+   - Katalog publik memuat 6 program; 5 program berlaku untuk simulasi mahasiswa aktif.
+   - BCA Finance memakai IPK 3,50 untuk PTS/Polines dan menampilkan rincian PTN 3,30 serta PTS/Polines 3,50.
+   - KIP Kuliah tetap tampil sebagai referensi calon mahasiswa, tetapi tidak masuk peringkat mahasiswa aktif.
+   - Formulir tambah beasiswa tidak lagi memiliki nilai kriteria, nominal, periode, prodi, atau kata kunci bawaan yang mengarang data.
+
+2. **Katalog publik tanpa fallback palsu**
+   - Kegagalan jaringan, HTTP 500, JSON tidak valid, array kosong, dan record dengan field rusak diuji.
+   - Kegagalan menampilkan state `error` atau `empty`, jumlah 0, serta tidak menampilkan record statis pengganti.
+   - Setelah fetch asli dipulihkan, katalog kembali `ready` dengan 6 record server.
+
+3. **Panel admin tanpa data lama**
+   - `/api/admin/stats`, `/api/admin/beasiswa`, dan `/api/admin/riwayat` diuji pada kegagalan jaringan, HTTP 500, JSON tidak valid, dan bentuk respons rusak.
+   - Statistik berubah menjadi `—`; tabel beasiswa dan riwayat menampilkan pesan gagal, bukan data contoh atau baris kosong.
+   - Setelah pemulihan, statistik menampilkan 6 beasiswa, 1 akun mahasiswa, dan 36 riwayat; tabel kembali memuat data server.
+
+4. **Validasi respons simulasi**
+   - Dua belas skenario diuji: nominal/periode kosong, detail evaluasi hilang, skor di luar rentang, skor berupa teks, status tidak valid, metode kosong, nama/penyelenggara kosong, ID tidak valid, similarity tidak sesuai mode esai, dan hasil kosong.
+   - Respons rusak menyembunyikan hasil lama dan menampilkan error; tidak ada skor fallback lokal.
+   - Nominal atau periode yang tidak tersedia tampil sebagai `Belum dicatat`, bukan `Bantuan UKT` atau `1 Tahun`.
+   - Smoke test akhir untuk admin, katalog, dan simulasi lulus 9/9 pemeriksaan.
+
+5. **Klaim antarmuka**
+   - Bobot 60:40 diberi label parameter awal desain, bukan bobot optimal.
+   - TF-IDF dijelaskan sebagai kemiripan leksikal, bukan AI atau prediksi kelolosan.
+   - Status pendaftaran diberi label `Tidak Dipantau`.
+   - Landing page menegaskan sistem bukan portal pendaftaran resmi dan tidak menjamin penerimaan.
+   - Pemeriksaan DOM tidak menemukan frasa `beasiswa mitra`, `7+`, `Rekomendasi tepat sasaran`, `esai dianalisis AI`, `mahasiswa berprestasi`, atau `ribuan peluang`.
+
+6. **Pemeriksaan visual dan kebersihan data uji**
+   - Hero, full-page landing, serta panel admin diperiksa melalui browser; tidak ada overflow horizontal atau gambar rusak pada pemeriksaan visual.
+   - Dua riwayat sintetis `UJI-01` dibuat selama audit dihapus berdasarkan ID dan NIM yang diverifikasi; riwayat asli tidak dihapus.
+   - Sintaks JavaScript pada `index.html` dan `landing.html`, serta sintaks Python pada file backend yang diubah, lulus pemeriksaan.
+
+**Status**: **PASS untuk audit konten dan perilaku kegagalan frontend**. Audit ini bukan bukti akurasi prediksi penerimaan beasiswa.

@@ -20,6 +20,7 @@ class BeasiswaSchema(BaseModel):
     max_penghasilan_ortu: Optional[int] = None
     prodi_diizinkan: str
     wajib_esai: bool = True
+    untuk_mahasiswa_aktif: bool = True
     keywords_esai: Optional[str] = ""
     nominal_bantuan: str
     periode: str
@@ -77,6 +78,7 @@ def tambah_beasiswa(
         max_penghasilan_ortu=req.max_penghasilan_ortu,
         prodi_diizinkan=req.prodi_diizinkan.strip(),
         wajib_esai=req.wajib_esai,
+        untuk_mahasiswa_aktif=req.untuk_mahasiswa_aktif,
         keywords_esai=(req.keywords_esai or "").strip(),
         nominal_bantuan=req.nominal_bantuan.strip(),
         periode=req.periode.strip()
@@ -116,6 +118,7 @@ def edit_beasiswa(
     bsw.max_penghasilan_ortu = req.max_penghasilan_ortu
     bsw.prodi_diizinkan = req.prodi_diizinkan.strip()
     bsw.wajib_esai = req.wajib_esai
+    bsw.untuk_mahasiswa_aktif = req.untuk_mahasiswa_aktif
     bsw.keywords_esai = (req.keywords_esai or "").strip()
     bsw.nominal_bantuan = req.nominal_bantuan.strip()
     bsw.periode = req.periode.strip()

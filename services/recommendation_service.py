@@ -20,9 +20,9 @@ def proses_rekomendasi_hybrid(
     """
     Menjalankan evaluasi rekomendasi adaptif:
     - Beasiswa dengan syarat esai (wajib_esai=True): Hybrid 60% Rule-Based + 40% Text Similarity (TF-IDF).
-    - Beasiswa tanpa syarat esai (wajib_esai=False): 100% Content-Based / Rule-Based Filtering.
+    - Beasiswa tanpa syarat esai (wajib_esai=False): 100% Rule-Based Filtering.
     """
-    beasiswa_list = db.query(Beasiswa).all()
+    beasiswa_list = db.query(Beasiswa).filter(Beasiswa.untuk_mahasiswa_aktif.is_(True)).all()
     hasil_rekomendasi = []
 
     for bsw in beasiswa_list:
