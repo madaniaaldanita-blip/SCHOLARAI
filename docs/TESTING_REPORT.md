@@ -104,3 +104,67 @@ Lingkungan: Windows (Python 3.10), MySQL XAMPP (`db_simulasi_beasiswa`)
   6. `GET /api/admin/stats` (dengan Cookie Mahasiswa): **HTTP 403 Forbidden** (Role terbukti dicegah dari dashboard admin).
   7. `GET /api/admin/stats` (Tanpa Login / Tanpa Cookie): **HTTP 401 Unauthorized** (Frontend menampilkan pesan edukatif sesuai ketentuan).
 - **Status**: **PASS (100% Sempurna)**.
+
+---
+
+## 8. Uji Ulang Pasca Validasi Kata Kunci dan Stemming (17 November 2026)
+
+**Catatan:** angka similarity pada bagian 1–7 merupakan baseline sebelum validasi kata kunci. Setelah kata kunci
+disesuaikan dengan halaman resmi penyelenggara dan preprocessing ditambah stemming Sastrawi, skor terkini mengikuti
+bagian ini. Rincian per profil tersedia di `docs/KEYWORDS_VALIDATION.md`.
+
+- **P1 — profil uji laporan:** peringkat #1 Beasiswa Djarum Plus, skor hybrid 64.41 (Lolos Syarat Minimum).
+  Similarity turun dari 28.42 menjadi 11.03 karena kata kunci "pengembangan perangkat lunak" dihapus (tidak bersumber
+  dari halaman resmi).
+- **P2 — esai kesulitan ekonomi:** peringkat #1 KIP Kuliah, skor hybrid 79.58 (Sangat Direkomendasikan),
+  sebelumnya 71.10 (Lolos Syarat Minimum). Stemming menyamakan bentuk berimbuhan pada esai dan kata kunci.
+- **P3 — prestasi dan kontribusi:** peringkat #1 Beasiswa Tanoto Foundation, skor 75.41 (Sangat Direkomendasikan),
+  menggeser Beasiswa Unggulan (sebelumnya #1 dengan 72.75).
+- **P4 — esai generik:** similarity 0.00 dan skor 60.00 (Lolos Syarat Minimum) pada semua kandidat 4/4;
+  esai generik tetap tidak memperoleh status tertinggi.
+- **P5 — IPK marginal:** peringkat #1 KIP Kuliah 62.28 (Lolos Syarat Minimum); kandidat dengan kriteria 3/4
+  tidak dapat naik status meskipun skor cukup.
+
+**Status**: **PASS** — sistem berjalan normal meskipun layanan Ollama nonaktif.
+
+---
+
+## 9. Uji Ulang Pasca Koreksi Kriteria Beasiswa (23 November 2026)
+
+**Latar:** audit terhadap sumber resmi menemukan ketidaksesuaian jenjang, semester, IPK, dan batas penghasilan
+pada enam beasiswa. Rincian sumber dan kutipan ada di `docs/CRITERIA_SOURCE.md`. Tanoto TELADAN dikeluarkan
+karena hanya untuk 10 kampus mitra (Polines tidak termasuk), sehingga dataset menjadi 6 beasiswa.
+
+Perubahan utama: Djarum/BCA/KSE/Unggulan dibatasi ke D4; BCA IPK 3.30 dan nominal Rp 3,5 jt/semester;
+KIPK hanya semester 1, tanpa IPK minimum, ambang penghasilan di bawah UMP Jawa Tengah (Rp 2.327.386);
+Unggulan IPK 2.75.
+
+**Audit lanjutan (23 November 2026, sore):** seluruh angka dicek ulang ke halaman resmi. Plafon penghasilan
+**GenBI (Rp 5 jt)** dan **KSE (Rp 4 jt)** dihapus karena tidak tercantum di sumber resmi — keduanya hanya
+mensyaratkan bukti prasejahtera/SKTM. GenBI disetel minimal semester 3 dengan masa bantuan maksimal 4 semester;
+KSE mengikuti masa studi s.d. semester 8; nominal KIPK mengikuti rentang resmi Rp 800.000–1.400.000/bln;
+nominal Unggulan memakai komponen resmi (biaya pendidikan + hidup + buku, maks. 8 semester).
+
+**Skoring adaptif (commit 11c22a5):** beasiswa tanpa syarat esai (BCA Finance dan KIP Kuliah) dinilai
+**100% rule-based** tanpa komponen TF-IDF; beasiswa bersyarat esai tetap hybrid 60:40. Urutan hasil kini
+mendahulukan kandidat yang lolos 4/4 kriteria, baru diurutkan berdasarkan skor.
+
+**Catatan:** seluruh angka pada bagian 1–8 dihitung dengan kriteria lama dan tidak dapat dibandingkan langsung
+dengan bagian ini. Angka berikut diambil dari eksekusi nyata fungsi rekomendasi dengan master data terbaru
+terhadap profil tersimpan di riwayat #35–#37.
+
+- **Uji Coba 1 (D4 TI, IPK 3.60, smt 4, gaji Rp 3 jt, esai kepemimpinan/teknologi):**
+  #1 BCA Finance 100.00 (Sangat Direkomendasikan, 100% rule-based tanpa esai), #2 Djarum Plus 72.67,
+  #3 KSE 61.56, #4 GenBI 61.44; keempatnya lolos 4/4 kriteria.
+- **Uji Coba 2 (D4 TI, IPK 3.20, smt 4, gaji Rp 4,5 jt, esai sosial/ekonomi):**
+  #1 GenBI 80.84 (Sangat Direkomendasikan), #2 KSE 67.92, #3 Djarum 61.41; BCA 75.00 tetapi hanya 75%
+  struktur (IPK 3.20 < 3.30) sehingga berstatus Tidak Lolos dan diurutkan setelah kandidat 4/4.
+  Umpan balik AI terisi.
+- **Uji Coba 3 (D3 TI, IPK 3.40, smt 4, gaji Rp 3 jt, esai ekonomi/komunitas):**
+  #1 GenBI 74.24 (Lolos Syarat Minimum); BCA 75.00, KSE 51.47, Djarum 48.42 tertahan di struktur 75%
+  karena jenjang D3 tidak diizinkan. Mengonfirmasi bahwa gerbang kriteria tetap bekerja setelah koreksi.
+
+**Kesimpulan:** filter jenjang, semester, dan penghasilan bereaksi sesuai data resmi; skoring adaptif membuat
+BCA (tanpa esai) unggul di profil D4 yang memenuhi semua syarat, sementara urutan gate-first mencegah kandidat
+Tidak Lolos tampil di atas kandidat yang lolos; Ollama tetap berfungsi (umpan balik terisi) dengan respons 10–12 detik.
+**Status**: **PASS**.

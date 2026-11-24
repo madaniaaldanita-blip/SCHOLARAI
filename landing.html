@@ -652,7 +652,7 @@
         <div class="photo-card reveal">
           <span class="chip">Djarum Plus</span>
           <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" alt="Mahasiswa belajar bersama">
-          <span class="caption">Beasiswa prestasi dari Djarum Foundation untuk mahasiswa aktif semester 3–7</span>
+          <span class="caption">Beasiswa prestasi dari Djarum Foundation untuk mahasiswa D4 semester 4</span>
         </div>
         <div class="galeri-right reveal">
           <div class="photo-card">
@@ -663,7 +663,7 @@
           <div class="photo-card">
             <span class="chip">Beasiswa Unggulan</span>
             <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Wisuda mahasiswa">
-            <span class="caption">Program Kemendikdasmen untuk mahasiswa dengan IPK minimal 3,25</span>
+            <span class="caption">Program Kemendikdasmen untuk mahasiswa dengan IPK minimal 2,75 dan prestasi nasional</span>
           </div>
         </div>
       </div>
@@ -676,7 +676,7 @@
       <div class="reveal">
         <span class="sec-tag">Cara Kerja</span>
         <h2>Apa itu SCHOLARAI?</h2>
-        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa Polines. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria terstruktur dari basis data (IPK, semester, program studi, penghasilan orang tua) dan kemiripan draf esai terhadap karakteristik beasiswa.</p>
+        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa Polines. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria terstruktur dari basis data (IPK, semester, program studi, penghasilan orang tua) dan kemiripan draf esai terhadap karakteristik beasiswa — khusus beasiswa yang mensyaratkan esai.</p>
         <div class="method-chips">
           <span class="m-chip">Rule-Based Filtering</span>
           <span class="m-chip">TF-IDF Sastrawi</span>
@@ -727,7 +727,7 @@
           <h3>Untuk Pengelola / Admin</h3>
           <p>Kelola katalog beasiswa dan basis data kriteria melalui dashboard, serta pantau hasil simulasi rekomendasi mahasiswa.</p>
           <ul>
-            <li><span class="ck">✓</span> Katalog 7+ program beasiswa mitra</li>
+            <li><span class="ck">✓</span> Katalog 6 program beasiswa mitra</li>
             <li><span class="ck">✓</span> Basis data kriteria terstruktur (MySQL)</li>
             <li><span class="ck">✓</span> API dokumentasi lengkap (Swagger)</li>
           </ul>
@@ -755,6 +755,7 @@
               <li><strong>Rule-Based Filtering (60%)</strong> — verifikasi IPK, semester, program studi, dan penghasilan orang tua dari basis data.</li>
               <li><strong>Content-Based Similarity (40%)</strong> — analisis kemiripan draf esai terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
             </ul>
+            Khusus beasiswa yang <strong>tidak mensyaratkan esai</strong> (BCA Finance dan KIP-Kuliah), skor dihitung <strong>100% Rule-Based</strong> tanpa komponen TF-IDF.
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -768,7 +769,6 @@
               <li>Generasi Baru Indonesia (GenBI)</li>
               <li>BCA Finance</li>
               <li>Karya Salemba Empat (KSE)</li>
-              <li>Tanoto Foundation</li>
               <li>KIP-Kuliah</li>
               <li>Beasiswa Unggulan</li>
             </ul>
@@ -787,7 +787,7 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Tidak. Simulasi rekomendasi dapat langsung dicoba melalui halaman simulasi — cukup isi data profil dan draf esai, lalu sistem langsung menampilkan hasil rekomendasi.
+            Tidak. Simulasi rekomendasi dapat langsung dicoba melalui halaman simulasi — cukup isi data profil, lalu sistem langsung menampilkan hasil rekomendasi. Draf esai hanya diperlukan untuk beasiswa yang mensyaratkan esai; beasiswa tanpa esai otomatis dinilai 100% rule-based.
           </div></div>
         </div>
       </div>

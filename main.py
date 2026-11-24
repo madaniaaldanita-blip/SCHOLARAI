@@ -21,10 +21,10 @@ DATA_BEASISWA_DEFAULT = [
         "min_semester": 4,
         "max_semester": 4,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "prodi_diizinkan": "D4 Teknik Informatika",
         "wajib_esai": True,
-        "keywords_esai": "kepemimpinan, organisasi, soft skill, karakter, prestasi, aktif, pengembangan perangkat lunak",
-        "nominal_bantuan": "Rp 700.000,-/bulan",
+        "keywords_esai": "kepemimpinan, organisasi, soft skill, prestasi, aktif, karakter, unggul",
+        "nominal_bantuan": "Rp 1.000.000,-/bulan",
         "periode": "1 Tahun"
     },
     {
@@ -32,25 +32,25 @@ DATA_BEASISWA_DEFAULT = [
         "penyelenggara": "Bank Indonesia",
         "min_ipk": 3.00,
         "min_semester": 3,
-        "max_semester": 6,
-        "max_penghasilan_ortu": 5000000,
+        "max_semester": 8,
+        "max_penghasilan_ortu": None,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
         "wajib_esai": True,
-        "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, peran",
+        "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, prestasi",
         "nominal_bantuan": "Rp 1.000.000,-/bulan",
-        "periode": "1 Tahun"
+        "periode": "Maksimal 4 semester"
     },
     {
         "nama": "Beasiswa BCA Finance",
         "penyelenggara": "BCA Finance",
-        "min_ipk": 3.25,
+        "min_ipk": 3.30,
         "min_semester": 4,
         "max_semester": 6,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "prodi_diizinkan": "D4 Teknik Informatika",
         "wajib_esai": False,
         "keywords_esai": "",
-        "nominal_bantuan": "Bantuan UKT + Tunjangan",
+        "nominal_bantuan": "Rp 3.500.000,-/semester",
         "periode": "1 Tahun"
     },
     {
@@ -58,52 +58,39 @@ DATA_BEASISWA_DEFAULT = [
         "penyelenggara": "Yayasan KSE",
         "min_ipk": 3.00,
         "min_semester": 2,
-        "max_semester": 6,
-        "max_penghasilan_ortu": 4000000,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
-        "wajib_esai": True,
-        "keywords_esai": "ekonomi, finansial, perjuangan, keluarga, pendidikan, bantuan",
-        "nominal_bantuan": "Rp 750.000,-/bulan",
-        "periode": "1 Tahun"
-    },
-    {
-        "nama": "Beasiswa Tanoto Foundation",
-        "penyelenggara": "Tanoto Foundation",
-        "min_ipk": 3.00,
-        "min_semester": 1,
-        "max_semester": 2,
+        "max_semester": 8,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "prodi_diizinkan": "D4 Teknik Informatika",
         "wajib_esai": True,
-        "keywords_esai": "pemimpin, dampak sosial, inovasi, integritas, komitmen, prestasi",
-        "nominal_bantuan": "Tunjangan Bulanan + UKT",
-        "periode": "Selama Studi"
+        "keywords_esai": "ekonomi, prasejahtera, keluarga, prestasi, motivasi, bantuan",
+        "nominal_bantuan": "Rp 750.000,-/bulan",
+        "periode": "1 Tahun (dapat diperpanjang)"
     },
     {
         "nama": "KIP Kuliah (KIPK)",
-        "penyelenggara": "Kemendikbudristek",
-        "min_ipk": 2.75,
+        "penyelenggara": "Puslapdik Kemdiktisaintek",
+        "min_ipk": 0.00,
         "min_semester": 1,
-        "max_semester": 6,
-        "max_penghasilan_ortu": 4000000,
+        "max_semester": 1,
+        "max_penghasilan_ortu": 2327386,
         "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
         "wajib_esai": False,
         "keywords_esai": "",
-        "nominal_bantuan": "Rp 950.000,-/bulan + UKT",
-        "periode": "Selama Studi"
+        "nominal_bantuan": "Biaya pendidikan + biaya hidup Rp 800.000-1.400.000/bln",
+        "periode": "Selama masa studi (maks. 8 semester)"
     },
     {
         "nama": "Beasiswa Unggulan",
-        "penyelenggara": "Kemendikbudristek",
-        "min_ipk": 3.25,
+        "penyelenggara": "Kemendikdasmen",
+        "min_ipk": 2.75,
         "min_semester": 1,
         "max_semester": 3,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "prodi_diizinkan": "D4 Teknik Informatika",
         "wajib_esai": True,
-        "keywords_esai": "prestasi nasional, inovasi, kontribusi bangsa, akademik",
-        "nominal_bantuan": "Rp 9.000.000,-/semester",
-        "periode": "Selama Studi"
+        "keywords_esai": "prestasi nasional, prestasi internasional, akademik, intelektual, rekomendasi, unggul",
+        "nominal_bantuan": "Biaya pendidikan + biaya hidup + biaya buku",
+        "periode": "Maksimal 8 semester"
     }
 ]
 
