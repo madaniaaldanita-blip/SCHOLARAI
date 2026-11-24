@@ -1,4 +1,4 @@
-﻿import requests
+import requests
 
 def evaluasi_esai_ollama(draf_esai: str, nama_beasiswa: str) -> str:
     """Mengirim draf esai ke Ollama Qwen 2.5 untuk mendapatkan umpan balik perbaikan"""
@@ -25,7 +25,7 @@ def evaluasi_esai_ollama(draf_esai: str, nama_beasiswa: str) -> str:
                 "prompt": prompt,
                 "stream": False
             },
-            timeout=15
+            timeout=30
         )
         if response.status_code == 200:
             return response.json().get("response", "Gagal mendapatkan respon dari AI.")

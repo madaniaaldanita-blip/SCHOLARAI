@@ -96,3 +96,8 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
   - Akses role Mahasiswa terisolasi: akses riwayat sukses (HTTP 200), akses endpoint admin terblokir aman dengan HTTP 403 Forbidden.
   - Server FastAPI Uvicorn berjalan aktif dengan fitur hot-reload.
 
+
+## [2026-11-24] Perbaikan integrasi Ollama
+- Timeout pada `llm_evaluator.py` dinaikkan dari **15 detik** ke **30 detik** untuk mengakomodasi cold‑start model Qwen 2.5.
+- File kosong `D:\TA\ollama` (0 byte) dihapus, sehingga tidak mengganggu pencarian `where ollama`.
+- Catatan ini ditambahkan ke `PROGRESS.md` untuk melengkapi riwayat perubahan terbaru.
