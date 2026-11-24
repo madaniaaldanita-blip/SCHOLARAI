@@ -1,10 +1,12 @@
 ﻿import re
 from Sastrawi.StopWordRemover.StopWordRemoverFactory import StopWordRemoverFactory
+from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 factory = StopWordRemoverFactory()
 stopword_remover = factory.create_stop_word_remover()
+stemmer = StemmerFactory().create_stemmer()
 
 def preprocess_text(text: str) -> str:
     if not text:
@@ -12,6 +14,7 @@ def preprocess_text(text: str) -> str:
     text = text.lower()
     text = re.sub(r'[^a-z\s]', ' ', text)
     text = stopword_remover.remove(text)
+    text = stemmer.stem(text)
     return ' '.join(text.split())
 
 def hitung_text_similarity(draf_esai: str, keywords_beasiswa: list) -> float:
