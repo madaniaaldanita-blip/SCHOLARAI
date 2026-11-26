@@ -64,6 +64,12 @@ class ResetPasswordRequest(BaseModel):
     confirm_password: Optional[str] = None
 
 
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+    confirm_password: Optional[str] = None
+
+
 def _generate_otp() -> str:
     return f"{secrets.randbelow(900000) + 100000}"
 
@@ -453,6 +459,36 @@ def reset_password(req: ResetPasswordRequest, db: Session = Depends(get_db)):
         "success": True,
         "message": "Password berhasil diubah! Silakan login dengan password baru Anda."
     }
+
+
+@router.post("/change-password")
+def change_password(
+    req: ChangePasswordRequest,
+    current_user: User = Depends(require_auth),
+    db: Session = Depends(get_db)
+):
+    if not verify_password(req.current_password, current_user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password saat ini tidak sesuai."
+        )
+
+    _validate_password_strength(req.new_password, "Password baru")
+    if req.confirm_password is not None and req.new_password != req.confirm_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Konfirmasi password baru tidak cocok."
+        )
+    if req.current_password == req.new_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password baru harus berbeda dari password saat ini."
+        )
+
+    current_user.password_hash = hash_password(req.new_password)
+    db.commit()
+
+    return {"success": True, "message": "Password akun berhasil diperbarui!"}
 
 
 @router.get("/me")

@@ -101,3 +101,19 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
 - Timeout pada `llm_evaluator.py` dinaikkan dari **15 detik** ke **30 detik** untuk mengakomodasi cold‑start model Qwen 2.5.
 - File kosong `D:\TA\ollama` (0 byte) dihapus, sehingga tidak mengganggu pencarian `where ollama`.
 - Catatan ini ditambahkan ke `PROGRESS.md` untuk melengkapi riwayat perubahan terbaru.
+
+---
+
+## [2026-11-26] Implementasi Menu "Akun Saya", Dropdown Sesi Beranda & Aplikasi, dan Ubah Password
+- **File diubah**: `routers/auth.py`, `routers/mahasiswa.py`, `landing.html`, `index.html`.
+- **File baru**: `tests/test_akun_saya.py`.
+- **Perubahan Backend**:
+  - `routers/auth.py`: Menambahkan endpoint `POST /api/auth/change-password` untuk akun terautentikasi (verifikasi password lama, validasi kekuatan kombinasi 2 jenis karakter, dan pencegahan pemakaian ulang password yang sama).
+  - `routers/mahasiswa.py`: Memperbarui `GET/PUT /api/mahasiswa/profil` agar mendukung kolom `nim` (opsional), mengembalikan nilai kosong bawaan (`prodi: ""`, `semester: 0`) tanpa memaksa nilai default lama, serta validasi rentang IPK, semester, nama, prodi, dan penghasilan.
+- **Perubahan Frontend**:
+  - `landing.html`: Menambahkan dropdown status akun (`#landingAccountWrap`) pada navbar Beranda ketika sesi `scholarai_token` aktif, dengan tautan ke `Akun Saya & Profil`, `Riwayat Simulasi Saya` / `Panel Admin`, dan tombol `Keluar (Logout)` agar sesi terlihat jelas saat kembali ke Beranda.
+  - `index.html`:
+    - Mengubah badge profil navbar menjadi dropdown menu **Akun Saya** lengkap dengan tombol `Keluar (Logout)` (`handleLogout()`).
+    - Menambahkan tab dan panel **Akun Saya** (`#tab-content-akun`) yang mencakup **Profil Akademik Tersimpan** (termasuk dukungan prodi umum `__custom__` & sinkronisasi otomatis ke form simulasi), form **Ubah Password**, serta tabel **Riwayat Simulasi Saya** (*data isolation*) dan modal detail riwayat (`#riwayatDetailModal`) dengan tombol muat ulang profil & esai ke simulasi.
+    - Menambahkan dukungan URL hash (`/app#akun`, `/app#riwayat`, `/app#admin`) untuk navigasi langsung dari Beranda.
+- **Pengujian**: 8/8 unit test (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`), validasi sintaks JS (`node --check`), `py_compile`, dan uji cookie live ke Uvicorn + MySQL lulus 100%.

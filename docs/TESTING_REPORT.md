@@ -260,3 +260,21 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
    - Sintaks JavaScript pada `index.html` dan `landing.html`, serta sintaks Python pada file backend yang diubah, lulus pemeriksaan.
 
 **Status**: **PASS untuk audit konten dan perilaku kegagalan frontend**. Audit ini bukan bukti akurasi prediksi penerimaan beasiswa.
+
+---
+
+## 12. Uji Fitur "Akun Saya", Sinkronisasi Sesi Beranda–Aplikasi, Profil, Ubah Password, dan Riwayat (26 November 2026)
+
+- **Target**: Memvalidasi implementasi menu **Akun Saya**, ketahanan sesi cookie antara Beranda (`/`) dan Aplikasi (`/app`), validasi profil mahasiswa (termasuk prodi umum), ubah password (`POST /api/auth/change-password`), serta *data isolation* riwayat simulasi.
+- **Cakupan Pengujian Terotomasi (`tests/test_akun_saya.py` & `tests/test_security_sqli.py`)** dengan database SQLite terisolasi & uji keamanan input:
+  1. **Pemeriksaan elemen antarmuka**: `GET /` memuat `#landingAccountWrap`, `handleLandingLogout`, `checkLandingSession`; `GET /app` memuat `#tab-btn-akun`, `#tab-content-akun`, `#accountDropdownMenu`, `handleLogout`, `handleProfilSubmit`, `handleChangePasswordSubmit`, `loadMahasiswaRiwayat`, dan `#riwayatDetailModal`.
+  2. **Persistensi sesi & Logout**: Login menghasilkan cookie `scholarai_token`; mengakses `GET /` (Beranda) mempertahankan sesi (`GET /api/auth/me` tetap `200 OK`, `authenticated: true`); `POST /api/auth/logout` menghapus cookie dan `GET /api/auth/me` mengembalikan `401 Unauthorized`.
+  3. **Profil Akademik Mahasiswa & RBAC**: Role `admin` ditolak `403` pada `/api/mahasiswa/profil`; input tidak valid (`ipk: 4.5`, `semester: 0`, `prodi` kosong) ditolak `400`; penyimpanan `PUT /api/mahasiswa/profil` dengan prodi umum `"S1 Sistem Informasi"` dan `nim` tersinkronisasi ke `GET /api/mahasiswa/profil`.
+  4. **Ubah Password & Data Isolation Riwayat**: Password lama salah ditolak `400`, password lemah ditolak `400`, perubahan password valid berhasil `200` (password lama gagal `401`, password baru berhasil `200`); riwayat simulasi mahasiswa A dapat dibuka oleh A (`200`), sedangkan mahasiswa B mendapat `total: 0` dan `403 Forbidden` saat mengakses ID riwayat A.
+  - **Hasil Unit Test (`unittest`)**: **8/8 PASS** (`Ran 8 tests in 1.899s — OK`).
+- **Pemeriksaan Sintaks & Live Server (Uvicorn + MySQL `db_simulasi_beasiswa`)**:
+  - `node --check` pada blok `<script>` `landing.html` dan `index.html`: **PASS (`JS SYNTAX OK`)**.
+  - `python -m py_compile routers/auth.py routers/mahasiswa.py tests/test_akun_saya.py`: **PASS**.
+  - Uji live HTTP cookie terhadap server Uvicorn (`127.0.0.1:8000`): `POST /api/auth/login` (`200`) -> `GET /` (`200`) -> `GET /api/auth/me` (`200`, `3.34.24.0.12`) -> `GET /app` (`200`) -> `GET /api/mahasiswa/profil` (`200`) -> `GET /api/mahasiswa/riwayat` (`200`, 4 riwayat) -> `POST /api/auth/logout` (`200`) -> `GET /api/auth/me` (`401`).
+  - **Catatan batas pengujian**: Otomasi browser Chrome DevTools tidak dapat tersambung karena Chrome remote debugging tidak aktif (`DevToolsActivePort` tidak ditemukan); pengujian end-to-end dilakukan melalui `TestClient`, probe HTTP cookie langsung ke server live, dan validasi sintaks JS.
+- **Status**: **PASS**.

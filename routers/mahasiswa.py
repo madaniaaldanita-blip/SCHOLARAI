@@ -12,6 +12,7 @@ router = APIRouter(prefix="/api/mahasiswa", tags=["Fitur Mahasiswa"])
 
 class UpdateProfilRequest(BaseModel):
     nama_lengkap: Optional[str] = None
+    nim: Optional[str] = None
     ipk: Optional[float] = None
     semester: Optional[int] = None
     prodi: Optional[str] = None
@@ -24,11 +25,12 @@ def get_profil(current_user: User = Depends(require_role("mahasiswa"))):
         "username": current_user.username,
         "nama_lengkap": current_user.nama_lengkap,
         "email": current_user.email,
-        "nim": current_user.nim or current_user.username,
+        "nim": current_user.nim or "",
         "ipk": float(current_user.ipk) if current_user.ipk else 0.0,
-        "semester": current_user.semester or 1,
-        "prodi": current_user.prodi or "D3 Teknik Informatika",
-        "penghasilan_ortu": current_user.penghasilan_ortu or 0
+        "semester": current_user.semester or 0,
+        "prodi": current_user.prodi or "",
+        "penghasilan_ortu": current_user.penghasilan_ortu or 0,
+        "is_verified": bool(current_user.is_verified),
     }
 
 @router.put("/profil")
@@ -38,20 +40,50 @@ def update_profil(
     db: Session = Depends(get_db)
 ):
     if req.nama_lengkap is not None:
-        current_user.nama_lengkap = req.nama_lengkap.strip()
+        clean_nama = req.nama_lengkap.strip()
+        if len(clean_nama) < 3:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Nama lengkap minimal 3 karakter.")
+        current_user.nama_lengkap = clean_nama
+    if req.nim is not None:
+        current_user.nim = req.nim.strip()
     if req.ipk is not None:
+        if req.ipk < 0.0 or req.ipk > 4.0:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="IPK harus berada pada rentang 0.00 - 4.00.")
         current_user.ipk = req.ipk
     if req.semester is not None:
+        if req.semester < 1 or req.semester > 14:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Semester harus berada pada rentang 1 - 14.")
         current_user.semester = req.semester
     if req.prodi is not None:
-        current_user.prodi = req.prodi.strip()
+        clean_prodi = req.prodi.strip()
+        if not clean_prodi:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Program studi tidak boleh kosong.")
+        current_user.prodi = clean_prodi
     if req.penghasilan_ortu is not None:
+        if req.penghasilan_ortu < 0:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Penghasilan orang tua tidak boleh bernilai negatif.")
         current_user.penghasilan_ortu = req.penghasilan_ortu
 
     db.commit()
     db.refresh(current_user)
 
-    return {"success": True, "message": "Profil berhasil diperbarui!"}
+    return {
+        "success": True,
+        "message": "Profil berhasil diperbarui!",
+        "user": {
+            "id": current_user.id,
+            "username": current_user.username,
+            "nama_lengkap": current_user.nama_lengkap,
+            "role": current_user.role,
+            "email": current_user.email,
+            "nim": current_user.nim or "",
+            "ipk": float(current_user.ipk) if current_user.ipk else 0.0,
+            "semester": current_user.semester or 0,
+            "prodi": current_user.prodi or "",
+            "penghasilan_ortu": current_user.penghasilan_ortu or 0,
+            "is_verified": bool(current_user.is_verified),
+        }
+    }
 
 @router.get("/riwayat")
 def get_riwayat_saya(
