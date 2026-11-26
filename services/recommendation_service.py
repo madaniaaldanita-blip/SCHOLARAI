@@ -1,4 +1,5 @@
 import json
+import re
 from typing import List, Dict, Any, Optional
 from sqlalchemy.orm import Session
 from models.beasiswa import Beasiswa
@@ -8,6 +9,26 @@ from llm_evaluator import evaluasi_esai_ollama
 
 BOBOT_TERSTRUKTUR = 0.6
 BOBOT_TEKS = 0.4
+
+
+def _check_layak_prodi(prodi_mhs: str, prodi_diizinkan: str) -> bool:
+    """Evaluasi kecocokan program studi termasuk aturan umum per jenjang (D3 vs D4/S1)."""
+    prodi_lower = (prodi_mhs or "").strip().lower()
+    prodi_list_lower = [p.strip().lower() for p in (prodi_diizinkan or "").split(",") if p.strip()]
+    if prodi_lower in prodi_list_lower:
+        return True
+
+    is_d3 = bool(re.search(r"\b(d3|d-3|diploma\s*3|diploma\s*iii|ahli\s*madya)\b", prodi_lower))
+    is_pasca = bool(re.search(r"\b(s2|s-2|s3|s-3|magister|doktor)\b", prodi_lower))
+
+    for allowed in prodi_list_lower:
+        if any(tok in allowed for tok in ("semua program studi", "semua jurusan", "semua prodi", "all")):
+            if "d3" not in allowed and ("d4" in allowed or "s1" in allowed):
+                if not is_d3 and not is_pasca:
+                    return True
+            elif not is_pasca:
+                return True
+    return False
 
 def proses_rekomendasi_hybrid(
     db: Session,
@@ -32,12 +53,7 @@ def proses_rekomendasi_hybrid(
 
         layak_ipk = ipk >= float(bsw.min_ipk)
         layak_smt = bsw.min_semester <= semester <= bsw.max_semester
-        prodi_lower = prodi.strip().lower()
-        prodi_list_lower = [p.lower() for p in prodi_list]
-        layak_prodi = (
-            any(tok in prodi_list_lower for tok in ("semua program studi", "semua jurusan", "semua prodi", "all"))
-            or (prodi_lower in prodi_list_lower)
-        )
+        layak_prodi = _check_layak_prodi(prodi, bsw.prodi_diizinkan or "")
 
         layak_ortu = True
         if bsw.max_penghasilan_ortu is not None:

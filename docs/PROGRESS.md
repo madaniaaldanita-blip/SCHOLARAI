@@ -117,3 +117,15 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
     - Menambahkan tab dan panel **Akun Saya** (`#tab-content-akun`) yang mencakup **Profil Akademik Tersimpan** (termasuk dukungan prodi umum `__custom__` & sinkronisasi otomatis ke form simulasi), form **Ubah Password**, serta tabel **Riwayat Simulasi Saya** (*data isolation*) dan modal detail riwayat (`#riwayatDetailModal`) dengan tombol muat ulang profil & esai ke simulasi.
     - Menambahkan dukungan URL hash (`/app#akun`, `/app#riwayat`, `/app#admin`) untuk navigasi langsung dari Beranda.
 - **Pengujian**: 8/8 unit test (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`), validasi sintaks JS (`node --check`), `py_compile`, dan uji cookie live ke Uvicorn + MySQL lulus 100%.
+
+---
+
+## [2026-11-26] Audit Menyeluruh Kesesuaian Aturan Web Resmi (Anti-Data Fiktif)
+- **File diubah**: `main.py`, `services/recommendation_service.py`, `index.html`, `landing.html`, `tests/test_akun_saya.py`, `docs/CRITERIA_SOURCE.md`, `docs/KEYWORDS_SOURCE.md`.
+- **Database disinkronkan (tanpa DROP TABLE / tanpa hapus riwayat)**: MySQL `db_simulasi_beasiswa` dan SQLite fallback `scholarai.db` (termasuk penghapusan 1 baris usang Tanoto ID 5 di `scholarai.db` agar sama dengan 6 baris MySQL).
+- **Perbaikan Utama**:
+  1. **Beasiswa Djarum Plus (`wajib_esai = False`, `keywords_esai = ""`)**: Halaman regulasi resmi `djarumbeasiswaplus.org` tidak mencantumkan syarat dokumen esai di berkas administrasi, sehingga dievaluasi 100% Rule-Based agar tidak memakai asumsi blog pihak ketiga.
+  2. **Beasiswa BCA Finance (`min_ipk = 3.30`)**: Disesuaikan dengan aturan resmi `bcafinance.co.id` untuk PTN (Polines adalah PTN, bukan PTS `3.50`); keterangan di `index.html` diperbaiki menjadi `PTN ≥ 3,30 (Polines); PTS ≥ 3,50`.
+  3. **Cakupan Prodi Resmi (`_check_layak_prodi`)**: Master data diperluas dari khusus Teknik Informatika menjadi `Semua Program Studi (D4/S1)` (Djarum, BCA, KSE, Unggulan) dan `Semua Program Studi (D3/D4/S1)` (GenBI, KIPK) dengan validasi jenjang di `services/recommendation_service.py` sehingga mahasiswa D3 tetap tertolak pada beasiswa khusus D4/S1, sementara mahasiswa D4/S1 lintas jurusan tetap lolos sesuai aturan resmi.
+  4. **Filter Katalog**: Menambahkan opsi `S1` pada `#filterJenjang` di `index.html`.
+- **Pengujian**: 9/9 unit test (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`), `py_compile`, `node --check`, dan sinkronisasi MySQL/SQLite lulus 100%.

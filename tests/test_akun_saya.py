@@ -231,6 +231,45 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertEqual(r_hist_b.json()["total"], 0)
         self.assertEqual(self.client.get(f"/api/mahasiswa/riwayat/{sim_id}").status_code, 403)
 
+    def test_official_rules_prodi_jenjang_djarum_and_bca(self):
+        self.assertEqual(self._login("mhs_a@gmail.com", "Pass123").status_code, 200)
+
+        # D4 non-TI (IPK 3.35, smt 4) harus lolos BCA (PTN 3.30) & Djarum (tanpa esai 100% rule-based)
+        r_d4 = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa D4 Akuntansi",
+            "nim": "4.41.24.0.01",
+            "ipk": 3.35,
+            "semester": 4,
+            "prodi": "D4 Akuntansi Manajerial",
+            "penghasilan_ortu": 3500000,
+            "draf_esai": "",
+        })
+        self.assertEqual(r_d4.status_code, 200)
+        hasil_d4 = {x["nama_beasiswa"]: x for x in r_d4.json()["hasil"]}
+        self.assertFalse(hasil_d4["Beasiswa Djarum Plus"]["wajib_esai"])
+        self.assertEqual(hasil_d4["Beasiswa Djarum Plus"]["score_hybrid"], 100.0)
+        self.assertEqual(hasil_d4["Beasiswa BCA Finance"]["score_hybrid"], 100.0)
+        self.assertTrue(hasil_d4["Beasiswa Bank Indonesia (GenBI)"]["wajib_esai"])
+        self.assertTrue(hasil_d4["Beasiswa Karya Salemba Empat (KSE)"]["wajib_esai"])
+
+        # D3 mahasiswa hanya lolos prodi untuk GenBI, tidak lolos prodi untuk Djarum/BCA/KSE/Unggulan
+        r_d3 = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa D3 Akuntansi",
+            "nim": "3.41.24.0.01",
+            "ipk": 3.60,
+            "semester": 4,
+            "prodi": "D3 Akuntansi",
+            "penghasilan_ortu": 3500000,
+            "draf_esai": "",
+        })
+        self.assertEqual(r_d3.status_code, 200)
+        hasil_d3 = {x["nama_beasiswa"]: x for x in r_d3.json()["hasil"]}
+        self.assertTrue(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["prodi_ok"])
+        self.assertFalse(hasil_d3["Beasiswa Djarum Plus"]["detail_evaluasi"]["prodi_ok"])
+        self.assertFalse(hasil_d3["Beasiswa BCA Finance"]["detail_evaluasi"]["prodi_ok"])
+        self.assertFalse(hasil_d3["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["prodi_ok"])
+        self.assertFalse(hasil_d3["Beasiswa Unggulan"]["detail_evaluasi"]["prodi_ok"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

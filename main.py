@@ -21,9 +21,9 @@ DATA_BEASISWA_DEFAULT = [
         "min_semester": 4,
         "max_semester": 4,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D4 Teknik Informatika",
-        "wajib_esai": True,
-        "keywords_esai": "kepemimpinan, organisasi, soft skill, prestasi, aktif, karakter, unggul",
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "wajib_esai": False,
+        "keywords_esai": "",
         "nominal_bantuan": "Rp 1.000.000,-/bulan",
         "periode": "1 Tahun"
     },
@@ -34,7 +34,7 @@ DATA_BEASISWA_DEFAULT = [
         "min_semester": 3,
         "max_semester": 8,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
         "wajib_esai": True,
         "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, prestasi",
         "nominal_bantuan": "Rp 1.000.000,-/bulan",
@@ -43,11 +43,11 @@ DATA_BEASISWA_DEFAULT = [
     {
         "nama": "Beasiswa BCA Finance",
         "penyelenggara": "BCA Finance",
-        "min_ipk": 3.50,
+        "min_ipk": 3.30,
         "min_semester": 4,
         "max_semester": 6,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D4 Teknik Informatika",
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
         "wajib_esai": False,
         "keywords_esai": "",
         "nominal_bantuan": "Rp 3.500.000,-/semester",
@@ -60,7 +60,7 @@ DATA_BEASISWA_DEFAULT = [
         "min_semester": 2,
         "max_semester": 8,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D4 Teknik Informatika",
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
         "wajib_esai": True,
         "keywords_esai": "ekonomi, prasejahtera, keluarga, prestasi, motivasi, bantuan",
         "nominal_bantuan": "Rp 750.000,-/bulan",
@@ -73,7 +73,7 @@ DATA_BEASISWA_DEFAULT = [
         "min_semester": 1,
         "max_semester": 1,
         "max_penghasilan_ortu": 2327386,
-        "prodi_diizinkan": "D3 Teknik Informatika, D4 Teknik Informatika",
+        "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
         "wajib_esai": False,
         "untuk_mahasiswa_aktif": False,
         "keywords_esai": "",
@@ -87,7 +87,7 @@ DATA_BEASISWA_DEFAULT = [
         "min_semester": 1,
         "max_semester": 3,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "D4 Teknik Informatika",
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
         "wajib_esai": True,
         "keywords_esai": "prestasi nasional, prestasi internasional, akademik, intelektual, rekomendasi, unggul",
         "nominal_bantuan": "Biaya pendidikan + biaya hidup + biaya buku",
@@ -122,7 +122,7 @@ def ensure_schema_migrations():
                         "WHERE nama = 'KIP Kuliah (KIPK)'"
                     ))
                     conn.execute(text(
-                        "UPDATE beasiswa SET min_ipk = 3.50 "
+                        "UPDATE beasiswa SET min_ipk = 3.30 "
                         "WHERE nama = 'Beasiswa BCA Finance'"
                     ))
                 print("[SCHOLARAI] Migrasi sasaran pendaftar dan koreksi IPK BCA selesai.")

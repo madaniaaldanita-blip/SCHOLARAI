@@ -278,3 +278,20 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - Uji live HTTP cookie terhadap server Uvicorn (`127.0.0.1:8000`): `POST /api/auth/login` (`200`) -> `GET /` (`200`) -> `GET /api/auth/me` (`200`, `3.34.24.0.12`) -> `GET /app` (`200`) -> `GET /api/mahasiswa/profil` (`200`) -> `GET /api/mahasiswa/riwayat` (`200`, 4 riwayat) -> `POST /api/auth/logout` (`200`) -> `GET /api/auth/me` (`401`).
   - **Catatan batas pengujian**: Otomasi browser Chrome DevTools tidak dapat tersambung karena Chrome remote debugging tidak aktif (`DevToolsActivePort` tidak ditemukan); pengujian end-to-end dilakukan melalui `TestClient`, probe HTTP cookie langsung ke server live, dan validasi sintaks JS.
 - **Status**: **PASS**.
+
+---
+
+## 13. Uji Audit Menyeluruh Kesesuaian Aturan Web Resmi (26 November 2026)
+
+- **Target**: Memastikan seluruh kriteria, status esai (`wajib_esai`), IPK PTN/PTS, dan cakupan program studi pada 6 beasiswa 100% sesuai sumber resmi penyelenggara tanpa asumsi pihak ketiga.
+- **Perubahan yang Diuji**:
+  1. **Djarum Beasiswa Plus**: `wajib_esai = False`, `keywords_esai = ""`, `prodi_diizinkan = "Semua Program Studi (D4/S1)"` (sesuai berkas regulasi resmi `djarumbeasiswaplus.org`).
+  2. **Beasiswa BCA Finance**: `min_ipk = 3.30` untuk kategori PTN (Polines), `prodi_diizinkan = "Semua Program Studi (D4/S1)"`.
+  3. **GenBI & KIP Kuliah**: `prodi_diizinkan = "Semua Program Studi (D3/D4/S1)"`.
+  4. **KSE & Beasiswa Unggulan**: `prodi_diizinkan = "Semua Program Studi (D4/S1)"`, `wajib_esai = True`.
+  5. **Evaluasi Jenjang & Prodi Umum (`_check_layak_prodi`)**: Diuji dengan skenario mahasiswa **D4 Akuntansi Manajerial** (IPK `3.35`, smt `4`) dan **D3 Akuntansi** (IPK `3.60`, smt `4`).
+- **Hasil Pengujian (`python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`)**:
+  - `test_official_rules_prodi_jenjang_djarum_and_bca`: **PASS** — Mahasiswa D4 non-TI (IPK `3.35`, smt `4`) lolos Djarum (`wajib_esai = False`, `100.0%`) dan BCA Finance (`100.0%`); mahasiswa D3 hanya lolos `prodi_ok` pada GenBI dan ditolak pada Djarum/BCA/KSE/Unggulan.
+  - Total suite: **9/9 PASS** (`Ran 9 tests in 1.703s — OK`).
+  - Validasi sintaks (`py_compile` & `node --check`) serta konsistensi 6 baris master di MySQL & SQLite: **PASS**.
+- **Status**: **PASS**.

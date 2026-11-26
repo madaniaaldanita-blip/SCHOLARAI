@@ -1,19 +1,19 @@
 # Sumber dan Validasi Kriteria Beasiswa
 
-Diperbarui: 23 November 2026
+Diperbarui: 26 November 2026
 
-Dokumen ini mencatat asal setiap kriteria terstruktur (IPK, semester, prodi, batas penghasilan) yang dipakai mesin rekomendasi. Prinsip audit 23 Nov 2026: **angka yang dihitung sistem harus tertera di sumber resmi penyelenggara. Bila situs resmi tidak menetapkan angka, kriteria disimpan tanpa batas (`null`) — bukan diganti angka proksi.**
+Dokumen ini mencatat asal setiap kriteria terstruktur (IPK, semester, prodi, batas penghasilan) dan status syarat esai (`wajib_esai`) yang dipakai mesin rekomendasi. Prinsip audit 23–26 Nov 2026: **angka dan syarat yang dihitung sistem harus tertera di sumber resmi penyelenggara. Bila situs resmi tidak menetapkan angka atau syarat esai, kriteria disimpan tanpa batas (`null`) / tanpa esai (`wajib_esai = false`) — bukan diganti angka proksi atau asumsi pihak ketiga.**
 
 ## Kriteria Aktif (kondisi master data saat ini)
 
-| Beasiswa | Jenjang | Semester | IPK min | Batas penghasilan | Nominal | Durasi |
-|---|---|---|---|---|---|---|
-| Djarum Beasiswa Plus | D4/S1 | 4 | 3.00 | tidak ditetapkan | Rp 1.000.000/bln | 1 tahun |
-| Bank Indonesia (GenBI) | D3/D4/S1 | min. 3 (diutamakan 4+) | 3.00 | tidak ditetapkan (SKTM) | Rp 1.000.000/bln | maks. 4 semester |
-| BCA Finance Peduli | D4/S1 | 4–6 | 3.30 PTN / 3.50 PTS | tidak ditetapkan (SKTM) | Rp 3.500.000/semester | 1 tahun |
-| Karya Salemba Empat (KSE) | D4/S1 (D3 tidak termasuk) | min. 2 | 3.00 | tidak ditetapkan (prasejahtera/SKTM) | Rp 750.000/bln | 1 tahun, dapat diperpanjang |
-| KIP Kuliah | D3/D4/S1 (calon mahasiswa) | 1 | tanpa IPK minimum | di bawah UMP domisili | biaya pendidikan + Rp 800.000–1.400.000/bln | masa studi |
-| Beasiswa Unggulan | D4/S1 | 1–3 (on-going) | 2.75 (on-going) | tidak ditetapkan | biaya pendidikan + biaya hidup + buku | maks. 8 semester |
+| Beasiswa | Jenjang & Prodi | Semester | IPK min | Batas penghasilan | Wajib Esai | Nominal | Durasi |
+|---|---|---|---|---|---|---|---|
+| Djarum Beasiswa Plus | Semua Prodi D4/S1 | 4 | 3.00 | tidak ditetapkan | Tidak (`false`, regulasi resmi tidak menyebut unggahan esai) | Rp 1.000.000/bln | 1 tahun |
+| Bank Indonesia (GenBI) | Semua Prodi D3/D4/S1 | min. 3 (diutamakan 4+) | 3.00 | tidak ditetapkan (SKTM) | Ya (Motivation Letter) | Rp 1.000.000/bln | maks. 4 semester |
+| BCA Finance Peduli | Semua Prodi D4/S1 | 4–6 | 3.30 PTN (Polines) / 3.50 PTS | tidak ditetapkan (SKTM) | Tidak (`false`) | Rp 3.500.000/semester | 1 tahun |
+| Karya Salemba Empat (KSE) | Semua Prodi D4/S1 (D3 tidak termasuk) | min. 2 | 3.00 | tidak ditetapkan (prasejahtera/SKTM) | Ya (Esai & Vlog Motivasi) | Rp 750.000/bln | 1 tahun, dapat diperpanjang |
+| KIP Kuliah | Semua Prodi D3/D4/S1 (calon mahasiswa) | 1 | tanpa IPK minimum | di bawah UMP domisili | Tidak (`false`) | biaya pendidikan + Rp 800.000–1.400.000/bln | masa studi |
+| Beasiswa Unggulan | Semua Prodi D4/S1 | 1–3 (on-going) | 2.75 (on-going) | tidak ditetapkan | Ya (Esai & Rencana Studi) | biaya pendidikan + biaya hidup + buku | maks. 8 semester |
 
 Catatan: aplikasi hanya menghitung empat kriteria terstruktur (IPK, semester, prodi, penghasilan). Syarat lain (usia, SKS, UKBI, organisasi, SKTM/DTSEN) ditampilkan sebagai teks syarat, tidak dihitung otomatis.
 
@@ -29,6 +29,7 @@ Catatan: aplikasi hanya menghitung empat kriteria terstruktur (IPK, semester, pr
 ### Djarum Beasiswa Plus
 - "Sedang menempuh pendidikan Strata 1/Diploma 4 di semester IV, dari semua disiplin ilmu."
 - "IPK minimum 3.00 pada semester III, serta dapat mempertahankan IPK minimum 3.00 hingga akhir semester IV."
+- Berkas regulasi resmi: pas foto 4x6, KTM, KTP, transkrip nilai s.d. smt III, sertifikat organisasi/prestasi, surat keterangan bebas beasiswa lain — **tidak tercantum syarat unggah dokumen esai** di halaman regulasi resmi (`wajib_esai = false`).
 - Benefit pengumuman 2026/2027: Rp 1.000.000/bulan.
 - Tidak ada syarat penghasilan orang tua.
 - Sumber: https://djarumbeasiswaplus.org/our-program/regulation-djarum-beasiswa-plus
@@ -74,8 +75,12 @@ Catatan: aplikasi hanya menghitung empat kriteria terstruktur (IPK, semester, pr
 4. **Beasiswa Unggulan — batas semester 3** berasal dari ketentuan resmi mahasiswa baru/on-going; mahasiswa semester 4 ke atas tidak lagi memenuhi syarat jalur on-going.
 5. **GenBI jenjang D3**: materi BI 2026/2027 menetapkan batas usia 22 tahun untuk D3, sehingga D3 tetap dicantumkan. Sebagian kampus mitra hanya membuka kuota untuk S1/D4, tergantung perjanjian kerja sama.
 
-## Dampak pada Data Uji
+## Dampak pada Data Uji & Pembaruan 26 November 2026
 
-- Mahasiswa **D3 aktif** hanya dapat menjangkau **GenBI**; Djarum, BCA, KSE, dan Unggulan mensyaratkan D4/S1.
+- Mahasiswa **D3 aktif** hanya dapat menjangkau **GenBI**; Djarum, BCA, KSE, dan Unggulan mensyaratkan D4/S1 (`_check_layak_prodi` di `services/recommendation_service.py` mengevaluasi jenjang sekaligus memperluas dukungan ke semua prodi di jenjang tersebut, bukan lagi khusus Teknik Informatika saja).
 - Karena GenBI dan KSE tidak memiliki plafon penghasilan angka, input penghasilan hanya menjadi gerbang otomatis pada **KIP Kuliah** (ambang UMP). Pada beasiswa lain, syarat prasejahtera dinilai manual melalui SKTM.
-- Setelah plafon GenBI/KSE dihapus, KSE lolos 4/4 pada Uji Coba 2 (skor 67,92). Sejak skoring adaptif (BCA & KIPK tanpa esai dinilai 100% rule-based), BCA menjadi #1 pada Uji Coba 1 dengan 100,00. Angka lengkap ada di `docs/TESTING_REPORT.md` bagian 9.
+- **Audit 26 November 2026:**
+  1. **Djarum Plus** disetel `wajib_esai = false` dan `keywords_esai = ""` karena halaman regulasi resmi `djarumbeasiswaplus.org` tidak mencantumkan syarat dokumen esai (sebelumnya hanya bersumber dari blog pihak ketiga).
+  2. **BCA Finance** dikoreksi ke `min_ipk = 3.30` untuk Polines sebagai **PTN** (bukan `3.50` PTS).
+  3. **Cakupan Prodi** seluruh master beasiswa diselaraskan dengan web resmi (*Semua Program Studi (D4/S1)* atau *(D3/D4/S1)*).
+  4. **Catatan penting kemitraan kampus:** Djarum, GenBI, dan KSE mensyaratkan status perguruan tinggi mitra pada periode berjalan; hasil simulasi mengasumsikan kampus/prodi pengguna termasuk dalam mitra periode aktif.
