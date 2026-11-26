@@ -3,14 +3,15 @@ from pydantic import BaseModel
 from typing import Optional
 from sqlalchemy.orm import Session
 from database import get_db
-from services.auth_service import get_current_user_optional
+from services.auth_service import require_auth
 from services.recommendation_service import proses_rekomendasi_hybrid, simpan_riwayat_simulasi
+from models.user import User
 
 router = APIRouter(tags=["Simulasi Rekomendasi"])
 
 class ProfilMahasiswaInput(BaseModel):
     nama: str
-    nim: str
+    nim: Optional[str] = ""
     ipk: float
     semester: int
     prodi: str
@@ -20,11 +21,11 @@ class ProfilMahasiswaInput(BaseModel):
 @router.post("/api/simulasi-rekomendasi")
 def simulasi_rekomendasi(
     payload: ProfilMahasiswaInput,
-    request: Request,
+    current_user: User = Depends(require_auth),
     db: Session = Depends(get_db)
 ):
-    current_user = get_current_user_optional(request, db)
-    user_id = current_user.id if current_user else None
+    user_id = current_user.id
+    resolved_nim = (payload.nim or "").strip() or current_user.nim or current_user.email or "-"
 
     # Eksekusi algoritma hybrid
     hasil = proses_rekomendasi_hybrid(
@@ -41,7 +42,7 @@ def simulasi_rekomendasi(
         db=db,
         user_id=user_id,
         nama=payload.nama,
-        nim=payload.nim,
+        nim=resolved_nim,
         ipk=payload.ipk,
         semester=payload.semester,
         prodi=payload.prodi,
@@ -53,7 +54,7 @@ def simulasi_rekomendasi(
     return {
         "simulasi_id": riwayat.id if riwayat else None,
         "mahasiswa": payload.nama,
-        "nim": payload.nim,
+        "nim": resolved_nim,
         "total_rekomendasi": len(hasil),
         "hasil": hasil
     }

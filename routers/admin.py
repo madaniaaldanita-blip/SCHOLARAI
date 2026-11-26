@@ -57,8 +57,16 @@ def list_beasiswa(
 ):
     query = db.query(Beasiswa)
     if q and q.strip():
-        term = f"%{q.strip()}%"
-        query = query.filter((Beasiswa.nama.ilike(term)) | (Beasiswa.penyelenggara.ilike(term)))
+        escaped = (
+            q.strip()
+            .replace("\\", "\\\\")
+            .replace("%", "\\%")
+            .replace("_", "\\_")
+        )
+        term = f"%{escaped}%"
+        query = query.filter(
+            (Beasiswa.nama.ilike(term, escape="\\")) | (Beasiswa.penyelenggara.ilike(term, escape="\\"))
+        )
     
     items = query.order_by(Beasiswa.id.desc()).all()
     return {"total": len(items), "data": items}

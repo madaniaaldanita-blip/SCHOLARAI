@@ -14,13 +14,15 @@ from services.auth_service import (
     hash_password,
     verify_password,
     create_session_token,
+    create_reset_token,
+    verify_reset_token,
     require_auth
 )
 from services.email_service import send_otp_email
 
 router = APIRouter(prefix="/api/auth", tags=["Autentikasi"])
 
-ALLOWED_MAHASISWA_DOMAIN = "@mhs.polines.ac.id"
+EMAIL_REGEX = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 NIM_DIGITS_IN_EMAIL_REGEX = re.compile(r"(\d{8})")
 OTP_EXPIRE_MINUTES = 10
 
@@ -44,6 +46,22 @@ class VerifyOtpRequest(BaseModel):
 
 class ResendOtpRequest(BaseModel):
     email: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+
+class VerifyResetOtpRequest(BaseModel):
+    email: str
+    otp_code: str
+
+
+class ResetPasswordRequest(BaseModel):
+    email: str
+    reset_token: str
+    new_password: str
+    confirm_password: Optional[str] = None
 
 
 def _generate_otp() -> str:
@@ -76,20 +94,30 @@ def _serialize_user(user: User) -> dict:
     }
 
 
-def _validate_mahasiswa_email(email: str) -> str:
+def _validate_email_format(email: str) -> str:
     clean_email = email.strip().lower()
-    if "@" not in clean_email or not clean_email.endswith(ALLOWED_MAHASISWA_DOMAIN):
+    if not EMAIL_REGEX.match(clean_email):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Pendaftaran khusus mahasiswa Polines: gunakan email resmi @mhs.polines.ac.id (contoh: salma.33424021@mhs.polines.ac.id)."
-        )
-    local_part = clean_email.split("@", 1)[0]
-    if not local_part or " " in local_part:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Format alamat email Polines tidak valid."
+            detail="Format alamat email tidak valid. Contoh: nama@gmail.com atau nama@kampus.ac.id."
         )
     return clean_email
+
+
+def _validate_password_strength(password: str, label: str = "Password") -> None:
+    if len(password) < 6:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"{label} minimal 6 karakter."
+        )
+    has_letter = any(c.isalpha() for c in password)
+    has_digit = any(c.isdigit() for c in password)
+    has_symbol = any(not c.isalnum() and not c.isspace() for c in password)
+    if (int(has_letter) + int(has_digit) + int(has_symbol)) < 2:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"{label} harus mengombinasikan minimal 2 jenis karakter (contoh: huruf dengan angka atau huruf dengan tanda baca)."
+        )
 
 
 @router.post("/login")
@@ -97,7 +125,7 @@ def login(req: LoginRequest, response: Response, db: Session = Depends(get_db)):
     identifier = req.username.strip()
     identifier_lower = identifier.lower()
 
-    # Satu pintu login: menerima Email Polines (@mhs.polines.ac.id / @polines.ac.id) atau username/NIM
+    # Satu pintu login: menerima Email terdaftar atau username/NIM
     user = db.query(User).filter(
         (func.lower(User.email) == identifier_lower) | (User.username == identifier)
     ).first()
@@ -105,14 +133,14 @@ def login(req: LoginRequest, response: Response, db: Session = Depends(get_db)):
     if not user or not verify_password(req.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Email Polines atau password salah."
+            detail="Email atau password salah."
         )
 
     if not user.is_verified:
         return JSONResponse(
             status_code=status.HTTP_403_FORBIDDEN,
             content={
-                "detail": "Akun belum diverifikasi. Silakan masukkan kode OTP yang dikirim ke email @mhs.polines.ac.id Anda.",
+                "detail": "Akun belum diverifikasi. Silakan masukkan kode OTP yang dikirim ke email Anda.",
                 "requires_otp": True,
                 "email": user.email,
             }
@@ -139,18 +167,14 @@ def login(req: LoginRequest, response: Response, db: Session = Depends(get_db)):
 @router.post("/register")
 def register(req: RegisterMahasiswaRequest, db: Session = Depends(get_db)):
     clean_nama = req.nama_lengkap.strip()
-    clean_email = _validate_mahasiswa_email(req.email)
+    clean_email = _validate_email_format(req.email)
 
     if len(clean_nama) < 3:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Nama lengkap minimal 3 karakter."
         )
-    if len(req.password) < 6:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Password minimal 6 karakter."
-        )
+    _validate_password_strength(req.password, "Password")
     if req.confirm_password is not None and req.password != req.confirm_password:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -185,7 +209,7 @@ def register(req: RegisterMahasiswaRequest, db: Session = Depends(get_db)):
     if existing_by_email:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email Polines tersebut sudah terdaftar. Silakan langsung masuk di tab Masuk Akun."
+            detail="Email tersebut sudah terdaftar. Silakan langsung masuk di tab Masuk Akun."
         )
 
     new_user = User(
@@ -311,6 +335,123 @@ def resend_otp(req: ResendOtpRequest, db: Session = Depends(get_db)):
         "delivery_mode": delivery["mode"],
         "dev_otp": otp_code if delivery["mode"] == "dev_fallback" else None,
         "message": f"Kode OTP baru berhasil dikirim untuk {user.email}."
+    }
+
+
+@router.post("/forgot-password")
+def forgot_password(req: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    clean_email = _validate_email_format(req.email)
+
+    user = db.query(User).filter(func.lower(User.email) == clean_email).first()
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Email tersebut belum terdaftar di sistem."
+        )
+
+    if not user.is_verified:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Akun ini belum diverifikasi. Silakan login atau daftar ulang untuk verifikasi akun terlebih dahulu."
+        )
+
+    otp_code = _generate_otp()
+    user.otp_code = otp_code
+    user.otp_expires_at = datetime.utcnow() + timedelta(minutes=OTP_EXPIRE_MINUTES)
+    db.commit()
+
+    delivery = send_otp_email(user.email, user.nama_lengkap, otp_code, OTP_EXPIRE_MINUTES, purpose="reset_password")
+    return {
+        "success": True,
+        "email": user.email,
+        "delivery_mode": delivery["mode"],
+        "dev_otp": otp_code if delivery["mode"] == "dev_fallback" else None,
+        "message": (
+            f"Kode OTP reset password telah dikirim ke {user.email}."
+            if delivery["mode"] == "smtp"
+            else f"Kode OTP reset password siap untuk {user.email}."
+        )
+    }
+
+
+@router.post("/verify-reset-otp")
+def verify_reset_otp(req: VerifyResetOtpRequest, db: Session = Depends(get_db)):
+    clean_email = req.email.strip().lower()
+    clean_otp = req.otp_code.strip()
+
+    user = db.query(User).filter(func.lower(User.email) == clean_email).first()
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Akun dengan email tersebut tidak ditemukan."
+        )
+
+    if not user.otp_code or not user.otp_expires_at:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kode OTP reset password tidak tersedia. Silakan kirim ulang OTP."
+        )
+
+    if datetime.utcnow() > user.otp_expires_at:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kode OTP sudah kedaluwarsa. Silakan klik Kirim Ulang OTP."
+        )
+
+    if not hmac.compare_digest(user.otp_code, clean_otp):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kode OTP salah. Periksa kembali 6 digit kode dari email Anda."
+        )
+
+    # OTP valid: hapus OTP agar sekali pakai, lalu terbitkan reset_token sementara
+    user.otp_code = None
+    user.otp_expires_at = None
+    db.commit()
+
+    reset_token = create_reset_token(user.id, user.email, expires_minutes=10)
+    return {
+        "success": True,
+        "reset_token": reset_token,
+        "email": user.email,
+        "message": "Kode OTP benar! Silakan buat password baru Anda."
+    }
+
+
+@router.post("/reset-password")
+def reset_password(req: ResetPasswordRequest, db: Session = Depends(get_db)):
+    clean_email = req.email.strip().lower()
+
+    _validate_password_strength(req.new_password, "Password baru")
+    if req.confirm_password is not None and req.new_password != req.confirm_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Konfirmasi password baru tidak cocok."
+        )
+
+    token_payload = verify_reset_token(req.reset_token)
+    if not token_payload or token_payload.get("email", "").lower() != clean_email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Sesi reset password tidak valid atau sudah kedaluwarsa. Silakan ulangi Lupa Password."
+        )
+
+    user = db.query(User).filter(
+        User.id == token_payload.get("user_id"),
+        func.lower(User.email) == clean_email
+    ).first()
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Akun dengan email tersebut tidak ditemukan."
+        )
+
+    user.password_hash = hash_password(req.new_password)
+    db.commit()
+
+    return {
+        "success": True,
+        "message": "Password berhasil diubah! Silakan login dengan password baru Anda."
     }
 
 

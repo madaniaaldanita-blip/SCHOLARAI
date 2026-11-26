@@ -1,4 +1,5 @@
 import os
+import re
 import logging
 from pathlib import Path
 from dotenv import load_dotenv
@@ -22,6 +23,8 @@ def get_engine():
         try:
             parsed = urlparse(DATABASE_URL)
             db_name = parsed.path.lstrip("/") or "db_simulasi_beasiswa"
+            if not re.fullmatch(r"[A-Za-z0-9_]+", db_name):
+                raise ValueError(f"Nama database tidak valid: {db_name}")
             server_url = urlunparse((parsed.scheme, parsed.netloc, "", "", "", ""))
 
             # Ping server MySQL

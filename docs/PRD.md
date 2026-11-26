@@ -186,7 +186,7 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
 
 ### 5.3 Ringkasan Endpoint API
 - **Halaman & Publik:** `GET /` (landing), `GET /app` (SPA utama), `GET /api/beasiswa`
-- **Autentikasi (`/api/auth`):** `POST /login` (menerima Email Polines atau NIM/Username), `POST /register` (validasi NIM & email Polines + kirim OTP 6 digit), `POST /verify-otp`, `POST /resend-otp`, `GET /me`, `POST /logout`
+- **Autentikasi (`/api/auth`):** `POST /login` (menerima Email Polines atau NIM/Username), `POST /register` (validasi NIM & email Polines + kirim OTP 6 digit), `POST /verify-otp`, `POST /resend-otp`, `POST /forgot-password` (kirim OTP reset password ke email Polines), `POST /reset-password` (verifikasi OTP & simpan password baru), `GET /me`, `POST /logout`
 - **Simulasi:** `POST /api/simulasi-rekomendasi`
 - **Mahasiswa (`/api/mahasiswa`, role `mahasiswa`):** `GET /profil`, `PUT /profil`, `GET /riwayat`, `GET /riwayat/{id}`
 - **Admin (`/api/admin`, role `admin`):** `GET /stats`, `GET /beasiswa`, `POST /beasiswa`, `GET /beasiswa/{id}`, `PUT /beasiswa/{id}`, `DELETE /beasiswa/{id}`, `GET /riwayat`

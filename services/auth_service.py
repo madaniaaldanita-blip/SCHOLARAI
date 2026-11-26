@@ -63,6 +63,39 @@ def verify_session_token(token: str) -> Optional[dict]:
         
         if payload.get("exp", 0) < time.time():
             return None
+        if payload.get("purpose") == "reset_password":
+            return None
+        return payload
+    except Exception:
+        return None
+
+
+def create_reset_token(user_id: int, email: str, expires_minutes: int = 10) -> str:
+    payload = {
+        "user_id": user_id,
+        "email": email,
+        "purpose": "reset_password",
+        "exp": int(time.time()) + (expires_minutes * 60)
+    }
+    raw_json = json.dumps(payload, separators=(",", ":"))
+    b64_payload = base64.urlsafe_b64encode(raw_json.encode("utf-8")).decode("utf-8").rstrip("=")
+    signature = hmac.new(SECRET_KEY, b64_payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return f"{b64_payload}.{signature}"
+
+
+def verify_reset_token(token: str) -> Optional[dict]:
+    if not token or "." not in token:
+        return None
+    try:
+        b64_payload, signature = token.split(".", 1)
+        expected_sig = hmac.new(SECRET_KEY, b64_payload.encode("utf-8"), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(signature, expected_sig):
+            return None
+        padded = b64_payload + "=" * (-len(b64_payload) % 4)
+        raw_json = base64.urlsafe_b64decode(padded.encode("utf-8")).decode("utf-8")
+        payload = json.loads(raw_json)
+        if payload.get("purpose") != "reset_password" or payload.get("exp", 0) < time.time():
+            return None
         return payload
     except Exception:
         return None

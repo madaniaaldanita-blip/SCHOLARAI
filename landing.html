@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCHOLARAI — Sistem Rekomendasi Beasiswa Polines</title>
+  <title>SCHOLARAI — Sistem Rekomendasi Beasiswa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
@@ -555,6 +555,88 @@
     /* ================= Reveal ================= */
     .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ================= AUTH MODAL (LANDING -> APP LOGIN GATE) ================= */
+    .auth-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0, 23, 51, .65);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .auth-backdrop.hidden { display: none; }
+    .auth-card {
+      background: #fff;
+      width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 23, 51, .35);
+      border: 1px solid var(--line);
+    }
+    .auth-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px; margin-bottom: 16px;
+    }
+    .auth-head-left { display: flex; align-items: center; gap: 12px; }
+    .auth-badge-s {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0;
+    }
+    .auth-head h4 { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .auth-head span { font-size: 11.5px; color: var(--muted); display: block; }
+    .auth-close {
+      background: none; border: none; font-size: 24px; line-height: 1;
+      color: var(--muted); cursor: pointer; padding: 4px 8px;
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f1f5f9; padding: 4px; border-radius: 14px; margin-bottom: 16px;
+    }
+    .auth-tabs.hidden { display: none; }
+    .auth-tab {
+      border: none; background: transparent; padding: 9px 12px;
+      border-radius: 10px; font-size: 12px; font-weight: 700;
+      color: var(--muted); cursor: pointer; transition: .2s;
+    }
+    .auth-tab.active { background: var(--blue); color: #fff; }
+    .auth-form { display: flex; flex-direction: column; gap: 12px; }
+    .auth-form.hidden { display: none; }
+    .auth-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .auth-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #334155; display: block; margin-bottom: 5px; }
+    .auth-label-row .auth-label { margin-bottom: 0; }
+    .auth-link { background: none; border: none; color: var(--blue); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .auth-link:hover { text-decoration: underline; }
+    .auth-input {
+      width: 100%; padding: 10px 13px; border-radius: 12px;
+      border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;
+      outline: none; transition: border-color .2s;
+    }
+    .auth-input:focus { border-color: var(--blue); }
+    .auth-input-otp {
+      text-align: center; font-family: monospace; font-size: 20px; font-weight: 800; letter-spacing: 8px;
+    }
+    .auth-hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .auth-info {
+      background: #eff6ff; border: 1px solid #dbeafe; color: var(--blue);
+      padding: 10px 12px; border-radius: 12px; font-size: 11.5px; line-height: 1.5;
+    }
+    .auth-err {
+      background: #fff1f2; border: 1px solid #fecdd3; color: #be123c;
+      padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;
+    }
+    .auth-err.hidden { display: none; }
+    .auth-submit {
+      width: 100%; padding: 12px; border-radius: 999px; border: none;
+      background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .6px; cursor: pointer; transition: .2s;
+    }
+    .auth-submit:hover { background: var(--blue-dark); }
+    .auth-submit.green { background: #059669; }
+    .auth-submit.green:hover { background: #047857; }
+    .auth-footer-links { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding-top: 4px; }
   </style>
 </head>
 <body>
@@ -574,7 +656,7 @@
         </span>
         <span class="word">
           <span class="t1">SCHOLAR<em>AI</em></span><br>
-          <span class="t2">Politeknik Negeri Semarang</span>
+          <span class="t2">Scholarship Simulation Hub</span>
         </span>
       </a>
       <div class="nav-links" id="navLinks">
@@ -596,7 +678,7 @@
     <div class="container">
       <div class="badge-pill reveal"><span class="dot"></span> SISTEM REKOMENDASI BEASISWA</div>
       <h1 class="reveal">Temukan beasiswa yang paling <span class="accent">cocok dengan profilmu</span></h1>
-      <p class="lead reveal">SCHOLARAI memeringkat beasiswa untuk mahasiswa Polines dengan menggabungkan kriteria akademik dan kemiripan esai TF-IDF. Ulasan AI melalui Ollama bersifat opsional dan tidak menentukan skor inti.</p>
+      <p class="lead reveal">SCHOLARAI memeringkat beasiswa untuk mahasiswa perguruan tinggi dengan menggabungkan kriteria akademik dan kemiripan esai TF-IDF. Ulasan AI melalui Ollama bersifat opsional dan tidak menentukan skor inti.</p>
 
       <div class="hero-cards">
         <a href="/app" class="hero-card reveal">
@@ -680,7 +762,7 @@
       <div class="reveal">
         <span class="sec-tag">Cara Kerja</span>
         <h2>Apa itu SCHOLARAI?</h2>
-        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa Polines. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria terstruktur dari basis data (IPK, semester, program studi, penghasilan orang tua) dan kemiripan draf esai terhadap karakteristik beasiswa — khusus beasiswa yang mensyaratkan esai.</p>
+        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa perguruan tinggi. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria terstruktur dari basis data (IPK, semester, program studi, penghasilan orang tua) dan kemiripan draf esai terhadap karakteristik beasiswa — khusus beasiswa yang mensyaratkan esai.</p>
         <div class="method-chips">
           <span class="m-chip">Rule-Based Filtering</span>
           <span class="m-chip">TF-IDF Sastrawi</span>
@@ -827,10 +909,10 @@
             </span>
             <span class="word">
               <span class="t1">SCHOLAR<em>AI</em></span><br>
-              <span class="t2">Politeknik Negeri Semarang</span>
+              <span class="t2">Scholarship Simulation Hub</span>
             </span>
           </a>
-          <p>Sistem simulasi rekomendasi beasiswa untuk mahasiswa Politeknik Negeri Semarang — kriteria terstruktur, kemiripan esai TF-IDF, dan ulasan AI opsional. Bukan portal pendaftaran resmi.</p>
+          <p>Sistem simulasi rekomendasi beasiswa untuk mahasiswa perguruan tinggi — kriteria terstruktur, kemiripan esai TF-IDF, dan ulasan AI opsional. Bukan portal pendaftaran resmi.</p>
         </div>
         <div class="footer-news">
           <h4>Mulai dari Sini</h4>
@@ -839,11 +921,137 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 <b>SCHOLARAI</b>. Sistem Simulasi Rekomendasi Beasiswa Polines.</span>
-        <span>Politeknik Negeri Semarang — Tugas Akhir</span>
+        <span>© 2026 <b>SCHOLARAI</b>. Sistem Simulasi Rekomendasi Beasiswa.</span>
+        <span>SCHOLARAI — Tugas Akhir</span>
       </div>
     </div>
   </footer>
+
+  <!-- ================= AUTH MODAL (WAJIB LOGIN SEBELUM SIMULASI) ================= -->
+  <div id="landingAuthModal" class="auth-backdrop hidden">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div class="auth-head-left">
+          <div class="auth-badge-s">S</div>
+          <div>
+            <h4 id="lAuthTitle">Masuk untuk Coba Simulasi</h4>
+            <span id="lAuthSubtitle">Login akun SCHOLARAI terlebih dahulu sebelum masuk ke aplikasi</span>
+          </div>
+        </div>
+        <button type="button" class="auth-close" onclick="closeLandingAuthModal()">&times;</button>
+      </div>
+
+      <div id="lAuthTabs" class="auth-tabs">
+        <button type="button" id="lTabLogin" class="auth-tab active" onclick="switchLandingAuthView('login')">Masuk Akun</button>
+        <button type="button" id="lTabRegister" class="auth-tab" onclick="switchLandingAuthView('register')">Daftar Mahasiswa</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="lLoginForm" class="auth-form" onsubmit="handleLandingLogin(event)">
+        <div>
+          <label class="auth-label">Email</label>
+          <input type="text" id="lLoginEmail" class="auth-input" required placeholder="Contoh: nama@gmail.com">
+        </div>
+        <div>
+          <div class="auth-label-row">
+            <label class="auth-label">Password</label>
+            <button type="button" class="auth-link" onclick="switchLandingAuthView('forgot')">Lupa Password?</button>
+          </div>
+          <input type="password" id="lLoginPassword" class="auth-input" required placeholder="Masukkan kata sandi...">
+        </div>
+        <div id="lLoginErr" class="auth-err hidden"></div>
+        <button type="submit" id="lBtnLogin" class="auth-submit">Masuk &amp; Lanjut ke Simulasi</button>
+      </form>
+
+      <!-- Form Daftar Mahasiswa -->
+      <form id="lRegisterForm" class="auth-form hidden" onsubmit="handleLandingRegister(event)">
+        <div class="auth-info">Gunakan email aktif Anda untuk menerima kode verifikasi OTP 6 digit.</div>
+        <div>
+          <label class="auth-label">Nama Lengkap</label>
+          <input type="text" id="lRegNama" class="auth-input" required placeholder="Contoh: Salma Adinda Aishella">
+        </div>
+        <div>
+          <label class="auth-label">Email Aktif</label>
+          <input type="email" id="lRegEmail" class="auth-input" required placeholder="nama@gmail.com">
+        </div>
+        <div>
+          <label class="auth-label">Password Akun</label>
+          <input type="password" id="lRegPwd" class="auth-input" required minlength="6" placeholder="Min. 6 karakter (huruf + angka / tanda baca)">
+          <div class="auth-hint">Kombinasikan minimal 2 jenis karakter, seperti huruf dengan angka atau huruf dengan tanda baca.</div>
+        </div>
+        <div>
+          <label class="auth-label">Konfirmasi Password</label>
+          <input type="password" id="lRegConfirmPwd" class="auth-input" required minlength="6" placeholder="Ulangi password akun Anda">
+        </div>
+        <div id="lRegErr" class="auth-err hidden"></div>
+        <button type="submit" id="lBtnRegister" class="auth-submit">Daftar &amp; Kirim Kode OTP</button>
+      </form>
+
+      <!-- Form Verifikasi OTP Daftar -->
+      <form id="lOtpForm" class="auth-form hidden" onsubmit="handleLandingVerifyOtp(event)">
+        <div class="auth-info" style="text-align:center;">
+          Kode OTP 6 digit telah dikirim ke:<br><strong id="lOtpEmailLabel">-</strong>
+        </div>
+        <div>
+          <label class="auth-label" style="text-align:center;">Masukkan 6 Digit Kode OTP</label>
+          <input type="text" id="lOtpInput" class="auth-input auth-input-otp" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="••••••">
+        </div>
+        <div id="lOtpErr" class="auth-err hidden"></div>
+        <button type="submit" id="lBtnOtp" class="auth-submit green">Verifikasi &amp; Masuk ke Simulasi</button>
+        <div class="auth-footer-links">
+          <button type="button" class="auth-link" onclick="switchLandingAuthView('login')">&larr; Kembali ke Login</button>
+          <button type="button" class="auth-link" onclick="handleLandingResendOtp()">Kirim Ulang OTP</button>
+        </div>
+      </form>
+
+      <!-- Form Lupa Password -->
+      <form id="lForgotForm" class="auth-form hidden" onsubmit="handleLandingForgot(event)">
+        <div class="auth-info">Masukkan email terdaftar Anda untuk menerima kode OTP reset password.</div>
+        <div>
+          <label class="auth-label">Email Terdaftar</label>
+          <input type="email" id="lForgotEmail" class="auth-input" required placeholder="Contoh: nama@gmail.com">
+        </div>
+        <div id="lForgotErr" class="auth-err hidden"></div>
+        <button type="submit" id="lBtnForgot" class="auth-submit">Kirim Kode OTP Reset</button>
+        <div class="auth-footer-links">
+          <button type="button" class="auth-link" onclick="switchLandingAuthView('login')">&larr; Kembali ke Login</button>
+        </div>
+      </form>
+
+      <!-- Form Verifikasi OTP Reset Password -->
+      <form id="lResetOtpForm" class="auth-form hidden" onsubmit="handleLandingVerifyResetOtp(event)">
+        <div class="auth-info" style="text-align:center;">
+          Kode OTP reset password dikirim ke:<br><strong id="lResetEmailLabel">-</strong>
+        </div>
+        <div>
+          <label class="auth-label" style="text-align:center;">Masukkan 6 Digit Kode OTP</label>
+          <input type="text" id="lResetOtpInput" class="auth-input auth-input-otp" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="••••••">
+        </div>
+        <div id="lResetOtpErr" class="auth-err hidden"></div>
+        <button type="submit" id="lBtnResetOtp" class="auth-submit">Verifikasi Kode OTP</button>
+        <div class="auth-footer-links">
+          <button type="button" class="auth-link" onclick="switchLandingAuthView('login')">&larr; Kembali ke Login</button>
+          <button type="button" class="auth-link" onclick="handleLandingResendResetOtp()">Kirim Ulang OTP</button>
+        </div>
+      </form>
+
+      <!-- Form Buat Password Baru -->
+      <form id="lResetPwdForm" class="auth-form hidden" onsubmit="handleLandingResetPassword(event)">
+        <div class="auth-info">Kode OTP benar! Silakan buat password baru Anda.</div>
+        <div>
+          <label class="auth-label">Password Baru</label>
+          <input type="password" id="lResetNewPwd" class="auth-input" required minlength="6" placeholder="Min. 6 karakter (huruf + angka / tanda baca)">
+          <div class="auth-hint">Kombinasikan minimal 2 jenis karakter, seperti huruf dengan angka atau huruf dengan tanda baca.</div>
+        </div>
+        <div>
+          <label class="auth-label">Konfirmasi Password Baru</label>
+          <input type="password" id="lResetConfirmPwd" class="auth-input" required minlength="6" placeholder="Ulangi password baru Anda">
+        </div>
+        <div id="lResetPwdErr" class="auth-err hidden"></div>
+        <button type="submit" id="lBtnResetPwd" class="auth-submit green">Simpan Password Baru</button>
+      </form>
+    </div>
+  </div>
 
   <script>
     // Navbar scroll effect
@@ -937,6 +1145,296 @@
       });
     });
 
+    // Cek status login saat di Landing Page (TIDAK auto-logout agar sesi tetap aktif saat pencet Beranda)
+    let isLandingAuthenticated = false;
+    async function checkLandingSession() {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        isLandingAuthenticated = res.ok;
+      } catch (e) {
+        isLandingAuthenticated = false;
+      }
+    }
+    window.addEventListener('pageshow', checkLandingSession);
+    document.addEventListener('DOMContentLoaded', () => {
+      checkLandingSession();
+      // Jika belum login, klik "Coba Simulasi" / "Mulai Simulasi" wajib login dulu; jika sudah login, langsung masuk /app
+      document.querySelectorAll('a[href="/app"]').forEach(link => {
+        link.addEventListener('click', async (e) => {
+          e.preventDefault();
+          await checkLandingSession();
+          if (isLandingAuthenticated) {
+            window.location.href = '/app';
+          } else {
+            openLandingAuthModal('login');
+          }
+        });
+      });
+    });
+
+    // Landing Auth Modal Logic
+    let lPendingEmail = '';
+    let lResetToken = '';
+
+    function hasMinTwoCharTypes(pwd) {
+      if (!pwd || pwd.length < 6) return false;
+      const hasLetter = /[A-Za-z]/.test(pwd);
+      const hasDigit = /[0-9]/.test(pwd);
+      const hasSymbol = /[^A-Za-z0-9\s]/.test(pwd);
+      return (hasLetter + hasDigit + hasSymbol) >= 2;
+    }
+
+    function openLandingAuthModal(view = 'login') {
+      switchLandingAuthView(view);
+      document.getElementById('landingAuthModal').classList.remove('hidden');
+    }
+
+    function closeLandingAuthModal() {
+      document.getElementById('landingAuthModal').classList.add('hidden');
+    }
+
+    function switchLandingAuthView(view) {
+      const forms = ['lLoginForm', 'lRegisterForm', 'lOtpForm', 'lForgotForm', 'lResetOtpForm', 'lResetPwdForm'];
+      forms.forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['lLoginErr', 'lRegErr', 'lOtpErr', 'lForgotErr', 'lResetOtpErr', 'lResetPwdErr'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      const tabs = document.getElementById('lAuthTabs');
+      const tabL = document.getElementById('lTabLogin');
+      const tabR = document.getElementById('lTabRegister');
+      const title = document.getElementById('lAuthTitle');
+      const sub = document.getElementById('lAuthSubtitle');
+
+      if (view === 'register') {
+        tabs.classList.remove('hidden');
+        document.getElementById('lRegisterForm').classList.remove('hidden');
+        tabR.classList.add('active'); tabL.classList.remove('active');
+        title.innerText = 'Daftar Akun Mahasiswa';
+        sub.innerText = 'Buat akun baru untuk mengakses simulasi beasiswa';
+      } else if (view === 'otp') {
+        tabs.classList.add('hidden');
+        document.getElementById('lOtpForm').classList.remove('hidden');
+        title.innerText = 'Verifikasi OTP Email';
+        sub.innerText = 'Masukkan 6 digit kode OTP dari email Anda';
+      } else if (view === 'forgot') {
+        tabs.classList.add('hidden');
+        document.getElementById('lForgotForm').classList.remove('hidden');
+        title.innerText = 'Lupa Password';
+        sub.innerText = 'Masukkan email terdaftar untuk menerima OTP reset';
+      } else if (view === 'reset-otp') {
+        tabs.classList.add('hidden');
+        document.getElementById('lResetOtpForm').classList.remove('hidden');
+        title.innerText = 'Verifikasi Kode OTP';
+        sub.innerText = 'Masukkan kode OTP sebelum membuat password baru';
+      } else if (view === 'reset-pwd') {
+        tabs.classList.add('hidden');
+        document.getElementById('lResetPwdForm').classList.remove('hidden');
+        title.innerText = 'Buat Password Baru';
+        sub.innerText = 'OTP terverifikasi — atur password baru Anda';
+      } else {
+        tabs.classList.remove('hidden');
+        document.getElementById('lLoginForm').classList.remove('hidden');
+        tabL.classList.add('active'); tabR.classList.remove('active');
+        title.innerText = 'Masuk untuk Coba Simulasi';
+        sub.innerText = 'Login akun SCHOLARAI terlebih dahulu sebelum masuk ke aplikasi';
+      }
+    }
+
+    async function handleLandingLogin(e) {
+      e.preventDefault();
+      const err = document.getElementById('lLoginErr');
+      const btn = document.getElementById('lBtnLogin');
+      err.classList.add('hidden');
+      btn.disabled = true; btn.innerText = 'Memproses...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({
+            username: document.getElementById('lLoginEmail').value.trim(),
+            password: document.getElementById('lLoginPassword').value
+          })
+        });
+        const data = await res.json();
+        if (res.status === 403 && data.requires_otp && data.email) {
+          lPendingEmail = data.email;
+          document.getElementById('lOtpEmailLabel').innerText = lPendingEmail;
+          switchLandingAuthView('otp');
+          return;
+        }
+        if (!res.ok) throw new Error(data.detail || 'Email atau password salah.');
+        window.location.href = '/app';
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Masuk & Lanjut ke Simulasi';
+      }
+    }
+
+    async function handleLandingRegister(e) {
+      e.preventDefault();
+      const err = document.getElementById('lRegErr');
+      const btn = document.getElementById('lBtnRegister');
+      const pwd = document.getElementById('lRegPwd').value;
+      const cpwd = document.getElementById('lRegConfirmPwd').value;
+      err.classList.add('hidden');
+      if (!hasMinTwoCharTypes(pwd)) {
+        err.innerText = 'Password minimal 6 karakter dan harus mengombinasikan minimal 2 jenis karakter (contoh: huruf dengan angka atau huruf dengan tanda baca).';
+        err.classList.remove('hidden'); return;
+      }
+      if (pwd !== cpwd) {
+        err.innerText = 'Konfirmasi password tidak cocok.'; err.classList.remove('hidden'); return;
+      }
+      btn.disabled = true; btn.innerText = 'Mendaftarkan...';
+      try {
+        const email = document.getElementById('lRegEmail').value.trim();
+        const res = await fetch('/api/auth/register', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({
+            nama_lengkap: document.getElementById('lRegNama').value.trim(),
+            email, password: pwd, confirm_password: cpwd
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Pendaftaran gagal.');
+        lPendingEmail = data.email || email;
+        document.getElementById('lOtpEmailLabel').innerText = lPendingEmail;
+        document.getElementById('lOtpInput').value = '';
+        switchLandingAuthView('otp');
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Daftar & Kirim Kode OTP';
+      }
+    }
+
+    async function handleLandingVerifyOtp(e) {
+      e.preventDefault();
+      const err = document.getElementById('lOtpErr');
+      const btn = document.getElementById('lBtnOtp');
+      err.classList.add('hidden'); btn.disabled = true; btn.innerText = 'Memverifikasi...';
+      try {
+        const res = await fetch('/api/auth/verify-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ email: lPendingEmail, otp_code: document.getElementById('lOtpInput').value.trim() })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Kode OTP salah.');
+        window.location.href = '/app';
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Verifikasi & Masuk ke Simulasi';
+      }
+    }
+
+    async function handleLandingResendOtp() {
+      const err = document.getElementById('lOtpErr'); err.classList.add('hidden');
+      try {
+        const res = await fetch('/api/auth/resend-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ email: lPendingEmail })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gagal kirim ulang OTP.');
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      }
+    }
+
+    async function handleLandingForgot(e) {
+      e.preventDefault();
+      const err = document.getElementById('lForgotErr');
+      const btn = document.getElementById('lBtnForgot');
+      const email = document.getElementById('lForgotEmail').value.trim();
+      err.classList.add('hidden'); btn.disabled = true; btn.innerText = 'Mengirim...';
+      try {
+        const res = await fetch('/api/auth/forgot-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gagal mengirim OTP reset.');
+        lPendingEmail = data.email || email;
+        lResetToken = '';
+        document.getElementById('lResetEmailLabel').innerText = lPendingEmail;
+        document.getElementById('lResetOtpInput').value = '';
+        switchLandingAuthView('reset-otp');
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Kirim Kode OTP Reset';
+      }
+    }
+
+    async function handleLandingVerifyResetOtp(e) {
+      e.preventDefault();
+      const err = document.getElementById('lResetOtpErr');
+      const btn = document.getElementById('lBtnResetOtp');
+      err.classList.add('hidden'); btn.disabled = true; btn.innerText = 'Memeriksa...';
+      try {
+        const res = await fetch('/api/auth/verify-reset-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ email: lPendingEmail, otp_code: document.getElementById('lResetOtpInput').value.trim() })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Kode OTP salah.');
+        lResetToken = data.reset_token;
+        document.getElementById('lResetNewPwd').value = '';
+        document.getElementById('lResetConfirmPwd').value = '';
+        switchLandingAuthView('reset-pwd');
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Verifikasi Kode OTP';
+      }
+    }
+
+    async function handleLandingResendResetOtp() {
+      const err = document.getElementById('lResetOtpErr'); err.classList.add('hidden');
+      try {
+        const res = await fetch('/api/auth/forgot-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ email: lPendingEmail })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gagal kirim ulang OTP.');
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      }
+    }
+
+    async function handleLandingResetPassword(e) {
+      e.preventDefault();
+      const err = document.getElementById('lResetPwdErr');
+      const btn = document.getElementById('lBtnResetPwd');
+      const np = document.getElementById('lResetNewPwd').value;
+      const cp = document.getElementById('lResetConfirmPwd').value;
+      err.classList.add('hidden');
+      if (!hasMinTwoCharTypes(np)) {
+        err.innerText = 'Password baru minimal 6 karakter dan harus mengombinasikan minimal 2 jenis karakter (contoh: huruf dengan angka atau huruf dengan tanda baca).';
+        err.classList.remove('hidden'); return;
+      }
+      if (np !== cp) {
+        err.innerText = 'Konfirmasi password baru tidak cocok.'; err.classList.remove('hidden'); return;
+      }
+      btn.disabled = true; btn.innerText = 'Menyimpan...';
+      try {
+        const res = await fetch('/api/auth/reset-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+          body: JSON.stringify({ email: lPendingEmail, reset_token: lResetToken, new_password: np, confirm_password: cp })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gagal mereset password.');
+        document.getElementById('lLoginEmail').value = lPendingEmail;
+        document.getElementById('lLoginPassword').value = '';
+        switchLandingAuthView('login');
+      } catch (ex) {
+        err.innerText = ex.message; err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.innerText = 'Simpan Password Baru';
+      }
+    }
   </script>
 </body>
 </html>

@@ -32,7 +32,12 @@ def proses_rekomendasi_hybrid(
 
         layak_ipk = ipk >= float(bsw.min_ipk)
         layak_smt = bsw.min_semester <= semester <= bsw.max_semester
-        layak_prodi = prodi in prodi_list
+        prodi_lower = prodi.strip().lower()
+        prodi_list_lower = [p.lower() for p in prodi_list]
+        layak_prodi = (
+            any(tok in prodi_list_lower for tok in ("semua program studi", "semua jurusan", "semua prodi", "all"))
+            or (prodi_lower in prodi_list_lower)
+        )
 
         layak_ortu = True
         if bsw.max_penghasilan_ortu is not None:
