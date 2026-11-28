@@ -295,3 +295,64 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - Total suite: **9/9 PASS** (`Ran 9 tests in 1.703s — OK`).
   - Validasi sintaks (`py_compile` & `node --check`) serta konsistensi 6 baris master di MySQL & SQLite: **PASS**.
 - **Status**: **PASS**.
+
+---
+
+## 14. Uji Kriteria Resmi Tambahan: Bebas Beasiswa Lain, SKTM, Organisasi & Penghasilan Opsional (26 November 2026)
+
+- **Target**: Memastikan syarat resmi baru benar-benar memengaruhi skor & status kelayakan secara akurat sesuai aturan tiap penyelenggara, serta tidak memaksa input penghasilan bila beasiswa tidak menetapkan plafon angka.
+- **Skenario Pengujian (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`)**:
+  1. **D4 non-TI dengan SKTM + Aktif Organisasi + Bebas Beasiswa Lain** (`penghasilan_ortu = 0` / opsional): Djarum Plus (`5/5`, `100%`) dan BCA Finance (`5/5`, `100%`) lolos semua kriteria.
+  2. **Tanpa SKTM & Tidak Aktif Organisasi**: KSE/GenBI/BCA gagal di syarat SKTM (`ekonomi_ok = False`), Djarum gagal di organisasi (`organisasi_ok = False`), sedangkan Beasiswa Unggulan tetap `100%` terstruktur (`4/4`) karena tidak mensyaratkan SKTM maupun organisasi.
+  3. **Sedang Menerima Beasiswa Lain (`sedang_terima_beasiswa_lain = True`)**: Seluruh 5 beasiswa aktif gagal di `bebas_beasiswa_ok` dan berstatus `Tidak Lolos Kriteria Minimum`.
+  4. **Mahasiswa D3 Akuntansi**: Hanya lolos `prodi_ok` pada GenBI dan tertahan pada 4 beasiswa khusus D4/S1.
+- **Hasil Pengujian**:
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **9/9 PASS** (`OK`).
+  - `py_compile` semua file Python yang diubah & `node --check` pada JS `index.html`: **PASS**.
+- **Status**: **PASS**.
+
+---
+
+## 15. Uji Konsistensi Akhir Setelah Penghapusan Input Penghasilan Ortu di UI (26 November 2026)
+
+- **Target**: Memastikan penghapusan input `mhs_gaji` & `profilGaji` di `index.html` serta pembaruan `landing.html` tidak meninggalkan referensi DOM/JS rusak dan seluruh tes API serta live server tetap lulus.
+- **Hasil Pengujian**:
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **9/9 PASS** (`OK`).
+  - `node --check` pada `<script>` `index.html` & `landing.html`: **PASS**.
+  - Probe HTTP live ke `http://127.0.0.1:8000/app` & `/`: input `mhs_gaji`/`profilGaji` terkonfirmasi sudah tidak ada di HTML, sementara 3 pilihan status resmi (`mhs_terima_beasiswa_lain`, `mhs_punya_sktm`, `mhs_aktif_organisasi`) dan 6 program master tetap aktif normal.
+- **Status**: **PASS**.
+
+---
+
+## 16. Uji Kualifikasi Resmi Lanjutan: Jenis PT (PTN/PTS), IPK PTN vs PTS, Batas Usia, & Sertifikat Prestasi (26 November 2026)
+
+- **Target**: Memvalidasi penerapan 4 kolom/kualifikasi resmi baru (`min_ipk_pts`, `max_usia`, `jenis_pt_diizinkan`, `wajib_sertifikat_prestasi`) pada backend, database MySQL + SQLite, frontend SPA, dan modul admin CRUD.
+- **Skenario Pengujian (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`)**:
+  1. **PTN (`IPK 3.35`) vs PTS (`IPK 3.35`)**: BCA Finance meloloskan mahasiswa PTN (`>= 3.30`), tetapi menolak mahasiswa PTS (`< 3.50`); KSE menolak mahasiswa PTS (`jenis_pt_diizinkan = PTN`).
+  2. **Batas Usia GenBI & Beasiswa Unggulan**: GenBI menolak mahasiswa D3 berusia `23` tahun (`batas 22 thn untuk D3`) dan meloloskan mahasiswa D4 berusia `23` tahun; Beasiswa Unggulan menolak kandidat berusia `23` tahun (`> 22 thn`).
+  3. **Sertifikat Prestasi & Status Administratif**: Beasiswa Unggulan menolak kandidat tanpa sertifikat prestasi nasional/internasional (`prestasi_ok = False`), KSE/GenBI/BCA menolak kandidat tanpa SKTM, Djarum menolak kandidat tanpa keaktifan organisasi, dan seluruh beasiswa aktif menolak mahasiswa yang sedang menerima beasiswa lain.
+- **Hasil Pengujian Pasca-Edit Akhir**:
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **9/9 PASS** (`Ran 9 tests in 1.798s — OK`).
+  - `python -m py_compile models/beasiswa.py main.py routers/admin.py routers/simulasi.py services/recommendation_service.py seed_real_data.py tests/test_akun_saya.py`: **PASS** (exit code `0`).
+  - `node --check` pada `<script>` `index.html` & `landing.html`: **PASS** (`JS SYNTAX OK`).
+  - Sinkronisasi database: MySQL `db_simulasi_beasiswa` (`6` baris) & SQLite `scholarai.db` (`6` baris) terverifikasi identik dengan 4 kolom baru.
+  - Probe HTTP server live (`http://127.0.0.1:8000/app` & `http://127.0.0.1:8000/api/beasiswa`): kedua endpoint mengembalikan `200 OK`; seluruh ID UI baru (`mhs_jenis_pt`, `mhs_usia`, `mhs_punya_sertifikat_prestasi`, `chkPt`, `chkUsia`, `chkPrestasi`, `modalMinIpkPts`, `modalMaxUsia`, `modalJenisPt`, `modalWajibPrestasi`) lengkap dan seluruh 6 program API memancarkan atribut `min_ipk_pts`, `max_usia`, `jenis_pt_diizinkan`, `wajib_sertifikat_prestasi` sesuai aturan resmi.
+- **Status**: **PASS**.
+
+---
+
+## 17. Uji Ekspansi 12 Beasiswa BUMN & Swasta, Ikatan Dinas, Status Rekomendasi & Transparansi Perhitungan (28 November 2026)
+
+- **Target**: Memvalidasi penambahan 6 beasiswa BUMN & Swasta resmi (total `12` master data), kualifikasi baru `wajib_ikatan_dinas` + aturan `S1 Non-Vokasi` & batas semester D3 Sobat Bumi, label status baru (`Sangat Direkomendasikan` / `Beasiswa Direkomendasikan` / `Tidak Direkomendasikan`), serta penjelasan transparan alasan & rumus perhitungan di API dan UI.
+- **Skenario Pengujian (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`)**:
+  1. **D3 Akuntansi Smt 4 (Usia 23)**: Pertamina Sobat Bumi membatasi `max_semester_dipakai = 4` (sesuai aturan D3), DataPrint berstatus `Beasiswa Direkomendasikan` (`100%`), GenBI gagal di `usia_ok` (`max_usia = 22`), sementara Bakti BCA (`S1 Non-Vokasi`) & program khusus D4/S1 tertahan pada `prodi_ok` dengan alasan transparan.
+  2. **S1 Non-Vokasi Smt 3 (Usia 20, PTN, SKTM, Organisasi, tanpa ikatan dinas)**: Bakti BCA lolos `prodi_ok` & `semester_ok` (`Beasiswa Direkomendasikan`), BSI Scholarship Inspirasi (`wajib_esai = False`) mencapai `Sangat Direkomendasikan` (`100%`), sementara BRILiaN BRI tertahan pada `ikatan_dinas_ok = False` dan semester.
+  3. **D4 Smt 5 (IPK 3.40, Usia 21, Aktif Organisasi, Bersedia Ikatan Dinas)**: BRILiaN BRI (`ikatan_dinas_ok = True`) dan CIMB Niaga (`#KejarMimpi`) mencapai `match_rate_terstruktur = 100.0%`, sedangkan Bakti BCA tertahan di jenjang `S1 Non-Vokasi`.
+  4. **Double Funding**: Seluruh 11 program mahasiswa aktif berstatus `Tidak Direkomendasikan` dan menyertakan rincian syarat tidak cocok pada `alasan_ringkas`.
+- **Hasil Pengujian Pasca-Edit Akhir**:
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **9/9 PASS** (`Ran 9 tests in 34.240s — OK`).
+  - `python -m py_compile models/beasiswa.py main.py routers/admin.py routers/simulasi.py services/recommendation_service.py seed_real_data.py tests/test_akun_saya.py`: **PASS** (exit code `0`).
+  - `node --check` pada `<script>` `index.html` & `landing.html`: **PASS** (`JS SYNTAX OK`).
+  - Sinkronisasi database non-destruktif: MySQL `db_simulasi_beasiswa` (`12` baris) & SQLite `scholarai.db` (`12` baris) identik.
+  - Probe HTTP server live (`http://127.0.0.1:8000/app` & `http://127.0.0.1:8000/api/beasiswa`): kedua endpoint mengembalikan `200 OK`, seluruh ID UI transparansi & input baru (`mhs_ikatan_dinas`, `chkIkatanDinas`, `resTopTransparencyBox`, `resTopAlasanRingkas`, `resTopRumus`, `modalWajibIkatanDinas`) lengkap, dan `GET /api/beasiswa` mengembalikan `12` program resmi.
+- **Status**: **PASS**.

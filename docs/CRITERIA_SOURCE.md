@@ -1,21 +1,27 @@
 # Sumber dan Validasi Kriteria Beasiswa
 
-Diperbarui: 26 November 2026
+Diperbarui: 28 November 2026
 
-Dokumen ini mencatat asal setiap kriteria terstruktur (IPK, semester, prodi, batas penghasilan) dan status syarat esai (`wajib_esai`) yang dipakai mesin rekomendasi. Prinsip audit 23–26 Nov 2026: **angka dan syarat yang dihitung sistem harus tertera di sumber resmi penyelenggara. Bila situs resmi tidak menetapkan angka atau syarat esai, kriteria disimpan tanpa batas (`null`) / tanpa esai (`wajib_esai = false`) — bukan diganti angka proksi atau asumsi pihak ketiga.**
+Dokumen ini mencatat asal setiap kriteria terstruktur (IPK, semester, prodi, batas penghasilan) dan status syarat esai (`wajib_esai`) yang dipakai mesin rekomendasi. Prinsip audit 23–28 Nov 2026: **angka dan syarat yang dihitung sistem harus tertera di sumber resmi penyelenggara. Bila situs resmi tidak menetapkan angka atau syarat esai, kriteria disimpan tanpa batas (`null`) / tanpa esai (`wajib_esai = false`) — bukan diganti angka proksi atau asumsi pihak ketiga.**
 
-## Kriteria Aktif (kondisi master data saat ini)
+## Kriteria Aktif (12 Program Master Resmi)
 
-| Beasiswa | Jenjang & Prodi | Semester | IPK min | Batas penghasilan | Wajib Esai | Nominal | Durasi |
-|---|---|---|---|---|---|---|---|
-| Djarum Beasiswa Plus | Semua Prodi D4/S1 | 4 | 3.00 | tidak ditetapkan | Tidak (`false`, regulasi resmi tidak menyebut unggahan esai) | Rp 1.000.000/bln | 1 tahun |
-| Bank Indonesia (GenBI) | Semua Prodi D3/D4/S1 | min. 3 (diutamakan 4+) | 3.00 | tidak ditetapkan (SKTM) | Ya (Motivation Letter) | Rp 1.000.000/bln | maks. 4 semester |
-| BCA Finance Peduli | Semua Prodi D4/S1 | 4–6 | 3.30 PTN (Polines) / 3.50 PTS | tidak ditetapkan (SKTM) | Tidak (`false`) | Rp 3.500.000/semester | 1 tahun |
-| Karya Salemba Empat (KSE) | Semua Prodi D4/S1 (D3 tidak termasuk) | min. 2 | 3.00 | tidak ditetapkan (prasejahtera/SKTM) | Ya (Esai & Vlog Motivasi) | Rp 750.000/bln | 1 tahun, dapat diperpanjang |
-| KIP Kuliah | Semua Prodi D3/D4/S1 (calon mahasiswa) | 1 | tanpa IPK minimum | di bawah UMP domisili | Tidak (`false`) | biaya pendidikan + Rp 800.000–1.400.000/bln | masa studi |
-| Beasiswa Unggulan | Semua Prodi D4/S1 | 1–3 (on-going) | 2.75 (on-going) | tidak ditetapkan | Ya (Esai & Rencana Studi) | biaya pendidikan + biaya hidup + buku | maks. 8 semester |
+| Beasiswa | Kategori | Kampus & Prodi | Semester | IPK min | Usia maks | Ekonomi | Bebas Beasiswa | Organisasi | Sertifikat | Ikatan Dinas | Wajib Esai |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Djarum Beasiswa Plus | Swasta | PTN/PTS, D4/S1 | 4 | 3.00 | - | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Tidak (`false`) |
+| Bank Indonesia (GenBI) | Lembaga/Bank Sentral | PTN/PTS, D3/D4/S1 | 3–8 | 3.00 | 22 (D3) / 23 (D4/S1) | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Ya (Motivation Letter) |
+| BCA Finance Peduli | Swasta | PTN/PTS, D4/S1 | 4–6 | 3.30 (PTN) / 3.50 (PTS) | - | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Tidak (`false`) |
+| Karya Salemba Empat (KSE) | Swasta/Yayasan | Khusus PTN mitra, D4/S1 | 2–8 | 3.00 | - | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Ya (Esai & Vlog) |
+| KIP Kuliah | Pemerintah | PTN/PTS, D3/D4/S1 (calon mhs) | 1 | - | - | Di bawah UMP + SKTM/DTSEN | Ya | Tidak | Tidak | Tidak | Tidak (`false`) |
+| Beasiswa Unggulan | Pemerintah | PTN/PTS, D4/S1 | 1–3 | 2.75 | 22 | Tidak dibatasi | Ya | Tidak | Ya (`true`) | Tidak | Ya (Esai & Rencana Studi) |
+| BRILiaN Scholarship Program (BSP) | BUMN (Bank BRI) | PTN/PTS, D4/S1 | 5–7 | 3.25 | 22 | Tidak dibatasi | Ya | Tidak | Tidak | Ya (`true`) | Ya (Ide Inovasi) |
+| Beasiswa Pertamina Sobat Bumi | BUMN (Pertamina) | PTN/PTS mitra, D3/D4/S1 | 2–4 (D3) / 2–6 (D4/S1) | 3.00 | - | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Motivation Letter & Karya Tulis) |
+| Beasiswa BSI Scholarship (Inspirasi) | BUMN Syariah | Khusus PTN mitra, D4/S1 | 2–3 | 3.00 | - | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Tidak (`false`) |
+| Beasiswa Bakti BCA | Swasta (BCA) | Khusus PTN, S1 Non-Vokasi | 3 | 3.00 | 21 | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Esai Motivasi) |
+| Beasiswa CIMB Niaga (#KejarMimpi) | Swasta (CIMB Niaga) | PTN/PTS, D4/S1 | 5 | 3.25 | 22 | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Esai Motivasi) |
+| Beasiswa DataPrint | Swasta (CSR) | PTN/PTS, D3/D4/S1 | 1–8 | - | - | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Esai/Video) |
 
-Catatan: aplikasi hanya menghitung empat kriteria terstruktur (IPK, semester, prodi, penghasilan). Syarat lain (usia, SKS, UKBI, organisasi, SKTM/DTSEN) ditampilkan sebagai teks syarat, tidak dihitung otomatis.
+Catatan: sistem mengevaluasi seluruh kriteria terstruktur di atas secara dinamis sesuai syarat resmi tiap program. Syarat spesifik kampus mitra (mis. daftar perguruan tinggi mitra Djarum/BI/KSE, SKS minimal, dan UKBI) tetap dijelaskan pada ringkasan syarat resmi.
 
 ## Kutipan Sumber Resmi
 
@@ -66,6 +72,31 @@ Catatan: aplikasi hanya menghitung empat kriteria terstruktur (IPK, semester, pr
 - Ketentuan rinci 2026/2027 (materi sosialisasi BI yang dipublikasikan kampus penerima): mahasiswa aktif semester ganjil TA 2026/2027, **minimal semester 3** dan **diutamakan semester 4 ke atas** atau sedang menyusun tugas akhir; **IPK minimal 3,00**; usia **maksimal 23 tahun (S1/D4) dan 22 tahun (D3)**; **diutamakan berasal dari keluarga pra-sejahtera dengan SKTM**; penerima menerima bantuan **maksimal 4 semester**; nominal **Rp 1.000.000/bulan**.
 - Tidak ada plafon penghasilan berupa angka, sehingga kolom batas penghasilan dikosongkan.
 - Contoh publikasi: https://kemahasiswaan.untidar.ac.id (informasi Beasiswa Bank Indonesia 2026/2027)
+
+### BRILiaN Scholarship Program (Bank BRI — BUMN)
+- Mahasiswa aktif D4/S1 semester 5–7, IPK minimum 3,25, usia maksimal 22 tahun.
+- Wajib bersedia mengikuti perjanjian ikatan dinas / rekrutmen awal BFLP BRI setelah lulus (`wajib_ikatan_dinas = true`), bebas beasiswa lain, dan mengumpulkan ide inovasi (`wajib_esai = true`).
+- Sumber: https://e-recruitment.bri.co.id/
+
+### Beasiswa Pertamina Sobat Bumi (BUMN)
+- Mahasiswa aktif kampus/politeknik mitra Pertamina Foundation: D3 (semester 2–4) dan D4/S1 (semester 2–6), IPK minimal 3,00, aktif organisasi/sosial/lingkungan, bebas beasiswa lain, melampirkan Motivation Letter & karya tulis tema energi/lingkungan.
+- Sumber: https://pfseries.pertaminafoundation.org/
+
+### Beasiswa BSI Scholarship Inspirasi (BUMN Syariah)
+- Mahasiswa aktif tahun kedua (semester 2–3) D4/S1 di PTN mitra, IPK minimal 3,00, keluarga prasejahtera dengan SKTM terbaru, bebas beasiswa lain, seleksi berbasis berkas & pembinaan (tanpa syarat unggah esai wajib: `wajib_esai = false`).
+- Sumber: https://bsischolarship.id/
+
+### Beasiswa Bakti BCA (Swasta)
+- Khusus mahasiswa aktif S1 (Non-Vokasi) semester 3 PTN seluruh Indonesia, usia maksimal 21 tahun, IPK minimal 3,00 (Bantuan Finansial) / 3,25 (Prestasi Akademis), aktif organisasi, bebas beasiswa lain, mengisi borang esai motivasi.
+- Sumber: https://bca.id/beasiswabaktibca
+
+### Beasiswa CIMB Niaga (#KejarMimpi — Swasta)
+- Mahasiswa aktif D4/S1 semester 5 PTN/PTS seluruh Indonesia, IPK minimal 3,25, usia maksimal 22 tahun, aktif berorganisasi, bebas beasiswa sejenis, mengisi esai/motivasi pendaftaran.
+- Sumber: https://www.cimbniaga.co.id/id/kejar-mimpi/beasiswa
+
+### Beasiswa DataPrint (Swasta)
+- Mahasiswa aktif D3/D4/S1 PTN/PTS seluruh Indonesia (semester 1–8), tanpa batas IPK minimum kaku (`0.00`), aktif organisasi, tidak menerima beasiswa perusahaan swasta lain, wajib esai/video esai & kupon produk.
+- Sumber: https://beasiswadataprint.com/
 
 ## Representasi Data yang Perlu Dijelaskan
 

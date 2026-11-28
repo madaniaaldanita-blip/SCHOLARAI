@@ -15,7 +15,14 @@ class ProfilMahasiswaInput(BaseModel):
     ipk: float
     semester: int
     prodi: str
-    penghasilan_ortu: int
+    jenis_pt: str = "PTN"
+    usia: Optional[int] = None
+    penghasilan_ortu: Optional[int] = 0
+    sedang_terima_beasiswa_lain: bool = False
+    punya_sktm: bool = False
+    aktif_organisasi: bool = False
+    punya_sertifikat_prestasi: bool = False
+    bersedia_ikatan_dinas: bool = False
     draf_esai: Optional[str] = ""
 
 @router.post("/api/simulasi-rekomendasi")
@@ -26,6 +33,7 @@ def simulasi_rekomendasi(
 ):
     user_id = current_user.id
     resolved_nim = (payload.nim or "").strip() or current_user.nim or current_user.email or "-"
+    gaji_val = payload.penghasilan_ortu or 0
 
     # Eksekusi algoritma hybrid
     hasil = proses_rekomendasi_hybrid(
@@ -33,8 +41,15 @@ def simulasi_rekomendasi(
         ipk=payload.ipk,
         semester=payload.semester,
         prodi=payload.prodi,
-        penghasilan_ortu=payload.penghasilan_ortu,
-        draf_esai=payload.draf_esai or ""
+        penghasilan_ortu=gaji_val,
+        draf_esai=payload.draf_esai or "",
+        jenis_pt=payload.jenis_pt,
+        usia=payload.usia,
+        sedang_terima_beasiswa_lain=payload.sedang_terima_beasiswa_lain,
+        punya_sktm=payload.punya_sktm,
+        aktif_organisasi=payload.aktif_organisasi,
+        punya_sertifikat_prestasi=payload.punya_sertifikat_prestasi,
+        bersedia_ikatan_dinas=payload.bersedia_ikatan_dinas,
     )
 
     # Simpan riwayat simulasi ke database
@@ -46,7 +61,7 @@ def simulasi_rekomendasi(
         ipk=payload.ipk,
         semester=payload.semester,
         prodi=payload.prodi,
-        penghasilan_ortu=payload.penghasilan_ortu,
+        penghasilan_ortu=gaji_val,
         draf_esai=payload.draf_esai or "",
         hasil_rekomendasi=hasil
     )

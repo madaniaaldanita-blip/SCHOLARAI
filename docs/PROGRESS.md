@@ -129,3 +129,53 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
   3. **Cakupan Prodi Resmi (`_check_layak_prodi`)**: Master data diperluas dari khusus Teknik Informatika menjadi `Semua Program Studi (D4/S1)` (Djarum, BCA, KSE, Unggulan) dan `Semua Program Studi (D3/D4/S1)` (GenBI, KIPK) dengan validasi jenjang di `services/recommendation_service.py` sehingga mahasiswa D3 tetap tertolak pada beasiswa khusus D4/S1, sementara mahasiswa D4/S1 lintas jurusan tetap lolos sesuai aturan resmi.
   4. **Filter Katalog**: Menambahkan opsi `S1` pada `#filterJenjang` di `index.html`.
 - **Pengujian**: 9/9 unit test (`tests/test_akun_saya.py` + `tests/test_security_sqli.py`), `py_compile`, `node --check`, dan sinkronisasi MySQL/SQLite lulus 100%.
+
+---
+
+## [2026-11-26] Penambahan Kriteria Resmi Tambahan (Bebas Beasiswa Lain, SKTM, Organisasi) & Penghasilan Opsional
+- **File diubah**: `models/beasiswa.py`, `main.py`, `routers/admin.py`, `routers/simulasi.py`, `services/recommendation_service.py`, `index.html`, `seed_real_data.py`, `tests/test_akun_saya.py`, `docs/CRITERIA_SOURCE.md`.
+- **Perubahan Model & Skema**:
+  - Menambahkan `wajib_bebas_beasiswa`, `wajib_sktm`, dan `wajib_organisasi` pada model `Beasiswa` beserta migrasi otomatis aman (`ALTER TABLE`) di `main.py` dan sinkronisasi MySQL + SQLite.
+- **Perubahan Algoritma & API**:
+  - `routers/simulasi.py`: `penghasilan_ortu` dibuat opsional (default `0`), ditambah `sedang_terima_beasiswa_lain`, `punya_sktm`, dan `aktif_organisasi`.
+  - `services/recommendation_service.py`: Evaluasi terstruktur kini hanya menghitung syarat yang benar-benar berlaku pada masing-masing beasiswa (IPK, semester, prodi/jenjang, bebas beasiswa lain, batas gaji atau SKTM, dan keaktifan organisasi — tanpa memberi poin gratis dari syarat gaji yang tidak dibatasi).
+- **Perubahan UI (`index.html`)**:
+  - Form Simulasi memperbarui kolom penghasilan menjadi opsional dan menambahkan 3 pilihan status administratif resmi; checklist hasil menampilkan rincian syarat secara jujur (termasuk *"Ekonomi: Tidak Dibatasi"*, *"SKTM Terpenuhi/Belum Ada SKTM"*, *"Bebas Beasiswa Lain"*, *"Aktif Organisasi"*).
+  - Modal CRUD Panel Admin menambahkan 3 checkbox pengelolaan syarat resmi tersebut.
+
+---
+
+## [2026-11-26] Penghapusan Input Penghasilan Orang Tua dari Form UI & Sinkronisasi Landing Page/PRD
+- **File diubah**: `index.html`, `landing.html`, `docs/PRD.md`.
+- **Perubahan**:
+  - Menghapus input `mhs_gaji` dan `profilGaji` dari Form Simulasi, Form Profil Akademik, `prefillMahasiswaForm`, `loadAkunData`, `handleProfilSubmit`, serta tampilan detail riwayat di `index.html` (kolom database tetap dipertahankan demi kompatibilitas data riwayat historis).
+  - Menyelaraskan deskripsi Cara Kerja dan FAQ di `landing.html` (menyebutkan Djarum & BCA Finance non-esai, syarat resmi baru termasuk bebas beasiswa lain/SKTM/organisasi, serta keharusan login untuk simulasi).
+  - Memperbarui `docs/PRD.md` (`FR-02` & `FR-03`) agar konsisten 100% dengan implementasi aktual.
+
+---
+
+## [2026-11-26] Penambahan Kualifikasi Resmi Lanjutan (Jenis PT, IPK PTN vs PTS, Batas Usia, Sertifikat Prestasi) & Sinkronisasi Dokumen
+- **File diubah**: `models/beasiswa.py`, `main.py`, `routers/admin.py`, `routers/simulasi.py`, `services/recommendation_service.py`, `index.html`, `seed_real_data.py`, `tests/test_akun_saya.py`, `docs/CRITERIA_SOURCE.md`, `docs/PRD.md`, `docs/PRESENTASI_BIMBINGAN.md`.
+- **Perubahan Model & Database**:
+  - Menambahkan `min_ipk_pts`, `max_usia`, `jenis_pt_diizinkan`, dan `wajib_sertifikat_prestasi` pada tabel `beasiswa` beserta migrasi non-destruktif (`ensure_schema_migrations`) dan sinkronisasi penuh ke MySQL `db_simulasi_beasiswa` & SQLite fallback `scholarai.db` (6 program master tetap utuh).
+  - Rincian resmi yang diterapkan:
+    - **Beasiswa BCA Finance**: IPK minimum `3.30` (PTN) dan `3.50` (PTS).
+    - **Beasiswa KSE**: cakupan khusus `PTN` mitra (PTS ditolak otomatis di gate PT).
+    - **GenBI**: batas usia maksimal `23` tahun (`22` tahun otomatis bila jenjang prodi `D3`).
+    - **Beasiswa Unggulan**: batas usia maksimal `22` tahun & wajib sertifikat prestasi tingkat nasional/internasional.
+- **Perubahan UI & Dokumen**:
+  - `index.html`: Menambahkan input `#mhs_jenis_pt`, `#mhs_usia`, `#mhs_punya_sertifikat_prestasi` pada Form Simulasi; indikator `#chkPt`, `#chkUsia`, `#chkPrestasi` pada checklist hasil; pemformatan tampilan IPK PTN/PTS & syarat SKTM pada Katalog/Komparasi; serta kontrol input baru di Modal CRUD Panel Admin.
+  - `docs/PRD.md`, `docs/CRITERIA_SOURCE.md`, `docs/PRESENTASI_BIMBINGAN.md`: Diselaraskan penuh dengan kualifikasi, skema database, dan aturan autentikasi/RBAC terkini.
+- **Pengujian**: 9/9 unit test (`unittest`), `py_compile`, `node --check`, dan probe HTTP server live (`GET /app` & `GET /api/beasiswa`) lulus 100%.
+
+---
+
+## [2026-11-28] Ekspansi 12 Beasiswa BUMN & Swasta Resmi, Syarat Ikatan Dinas, & Transparansi Alasan + Perhitungan
+- **File diubah**: `models/beasiswa.py`, `main.py`, `routers/admin.py`, `routers/simulasi.py`, `services/recommendation_service.py`, `index.html`, `landing.html`, `seed_real_data.py`, `tests/test_akun_saya.py`, `docs/CRITERIA_SOURCE.md`, `docs/PRD.md`, `docs/PRESENTASI_BIMBINGAN.md`.
+- **Ekspansi Master Data (6 -> 12 Program Resmi)**:
+  - Menambahkan 3 program **BUMN** (**BRILiaN Scholarship Program Bank BRI**, **Beasiswa Pertamina Sobat Bumi**, **Beasiswa BSI Scholarship Inspirasi**) dan 3 program **Swasta** (**Beasiswa Bakti BCA**, **Beasiswa CIMB Niaga #KejarMimpi**, **Beasiswa DataPrint**).
+  - Menambahkan kolom `wajib_ikatan_dinas` beserta input `#mhs_ikatan_dinas` di Form Simulasi dan `#modalWajibIkatanDinas` di Panel Admin (resmi disyaratkan oleh BRILiaN Bank BRI), dukungan prodi `S1 Non-Vokasi` (Bakti BCA), serta batas semester `2–4` khusus D3 pada Pertamina Sobat Bumi.
+- **Pembaruan Status & Transparansi Hasil Simulasi**:
+  - Mengubah label status agar tidak memakai kata *"Lolos"*: menjadi **`Sangat Direkomendasikan`**, **`Beasiswa Direkomendasikan`**, dan **`Tidak Direkomendasikan`**.
+  - Menambahkan `alasan_ringkas`, `syarat_cocok`, `syarat_tidak_cocok`, `rincian_kriteria` (`Profil Anda` vs `Syarat Beasiswa`), dan `rumus_perhitungan` pada respons API dan UI baik untuk **Peringkat #1** maupun setiap kartu **Peringkat Beasiswa Lainnya**.
+- **Sinkronisasi & Pengujian**: MySQL `db_simulasi_beasiswa` & SQLite `scholarai.db` disinkronkan non-destruktif ke `12` baris; `unittest` (`9/9 PASS`), `py_compile`, `node --check`, dan probe HTTP live (`/app` & `/api/beasiswa`) lulus 100%.

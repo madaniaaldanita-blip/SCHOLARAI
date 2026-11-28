@@ -11,7 +11,7 @@
 ## 1. Ringkasan Eksekutif & Latar Belakang
 
 ### 1.1 Latar Belakang Masalah
-Mahasiswa Politeknik Negeri Semarang (Polines) memiliki beragam peluang beasiswa dari pemerintah, BUMN, maupun swasta (seperti KIP Kuliah, Beasiswa Unggulan, Djarum Plus, Bank Indonesia/GenBI, BCA Finance, KSE, dan Tanoto Foundation). Namun, proses pemilihan beasiswa sering menghadapi kendala:
+Mahasiswa memiliki beragam peluang beasiswa dari pemerintah, yayasan, maupun perusahaan swasta (seperti KIP Kuliah, Beasiswa Unggulan, Djarum Plus, Bank Indonesia/GenBI, BCA Finance, dan KSE). Namun, proses pemilihan beasiswa sering menghadapi kendala:
 1. Informasi syarat administratif (IPK minimum, rentang semester, program studi, batas penghasilan orang tua) tersebar di banyak kanal.
 2. Mahasiswa kesulitan mengukur seberapa relevan **draf esai motivasi** mereka terhadap karakter dan kata kunci tiap penyelenggara beasiswa.
 3. Bagian Kemahasiswaan membutuhkan sarana terpusat untuk memperbarui master data beasiswa sekaligus memantau tren kebutuhan beasiswa mahasiswa.
@@ -41,13 +41,12 @@ Mahasiswa Politeknik Negeri Semarang (Polines) memiliki beragam peluang beasiswa
 
 ### 2.2 Persona Pengguna & Matriks Hak Akses (RBAC)
 
-| Fitur / Modul | Publik (Tamu) | Mahasiswa Polines (`mahasiswa`) | Administrator (`admin`) |
+| Fitur / Modul | Publik (Tamu) | Mahasiswa (`mahasiswa`) | Administrator (`admin`) |
 | :--- | :---: | :---: | :---: |
-| Landing Page & Katalog Beasiswa | Ya | Ya | Ya |
-| Filter & Pencarian Beasiswa + Detail & Link Resmi | Ya | Ya | Ya |
+| Landing Page, Katalog, Filter & Detail Link Resmi | Ya | Ya | Ya |
 | Komparasi Beasiswa | Ya | Ya | Ya |
-| Simulasi Rekomendasi Hybrid | Ya (tidak terikat akun) | Ya (tersimpan ke riwayat akun) | Ya |
-| Simpan & Kelola Profil Akademik Pribadi | Tidak | Ya | Ya |
+| Simulasi Rekomendasi Hybrid Adaptif | Tidak (Wajib Login) | Ya (tersimpan ke riwayat akun) | Ya |
+| Menu Akun Saya, Profil Akademik & Ubah Password | Tidak | Ya | Ya (Info & Ubah Password) |
 | Riwayat Simulasi Pribadi (*Data Isolation*) | Tidak | Ya (hanya milik sendiri) | Ya (monitoring global) |
 | Panel Admin (Dashboard Statistik & CRUD Beasiswa) | Tidak | Tidak | **Ya (Khusus Admin)** |
 | Eksplorasi Kata Kunci TF-IDF Sastrawi | Tidak | Tidak | **Ya (Khusus Admin)** |
@@ -64,10 +63,8 @@ Mahasiswa Politeknik Negeri Semarang (Polines) memiliki beragam peluang beasiswa
 ### 3.2 Alur Pembatasan Khusus Warga Polines (Fase TA — Mandiri)
 Karena aplikasi belum terhubung langsung ke API internal SIAKAD UPT TIK Polines, pembatasan akses khusus lingkup Polines diterapkan melalui validasi identitas akademik:
 
-1. **Registrasi / Aktivasi Akun Mahasiswa Polines:**
-   - **Validasi Domain Email Resmi Mahasiswa Polines:** Email pendaftar wajib menggunakan domain **`@mhs.polines.ac.id`** (format resmi Polines: `<nama>.<8-digit-nim>@mhs.polines.ac.id`, contoh: `salma.33424021@mhs.polines.ac.id`). Email publik umum (`@gmail.com`, `@yahoo.com`, dll.) ditolak pada level validasi backend.
-   - **Form Registrasi Ringkas:** Nama Lengkap, Email Resmi Polines (`@mhs.polines.ac.id`), Password Akun, dan Konfirmasi Password Akun. Jika email memuat 8 digit NIM, NIM otomatis diekstrak ke profil (misal `33424021` → `3.34.24.0.21`).
-   - **Verifikasi OTP 6 Digit:** Kode OTP dikirim ke email `@mhs.polines.ac.id` via SMTP (dengan fallback simulasi lokal jika SMTP belum dikonfigurasi) untuk memastikan akun benar-benar milik mahasiswa Polines.
+1. **Registrasi / Aktivasi Akun Mahasiswa:**
+   - **Validasi Format Email & OTP:** Pendaftaran menerima email aktif mahasiswa (baik email kampus maupun email umum), password kombinasi minimal 2 jenis karakter (huruf/angka/simbol) dengan konfirmasi password, serta **verifikasi OTP 6 digit** via SMTP (dengan fallback simulasi lokal jika SMTP belum dikonfigurasi). Jika email memuat 8 digit NIM Polines, NIM otomatis diekstrak ke profil.
 2. **Pembuatan Akun Administrator:**
    - Akun `admin` **tidak dapat dibuat melalui registrasi mandiri**. Akun admin hanya dibuat melalui *seeding* awal sistem atau oleh Super Admin Kemahasiswaan Polines.
 3. **Alur Proses Login:**
@@ -110,23 +107,29 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
 - Saat halaman pertama kali dibuka (belum login), **seluruh kolom formulir profil mahasiswa dalam keadaan kosong** (tanpa nilai bawaan/prefill dan tanpa tombol Demo Prestasi / Demo Afirmasi).
 - Field input mahasiswa:
   - Nama Lengkap Mahasiswa
-  - NIM
-  - Program Studi (pilihan prodi Polines)
+  - Program Studi (pilihan prodi Polines maupun umum)
+  - Jenis Perguruan Tinggi (`PTN` atau `PTS`) & Usia Saat Ini (`16` – `35` tahun)
   - IPK Terakhir (`0.00` – `4.00`)
   - Semester Aktif (`1` – `8`)
-  - Penghasilan Orang Tua per Bulan (Rupiah)
-  - Draf Esai Motivasi & Prestasi (dilengkapi penghitung jumlah karakter; digunakan untuk evaluasi beasiswa yang mensyaratkan esai)
+  - Status Administratif & Prestasi Resmi: sedang menerima beasiswa lain (`Ya/Tidak`), kepemilikan SKTM / prasejahtera (`Ya/Tidak`), keaktifan organisasi (`Ya/Tidak`), kepemilikan sertifikat prestasi nasional/internasional (`Ya/Tidak`), dan kesediaan ikatan dinas BUMN (`Ya/Tidak`)
+  - Draf Esai Motivasi & Prestasi (opsional, dilengkapi penghitung jumlah karakter; digunakan untuk evaluasi beasiswa yang mensyaratkan esai)
 - Hasil simulasi menampilkan:
-  - **Rekomendasi Tertinggi (#1)** lengkap dengan persentase **Skor Akhir**, label metode perhitungan (**Hybrid 60/40** untuk beasiswa ber-esai atau **100% Rule-Based** untuk beasiswa tanpa syarat esai), breakdown skor, status kelayakan, serta checklist 4 syarat administratif.
-  - **Daftar Peringkat Beasiswa Lainnya** beserta tombol lihat syarat & tautan resmi.
+  - **Rekomendasi Tertinggi (#1)** lengkap dengan persentase **Skor Akhir**, label metode perhitungan (**Hybrid 60/40** untuk beasiswa ber-esai atau **100% Rule-Based** untuk beasiswa tanpa syarat esai), breakdown skor, status rekomendasi (**Sangat Direkomendasikan** / **Beasiswa Direkomendasikan** / **Tidak Direkomendasikan**), transparansi alasan cocok/tidak cocok serta rumus perhitungan, dan checklist syarat administratif resmi yang berlaku.
+  - **Daftar Peringkat Beasiswa Lainnya** lengkap beserta penjelasan alasan cocok/tidak cocoknya tiap syarat dan rumus perhitungannya.
 
 ### FR-03: Algoritma Rekomendasi Hybrid Adaptif
-1. **Kriteria Terstruktur / Content-Based Rule-Based Filtering** — mengevaluasi 4 aturan:
-   - `layak_ipk`: $IPK_{\text{mhs}} \ge \text{min\_ipk}$
+1. **Kriteria Terstruktur / Content-Based Rule-Based Filtering** — mengevaluasi syarat resmi yang berlaku pada masing-masing beasiswa:
+   - `layak_ipk`: $IPK_{\text{mhs}} \ge \text{min\_ipk}$ (menggunakan `min_ipk_pts` bila mahasiswa berasal dari PTS dan beasiswa membedakan ambang PTN/PTS)
    - `layak_smt`: $\text{min\_semester} \le \text{semester}_{\text{mhs}} \le \text{max\_semester}$
-   - `layak_prodi`: $\text{prodi}_{\text{mhs}} \in \text{prodi\_diizinkan}$
-   - `layak_ortu`: jika $\text{max\_penghasilan\_ortu} \ne \text{null}$, maka $\text{penghasilan}_{\text{mhs}} \le \text{max\_penghasilan\_ortu}$ (jika `null`, otomatis lolos)
-   - $\text{Match Rate Terstruktur} = \left(\frac{\sum \text{Kriteria Lolos}}{4}\right) \times 100\%$
+   - `layak_prodi`: kecocokan jenjang & program studi (`D3` vs `D4/S1` atau prodi spesifik)
+   - `pt_ok`: kecocokan cakupan perguruan tinggi (`PTN` vs `PTS` bila dibatasi, mis. KSE khusus PTN)
+   - `usia_ok`: jika `max_usia` ditetapkan, maka $\text{usia} \le \text{max\_usia}$ (GenBI otomatis 22 thn untuk D3 dan 23 thn untuk D4/S1)
+   - `bebas_beasiswa_ok`: jika `wajib_bebas_beasiswa = true`, mahasiswa tidak sedang menerima beasiswa lain
+   - `ekonomi_ok`: jika `max_penghasilan_ortu` diisi, cek batas gaji; jika `wajib_sktm = true`, cek kepemilikan SKTM/prasejahtera (jika tidak keduanya, tidak dihitung sebagai pembatas)
+   - `organisasi_ok`: jika `wajib_organisasi = true`, cek keaktifan organisasi
+   - `prestasi_ok`: jika `wajib_sertifikat_prestasi = true`, cek kepemilikan sertifikat prestasi nasional/internasional
+   - `ikatan_dinas_ok`: jika `wajib_ikatan_dinas = true`, cek kesediaan ikatan dinas (BFLP/BUMN)
+   - $\text{Match Rate Terstruktur} = \left(\frac{\text{Kriteria Terpenuhi}}{\text{Total Kriteria Berlaku}}\right) \times 100\%$
 2. **Text Similarity (Khusus Beasiswa yang Mensyaratkan Esai)**:
    - Preprocessing Bahasa Indonesia: *case folding*, penghapusan karakter non-alfabet, *stopword removal* & *stemming* via **Sastrawi**.
    - Vektorisasi **TF-IDF** dan perhitungan **Cosine Similarity** antara draf esai mahasiswa dan kata kunci beasiswa (skala `0%`–`100%`).
@@ -136,10 +139,10 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
    - **Kasus B — Beasiswa Tidak Mensyaratkan Esai (`wajib_esai = false` atau tanpa tes esai):**
      $$\text{Score Akhir} = 1.0 \times \text{Match Rate Terstruktur} \quad (\text{100\% Content-Based / Rule-Based Filtering})$$
      *Catatan: Untuk beasiswa tanpa ketentuan upload esai, komponen TF-IDF tidak dihitung (ditampilkan sebagai `Tidak Dipersyaratkan / N/A`) sehingga mahasiswa tidak terkena penalti pengurangan bobot 40%.*
-4. **Klasifikasi Kelayakan**:
-   - **Sangat Direkomendasikan:** $\text{Kriteria Lolos} = 4$ dan $\text{Score Akhir} \ge 75\%$.
-   - **Lolos Syarat Minimum:** $\text{Kriteria Lolos} = 4$ dan $\text{Score Akhir} < 75\%$.
-   - **Tidak Lolos Kriteria Minimum:** $\text{Kriteria Lolos} < 4$.
+4. **Klasifikasi Rekomendasi**:
+   - **Sangat Direkomendasikan:** seluruh syarat berlaku terpenuhi ($\text{Kriteria Terpenuhi} = \text{Total Kriteria Berlaku}$) dan $\text{Score Akhir} \ge 75\%$.
+   - **Beasiswa Direkomendasikan:** seluruh syarat berlaku terpenuhi dan $\text{Score Akhir} < 75\%$.
+   - **Tidak Direkomendasikan:** $\text{Kriteria Terpenuhi} < \text{Total Kriteria Berlaku}$ (dengan rincian transparan syarat mana saja yang tidak cocok dengan profil).
 
 ### FR-04: Evaluasi Kualitatif Esai (AI Reviewer Opsional)
 - Integrasi ke layanan lokal **Ollama (`qwen2.5`)** untuk memberi ulasan kelebihan dan saran perbaikan draf esai.
@@ -180,8 +183,8 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
 - **Frontend:** HTML5, Tailwind CSS (CDN), Font Awesome, Vanilla JavaScript SPA
 
 ### 5.2 Skema Entitas Basis Data
-1. **`users`**: `id`, `username` (unik, NIM/admin), `email` (unik, domain Polines), `password_hash`, `role` (`mahasiswa`/`admin`), `is_verified` (boolean), `otp_code`, `otp_expires_at`, `nama_lengkap`, `nim`, `ipk`, `semester`, `prodi`, `penghasilan_ortu`, `created_at`.
-2. **`beasiswa`**: `id`, `nama`, `penyelenggara`, `min_ipk`, `min_semester`, `max_semester`, `max_penghasilan_ortu`, `prodi_diizinkan`, `wajib_esai` (boolean: menentukan mode Hybrid 60/40 vs 100% Rule-Based), `keywords_esai` (opsional jika `wajib_esai = false`), `nominal_bantuan`, `periode`.
+1. **`users`**: `id`, `username` (unik, NIM/admin), `email` (unik, domain umum atau Polines), `password_hash`, `role` (`mahasiswa`/`admin`), `is_verified` (boolean), `otp_code`, `otp_expires_at`, `nama_lengkap`, `nim`, `ipk`, `semester`, `prodi`, `penghasilan_ortu`, `created_at`.
+2. **`beasiswa`**: `id`, `nama`, `penyelenggara`, `min_ipk`, `min_ipk_pts`, `min_semester`, `max_semester`, `max_usia`, `max_penghasilan_ortu`, `prodi_diizinkan`, `jenis_pt_diizinkan`, `wajib_esai` (boolean: menentukan mode Hybrid 60/40 vs 100% Rule-Based), `wajib_bebas_beasiswa`, `wajib_sktm`, `wajib_organisasi`, `wajib_sertifikat_prestasi`, `wajib_ikatan_dinas`, `keywords_esai` (opsional jika `wajib_esai = false`), `nominal_bantuan`, `periode`, `link_resmi`.
 3. **`riwayat_simulasi`**: `id`, `user_id`, `nama`, `nim`, `ipk`, `semester`, `prodi`, `penghasilan_ortu`, `draf_esai`, `top_rekomendasi`, `top_score_hybrid`, `top_status`, `hasil_lengkap_json`, `created_at`.
 
 ### 5.3 Ringkasan Endpoint API
@@ -229,7 +232,7 @@ Untuk implementasi penuh di lingkungan produksi Polines, sistem dirancang siap d
 ---
 
 ## 8. Kriteria Penerimaan (*Acceptance Criteria*)
-1. Pengguna publik dapat melakukan simulasi dengan formulir kosong, mencari/memfilter katalog, membandingkan beasiswa, dan membuka seluruh tautan resmi tanpa error.
+1. Mahasiswa yang sudah login dapat menjalankan simulasi dengan seluruh field kriteria resmi yang tersedia, sedangkan seluruh pengguna dapat mencari/memfilter katalog, membandingkan beasiswa, dan membuka seluruh tautan resmi tanpa error (simulasi ditolak dengan pesan autentikasi bila belum login).
 2. Pengguna publik maupun mahasiswa **tidak dapat** melihat atau mengakses **Panel Admin** maupun **Eksplorasi TF-IDF** (baik lewat UI maupun panggilan API langsung).
 3. Login sebagai `admin` membuka akses penuh ke **Panel Admin** dan **Eksplorasi TF-IDF**, serta perubahan CRUD beasiswa langsung tercermin pada hasil simulasi.
 4. Login sebagai `mahasiswa` hanya dapat melihat riwayat simulasi miliknya sendiri dan ditolak (`403 Forbidden`) bila mencoba mengakses riwayat mahasiswa lain.

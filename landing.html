@@ -822,7 +822,7 @@
       <div class="reveal">
         <span class="sec-tag">Cara Kerja</span>
         <h2>Apa itu SCHOLARAI?</h2>
-        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa perguruan tinggi. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria terstruktur dari basis data (IPK, semester, program studi, penghasilan orang tua) dan kemiripan draf esai terhadap karakteristik beasiswa — khusus beasiswa yang mensyaratkan esai.</p>
+        <p>SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa perguruan tinggi. Sistem menghitung skor hybrid dari dua sumber: verifikasi kriteria resmi terstruktur dari basis data (IPK, semester, program studi/jenjang, status bebas beasiswa lain, syarat SKTM, dan keaktifan organisasi) dan kemiripan draf esai terhadap karakteristik beasiswa — khusus beasiswa yang mensyaratkan esai.</p>
         <div class="method-chips">
           <span class="m-chip">Rule-Based Filtering</span>
           <span class="m-chip">TF-IDF Sastrawi</span>
@@ -898,10 +898,10 @@
           <div class="faq-a"><div class="faq-a-inner">
             Sistem menggunakan <strong>Hybrid Filtering</strong> dengan dua komponen:
             <ul>
-              <li><strong>Rule-Based Filtering (60%)</strong> — verifikasi IPK, semester, program studi, dan penghasilan orang tua dari basis data.</li>
+              <li><strong>Rule-Based Filtering (60%)</strong> — verifikasi syarat resmi yang berlaku pada masing-masing beasiswa (IPK PTN/PTS, semester, program studi/jenjang, cakupan kampus, batas usia, bebas beasiswa lain, syarat SKTM, organisasi, sertifikat prestasi, dan kesediaan ikatan dinas).</li>
               <li><strong>Content-Based Similarity (40%)</strong> — analisis kemiripan draf esai terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
             </ul>
-            Bobot <strong>60:40</strong> adalah parameter awal desain, bukan bobot yang telah dibuktikan optimal. Khusus beasiswa mahasiswa aktif yang <strong>tidak mensyaratkan esai</strong> (BCA Finance), skor dihitung <strong>100% Rule-Based</strong>. KIP Kuliah tetap menjadi referensi katalog untuk calon mahasiswa dan tidak masuk peringkat simulasi mahasiswa aktif.
+            Bobot <strong>60:40</strong> adalah parameter awal desain, bukan bobot yang telah dibuktikan optimal. Khusus beasiswa mahasiswa aktif yang <strong>tidak mensyaratkan dokumen esai</strong> (Djarum Plus, BCA Finance, dan BSI Scholarship Inspirasi), skor dihitung <strong>100% Rule-Based</strong>. Setiap hasil menampilkan status rekomendasi serta transparansi syarat yang cocok, syarat yang tidak cocok, dan rumus perhitungannya. KIP Kuliah tetap menjadi referensi katalog untuk calon mahasiswa dan tidak masuk peringkat simulasi mahasiswa aktif.
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -925,7 +925,7 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Tidak. Simulasi dapat langsung dicoba melalui halaman simulasi dengan mengisi data profil. Draf esai opsional di formulir, tetapi digunakan untuk menghitung komponen TF-IDF pada beasiswa yang mensyaratkan esai; tanpa draf esai, skor kemiripan tersebut akan rendah.
+            Ya. Anda perlu masuk atau mendaftar akun terlebih dahulu sebelum menjalankan simulasi agar profil akademik dan riwayat hasil simulasi Anda tersimpan aman di menu <strong>Akun Saya</strong>. Draf esai bersifat opsional di formulir, tetapi digunakan untuk menghitung komponen TF-IDF pada beasiswa yang mensyaratkan esai.
           </div></div>
         </div>
         <div class="faq-item reveal">
@@ -933,7 +933,7 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Tidak. Hasil simulasi hanya memeringkat kecocokan berdasarkan empat kriteria yang dimodelkan dan, bila berlaku, kemiripan leksikal esai. Sistem tidak mengakses status pendaftaran real-time, tidak menilai seluruh dokumen, dan tidak menggantikan keputusan penyelenggara.
+            Tidak. Hasil simulasi hanya memeringkat kecocokan berdasarkan kriteria administratif resmi yang dimodelkan dan, bila berlaku, kemiripan leksikal esai. Sistem tidak mengakses status pendaftaran real-time, tidak menilai seluruh dokumen, dan tidak menggantikan keputusan penyelenggara.
           </div></div>
         </div>
       </div>

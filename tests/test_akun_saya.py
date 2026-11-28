@@ -234,14 +234,19 @@ class AkunSayaAndSessionTests(unittest.TestCase):
     def test_official_rules_prodi_jenjang_djarum_and_bca(self):
         self.assertEqual(self._login("mhs_a@gmail.com", "Pass123").status_code, 200)
 
-        # D4 non-TI (IPK 3.35, smt 4) harus lolos BCA (PTN 3.30) & Djarum (tanpa esai 100% rule-based)
+        # 1) PTN D4 non-TI (IPK 3.35, smt 4, usia 20, bebas beasiswa, SKTM, organisasi, sertifikat prestasi)
         r_d4 = self.client.post("/api/simulasi-rekomendasi", json={
             "nama": "Mahasiswa D4 Akuntansi",
             "nim": "4.41.24.0.01",
             "ipk": 3.35,
             "semester": 4,
             "prodi": "D4 Akuntansi Manajerial",
-            "penghasilan_ortu": 3500000,
+            "jenis_pt": "PTN",
+            "usia": 20,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": True,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": True,
             "draf_esai": "",
         })
         self.assertEqual(r_d4.status_code, 200)
@@ -249,26 +254,151 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertFalse(hasil_d4["Beasiswa Djarum Plus"]["wajib_esai"])
         self.assertEqual(hasil_d4["Beasiswa Djarum Plus"]["score_hybrid"], 100.0)
         self.assertEqual(hasil_d4["Beasiswa BCA Finance"]["score_hybrid"], 100.0)
-        self.assertTrue(hasil_d4["Beasiswa Bank Indonesia (GenBI)"]["wajib_esai"])
-        self.assertTrue(hasil_d4["Beasiswa Karya Salemba Empat (KSE)"]["wajib_esai"])
+        self.assertIsNone(hasil_d4["Beasiswa Djarum Plus"]["detail_evaluasi"]["ekonomi_ok"])
+        self.assertTrue(hasil_d4["Beasiswa Djarum Plus"]["detail_evaluasi"]["organisasi_ok"])
+        self.assertTrue(hasil_d4["Beasiswa BCA Finance"]["detail_evaluasi"]["ekonomi_ok"])
 
-        # D3 mahasiswa hanya lolos prodi untuk GenBI, tidak lolos prodi untuk Djarum/BCA/KSE/Unggulan
+        # 2) PTS D4 (IPK 3.35, smt 4, usia 24): BCA butuh 3.50 utk PTS -> ipk_ok False; KSE khusus PTN -> pt_ok False; GenBI maks 23 -> usia_ok False
+        r_pts = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa PTS Usia 24",
+            "ipk": 3.35,
+            "semester": 4,
+            "prodi": "S1 Sistem Informasi",
+            "jenis_pt": "PTS",
+            "usia": 24,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": True,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": False,
+            "draf_esai": "",
+        })
+        self.assertEqual(r_pts.status_code, 200)
+        hasil_pts = {x["nama_beasiswa"]: x for x in r_pts.json()["hasil"]}
+        self.assertFalse(hasil_pts["Beasiswa BCA Finance"]["detail_evaluasi"]["ipk_ok"])
+        self.assertEqual(hasil_pts["Beasiswa BCA Finance"]["detail_evaluasi"]["ipk_dipakai"], 3.5)
+        self.assertFalse(hasil_pts["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["pt_ok"])
+        self.assertFalse(hasil_pts["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["usia_ok"])
+        self.assertEqual(hasil_pts["Beasiswa Djarum Plus"]["score_hybrid"], 100.0)
+
+        # 3) Tanpa sertifikat prestasi & tanpa SKTM & tidak aktif organisasi (smt 2, usia 19, PTN): Unggulan gagal prestasi_ok
+        r_no_sktm = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa Tanpa Sertifikat",
+            "ipk": 3.50,
+            "semester": 2,
+            "prodi": "D4 Teknik Informatika",
+            "jenis_pt": "PTN",
+            "usia": 19,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": False,
+            "aktif_organisasi": False,
+            "punya_sertifikat_prestasi": False,
+            "draf_esai": "",
+        })
+        self.assertEqual(r_no_sktm.status_code, 200)
+        hasil_no_sktm = {x["nama_beasiswa"]: x for x in r_no_sktm.json()["hasil"]}
+        self.assertFalse(hasil_no_sktm["Beasiswa Unggulan"]["detail_evaluasi"]["prestasi_ok"])
+        self.assertFalse(hasil_no_sktm["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["ekonomi_ok"])
+        self.assertFalse(hasil_no_sktm["Beasiswa Djarum Plus"]["detail_evaluasi"]["organisasi_ok"])
+
+        # 4) Sedang menerima beasiswa lain -> semua beasiswa aktif gagal bebas_beasiswa_ok & status "Tidak Direkomendasikan"
+        r_double = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa Double Funding",
+            "ipk": 3.80,
+            "semester": 4,
+            "prodi": "D4 Teknik Informatika",
+            "jenis_pt": "PTN",
+            "usia": 20,
+            "sedang_terima_beasiswa_lain": True,
+            "punya_sktm": True,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": True,
+            "bersedia_ikatan_dinas": True,
+            "draf_esai": "",
+        })
+        self.assertEqual(r_double.status_code, 200)
+        for item in r_double.json()["hasil"]:
+            self.assertFalse(item["detail_evaluasi"]["bebas_beasiswa_ok"])
+            self.assertEqual(item["status"], "Tidak Direkomendasikan")
+            self.assertIn("tidak cocok", item["detail_evaluasi"]["alasan_ringkas"].lower())
+            self.assertTrue(len(item["detail_evaluasi"]["syarat_tidak_cocok"]) >= 1)
+
+        # 5) D3 Akuntansi smt 4 usia 23 -> GenBI D3 batas usia 22 thn -> usia_ok False; Pertamina Sobat Bumi D3 smt 2-4 lolos smt; DataPrint lolos 100%; Bakti BCA & D4-only ditolak prodi
         r_d3 = self.client.post("/api/simulasi-rekomendasi", json={
             "nama": "Mahasiswa D3 Akuntansi",
-            "nim": "3.41.24.0.01",
             "ipk": 3.60,
             "semester": 4,
             "prodi": "D3 Akuntansi",
-            "penghasilan_ortu": 3500000,
+            "jenis_pt": "PTN",
+            "usia": 23,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": True,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": True,
+            "bersedia_ikatan_dinas": False,
             "draf_esai": "",
         })
         self.assertEqual(r_d3.status_code, 200)
         hasil_d3 = {x["nama_beasiswa"]: x for x in r_d3.json()["hasil"]}
         self.assertTrue(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["prodi_ok"])
+        self.assertFalse(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["usia_ok"])
+        self.assertEqual(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["max_usia"], 22)
+        self.assertTrue(hasil_d3["Beasiswa Pertamina Sobat Bumi"]["detail_evaluasi"]["prodi_ok"])
+        self.assertTrue(hasil_d3["Beasiswa Pertamina Sobat Bumi"]["detail_evaluasi"]["semester_ok"])
+        self.assertEqual(hasil_d3["Beasiswa Pertamina Sobat Bumi"]["detail_evaluasi"]["max_semester_dipakai"], 4)
+        self.assertTrue(hasil_d3["Beasiswa DataPrint"]["detail_evaluasi"]["prodi_ok"])
+        self.assertEqual(hasil_d3["Beasiswa DataPrint"]["status"], "Beasiswa Direkomendasikan")
+        self.assertIn("Direkomendasikan karena", hasil_d3["Beasiswa DataPrint"]["detail_evaluasi"]["alasan_ringkas"])
         self.assertFalse(hasil_d3["Beasiswa Djarum Plus"]["detail_evaluasi"]["prodi_ok"])
         self.assertFalse(hasil_d3["Beasiswa BCA Finance"]["detail_evaluasi"]["prodi_ok"])
         self.assertFalse(hasil_d3["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["prodi_ok"])
         self.assertFalse(hasil_d3["Beasiswa Unggulan"]["detail_evaluasi"]["prodi_ok"])
+        self.assertFalse(hasil_d3["Beasiswa Bakti BCA"]["detail_evaluasi"]["prodi_ok"])
+
+        # 6) Mahasiswa S1 smt 3 (Bakti BCA S1 Non-Vokasi lolos) & smt 5 (BRILiaN wajib ikatan dinas)
+        r_s1 = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa S1 Non-Vokasi",
+            "ipk": 3.40,
+            "semester": 3,
+            "prodi": "S1 Teknik Informatika",
+            "jenis_pt": "PTN",
+            "usia": 20,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": True,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": False,
+            "bersedia_ikatan_dinas": False,
+            "draf_esai": "",
+        })
+        self.assertEqual(r_s1.status_code, 200)
+        hasil_s1 = {x["nama_beasiswa"]: x for x in r_s1.json()["hasil"]}
+        self.assertTrue(hasil_s1["Beasiswa Bakti BCA"]["detail_evaluasi"]["prodi_ok"])
+        self.assertTrue(hasil_s1["Beasiswa Bakti BCA"]["detail_evaluasi"]["semester_ok"])
+        self.assertEqual(hasil_s1["Beasiswa Bakti BCA"]["status"], "Beasiswa Direkomendasikan")
+        self.assertFalse(hasil_s1["Beasiswa BSI Scholarship (Inspirasi)"]["wajib_esai"])
+        self.assertEqual(hasil_s1["Beasiswa BSI Scholarship (Inspirasi)"]["status"], "Sangat Direkomendasikan")
+        self.assertFalse(hasil_s1["BRILiaN Scholarship Program (BSP)"]["detail_evaluasi"]["ikatan_dinas_ok"])
+
+        # 7) Smt 5 PTN D4 bersedia ikatan dinas -> BRILiaN & CIMB Niaga lolos struktur 100%
+        r_bri = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa D4 Smt 5",
+            "ipk": 3.40,
+            "semester": 5,
+            "prodi": "D4 Teknik Informatika",
+            "jenis_pt": "PTN",
+            "usia": 21,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": False,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": False,
+            "bersedia_ikatan_dinas": True,
+            "draf_esai": "inovasi digital perbankan teknologi kepemimpinan prestasi",
+        })
+        self.assertEqual(r_bri.status_code, 200)
+        hasil_bri = {x["nama_beasiswa"]: x for x in r_bri.json()["hasil"]}
+        self.assertTrue(hasil_bri["BRILiaN Scholarship Program (BSP)"]["detail_evaluasi"]["ikatan_dinas_ok"])
+        self.assertEqual(hasil_bri["BRILiaN Scholarship Program (BSP)"]["match_rate_terstruktur"], 100.0)
+        self.assertEqual(hasil_bri["Beasiswa CIMB Niaga (#KejarMimpi)"]["match_rate_terstruktur"], 100.0)
+        self.assertFalse(hasil_bri["Beasiswa Bakti BCA"]["detail_evaluasi"]["prodi_ok"])
 
 
 if __name__ == "__main__":

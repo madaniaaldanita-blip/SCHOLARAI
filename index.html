@@ -206,12 +206,12 @@
             <div>
               <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Nama Mahasiswa</label>
               <input type="text" id="mhs_nama" required placeholder="Contoh: Muhammad Rizki" value=""
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
             </div>
 
             <div>
               <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Program Studi</label>
-              <select id="mhs_prodi" required onchange="toggleCustomProdi()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none bg-white">
+              <select id="mhs_prodi" required onchange="toggleCustomProdi()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition bg-white">
                 <option value="" disabled selected>-- Pilih Program Studi --</option>
                 <optgroup label="Program Studi Umum">
                   <option value="__custom__">Lainnya (Ketik Program Studi Sendiri)</option>
@@ -254,26 +254,74 @@
                 </optgroup>
               </select>
               <input type="text" id="mhs_prodi_custom" placeholder="Contoh: S1 Teknik Informatika / D3 Akuntansi"
-                class="hidden mt-2 w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">IPK Terakhir</label>
-                <input type="number" id="mhs_ipk" step="0.01" min="0" max="4.00" placeholder="Contoh: 3.65" value="" required
-                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
-              </div>
-              <div>
-                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Semester Aktif</label>
-                <input type="number" id="mhs_smt" min="1" max="8" placeholder="Contoh: 4" value="" required
-                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
-              </div>
+                class="hidden mt-2 w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Penghasilan Orang Tua (Rp/Bulan)</label>
-              <input type="number" id="mhs_gaji" step="100000" min="0" placeholder="Contoh: 3500000" value="" required
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Jenis Perguruan Tinggi</label>
+              <select id="mhs_jenis_pt" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition bg-white">
+                <option value="PTN" selected>Perguruan Tinggi Negeri (PTN)</option>
+                <option value="PTS">Perguruan Tinggi Swasta (PTS)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">IPK Terakhir</label>
+                <input type="number" id="mhs_ipk" step="0.01" min="0" max="4.00" placeholder="3.65" value="" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Semester</label>
+                <input type="number" id="mhs_smt" min="1" max="8" placeholder="4" value="" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Usia (Thn)</label>
+                <input type="number" id="mhs_usia" min="15" max="45" placeholder="20" value="" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <span class="block font-bold text-slate-700 uppercase tracking-wider text-[10px]">Status Administratif &amp; Kualifikasi Resmi</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block font-semibold text-slate-700 mb-1">Sedang menerima beasiswa lain?</label>
+                  <select id="mhs_terima_beasiswa_lain" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+                    <option value="false" selected>Tidak — Bebas beasiswa lain</option>
+                    <option value="true">Ya — Sedang menerima</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Punya SKTM / Prasejahtera?</label>
+                  <select id="mhs_punya_sktm" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+                    <option value="false" selected>Tidak / Belum ada</option>
+                    <option value="true">Ya — Memiliki SKTM</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Aktif berorganisasi?</label>
+                  <select id="mhs_aktif_organisasi" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+                    <option value="false" selected>Tidak / Belum aktif</option>
+                    <option value="true">Ya — Aktif organisasi</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Punya sertifikat prestasi?</label>
+                  <select id="mhs_punya_sertifikat_prestasi" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+                    <option value="false" selected>Tidak / Belum ada</option>
+                    <option value="true">Ya — Nasional / Internasional</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Bersedia ikatan dinas BUMN?</label>
+                  <select id="mhs_ikatan_dinas" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+                    <option value="false" selected>Tidak / Belum bersedia</option>
+                    <option value="true">Ya — Bersedia ikatan dinas</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div>
@@ -283,7 +331,7 @@
               </div>
               <textarea id="mhs_esai" rows="5" oninput="updateCharCounter()"
                 placeholder="Opsional: Tuliskan draf esai motivasi/prestasi untuk beasiswa yang mewajibkan esai. Beasiswa tanpa syarat esai otomatis dihitung 100% Rule-Based."
-                class="w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none leading-relaxed text-xs"></textarea>
+                class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition leading-relaxed text-xs"></textarea>
             </div>
 
             <button type="submit" id="btnSubmitSim"
@@ -306,13 +354,13 @@
             <div class="space-y-2 max-w-md mx-auto">
               <h3 class="font-serif-luxury text-xl font-bold text-slate-900">Hasil Simulasi Rekomendasi</h3>
               <p class="text-xs text-slate-500 leading-relaxed">
-                Silakan isi data profil, IPK, semester, penghasilan orang tua, dan draf esai pada formulir di sebelah kiri, kemudian klik tombol <span class="font-bold text-[#002D62]">Jalankan Kalkulasi Rekomendasi</span> untuk melihat peringkat beasiswa berdasarkan profil dan master data.
+                Silakan isi data profil, IPK, semester, status administratif resmi, dan draf esai pada formulir di sebelah kiri, kemudian klik tombol <span class="font-bold text-[#002D62]">Jalankan Kalkulasi Rekomendasi</span> untuk melihat peringkat beasiswa berdasarkan profil dan master data.
               </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 max-w-lg mx-auto text-left">
               <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
                 <span class="text-[10px] font-bold text-[#002D62] uppercase block"><i class="fa-solid fa-database mr-1"></i> Rule-Based 60% / 100%</span>
-                <p class="text-[11px] text-slate-600">Verifikasi IPK, semester, prodi & gaji (100% untuk beasiswa tanpa esai).</p>
+                <p class="text-[11px] text-slate-600">Verifikasi IPK, semester, prodi, bebas beasiswa, SKTM &amp; organisasi (100% jika tanpa esai).</p>
               </div>
               <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
                 <span class="text-[10px] font-bold text-indigo-700 uppercase block"><i class="fa-solid fa-brain mr-1"></i> Esai TF-IDF 40%</span>
@@ -324,7 +372,7 @@
               </div>
             </div>
             <p class="text-[10px] text-slate-500 leading-relaxed pt-2">
-              Simulasi mahasiswa aktif hanya menilai IPK, semester, prodi, dan penghasilan orang tua. Program untuk calon mahasiswa tetap tampil di katalog, tetapi tidak masuk peringkat. Syarat lain perlu diperiksa di sumber resmi; hasil ini bukan keputusan penerimaan beasiswa.
+              Simulasi mahasiswa aktif mengevaluasi kriteria resmi tiap beasiswa (IPK, semester, prodi/jenjang, bebas beasiswa lain, syarat SKTM, dan keaktifan organisasi). Program untuk calon mahasiswa tetap tampil di katalog, tetapi tidak masuk peringkat. Syarat lain perlu diperiksa di sumber resmi; hasil ini bukan keputusan penerimaan beasiswa.
             </p>
           </div>
 
@@ -398,8 +446,8 @@
 
                 <!-- Verification Checklist -->
                 <div class="space-y-2 text-xs">
-                  <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px] block">Verifikasi Persyaratan Basis Data:</span>
-                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]" id="verificationList">
+                  <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px] block">Verifikasi Persyaratan Resmi Basis Data:</span>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]" id="verificationList">
                     <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkIpk">
                       <i class="fa-solid fa-check"></i> <span>IPK Memenuhi</span>
                     </div>
@@ -407,12 +455,41 @@
                       <i class="fa-solid fa-check"></i> <span>Semester Sesuai</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkProdi">
-                      <i class="fa-solid fa-check"></i> <span>Prodi Informatika</span>
+                      <i class="fa-solid fa-check"></i> <span>Prodi Sesuai</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-500 font-medium" id="chkPt">
+                      <i class="fa-solid fa-minus"></i> <span>Kampus PTN/PTS</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-500 font-medium" id="chkUsia">
+                      <i class="fa-solid fa-minus"></i> <span>Batas Usia</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkBebasBsw">
+                      <i class="fa-solid fa-check"></i> <span>Bebas Beasiswa Lain</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-emerald-700 font-medium" id="chkGaji">
-                      <i class="fa-solid fa-check"></i> <span>Gaji Memenuhi</span>
+                      <i class="fa-solid fa-check"></i> <span>Syarat Ekonomi</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-500 font-medium" id="chkOrg">
+                      <i class="fa-solid fa-minus"></i> <span>Organisasi</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-500 font-medium" id="chkPrestasi">
+                      <i class="fa-solid fa-minus"></i> <span>Sertifikat Prestasi</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-500 font-medium" id="chkIkatanDinas">
+                      <i class="fa-solid fa-minus"></i> <span>Ikatan Dinas</span>
                     </div>
                   </div>
+                </div>
+
+                <!-- Transparansi Alasan & Perhitungan -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 text-xs" id="resTopTransparencyBox">
+                  <div class="flex items-center gap-2 font-bold text-[#002D62]">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>Transparansi Alasan &amp; Perhitungan</span>
+                  </div>
+                  <p class="text-slate-700 leading-relaxed" id="resTopAlasanRingkas">-</p>
+                  <div class="flex flex-wrap gap-1.5" id="resTopCriteriaChips"></div>
+                  <div class="text-[11px] font-mono bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-700 leading-relaxed" id="resTopRumus">-</div>
                 </div>
 
                 <!-- AI Qualitative Feedback Section -->
@@ -834,15 +911,9 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">NIM <span class="normal-case font-normal text-slate-400">(Opsional)</span></label>
-                <input type="text" id="profilNim" placeholder="Contoh: 3.34.24.0.12" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
-              </div>
-              <div>
-                <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Penghasilan Orang Tua (Rp/Bln)</label>
-                <input type="number" id="profilGaji" step="100000" min="0" required placeholder="Contoh: 3500000" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
-              </div>
+            <div>
+              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">NIM <span class="normal-case font-normal text-slate-400">(Opsional)</span></label>
+              <input type="text" id="profilNim" placeholder="Contoh: 3.34.24.0.12" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
             </div>
 
             <div>
@@ -1368,6 +1439,27 @@
             class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Min. IPK PTS <span class="normal-case font-normal">(Opsional)</span></label>
+            <input type="number" step="0.01" min="0" max="4.00" id="modalMinIpkPts" placeholder="Kosongkan jika sama"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Batas Usia Maks <span class="normal-case font-normal">(Thn)</span></label>
+            <input type="number" min="15" max="60" id="modalMaxUsia" placeholder="Kosongkan jika bebas"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Cakupan Kampus</label>
+            <select id="modalJenisPt" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-[#002D62] outline-none">
+              <option value="PTN/PTS">PTN &amp; PTS</option>
+              <option value="PTN">Khusus PTN</option>
+              <option value="PTS">Khusus PTS</option>
+            </select>
+          </div>
+        </div>
+
         <div>
           <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Program Studi yang Diizinkan</label>
           <input type="text" id="modalProdi" required
@@ -1381,7 +1473,7 @@
             <span class="font-bold text-slate-800">Beasiswa Mensyaratkan Esai (Bobot Dasar 60% Kriteria / 40% TF-IDF)</span>
           </label>
           <p class="text-[10px] text-slate-500 pl-6">
-            Bobot 60:40 adalah parameter awal, bukan bobot yang telah dibuktikan optimal. Jika <strong>tidak dicentang</strong>, skor dihitung <strong>100% Rule-Based</strong> dari IPK, semester, prodi, dan penghasilan orang tua.
+            Bobot 60:40 adalah parameter awal, bukan bobot yang telah dibuktikan optimal. Jika <strong>tidak dicentang</strong>, skor dihitung <strong>100% Rule-Based</strong> dari kriteria administratif resmi yang berlaku.
           </p>
         </div>
 
@@ -1392,6 +1484,30 @@
             <span class="font-bold text-slate-800">Berlaku untuk Simulasi Mahasiswa Aktif</span>
           </label>
           <p class="text-[10px] text-slate-500 pl-6">Jika tidak dicentang, program tetap tampil di katalog sebagai referensi, tetapi tidak masuk peringkat simulasi mahasiswa aktif.</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+          <span class="block font-bold text-slate-700 uppercase tracking-wider text-[10px]">Kriteria Administratif Resmi Tambahan</span>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalWajibBebasBeasiswa" checked class="w-4 h-4 rounded text-[#002D62] focus:ring-[#002D62]">
+            <span class="font-semibold text-slate-700">Wajib Tidak Sedang Menerima Beasiswa Lain</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalWajibSktm" class="w-4 h-4 rounded text-[#002D62] focus:ring-[#002D62]">
+            <span class="font-semibold text-slate-700">Mensyaratkan / Memprioritaskan SKTM (Keluarga Prasejahtera)</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalWajibOrganisasi" class="w-4 h-4 rounded text-[#002D62] focus:ring-[#002D62]">
+            <span class="font-semibold text-slate-700">Wajib Aktif Berorganisasi</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalWajibPrestasi" class="w-4 h-4 rounded text-[#002D62] focus:ring-[#002D62]">
+            <span class="font-semibold text-slate-700">Wajib Sertifikat Prestasi Nasional/Internasional</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalWajibIkatanDinas" class="w-4 h-4 rounded text-[#002D62] focus:ring-[#002D62]">
+            <span class="font-semibold text-slate-700">Wajib Bersedia Ikatan Dinas / Rekrutmen Awal (BUMN)</span>
+          </label>
         </div>
 
         <div id="modalKeywordsWrapper">
@@ -1723,7 +1839,6 @@
       const prodiEl = document.getElementById('mhs_prodi');
       const ipkEl = document.getElementById('mhs_ipk');
       const smtEl = document.getElementById('mhs_smt');
-      const gajiEl = document.getElementById('mhs_gaji');
 
       if (namaEl && (force || !namaEl.value) && user.nama_lengkap) namaEl.value = user.nama_lengkap;
       if (prodiEl && user.prodi && (force || !prodiEl.value)) {
@@ -1731,9 +1846,6 @@
       }
       if (ipkEl && (force || !ipkEl.value) && user.ipk && Number(user.ipk) > 0) ipkEl.value = user.ipk;
       if (smtEl && (force || !smtEl.value) && user.semester && Number(user.semester) > 0) smtEl.value = user.semester;
-      if (gajiEl && (force || !gajiEl.value) && user.penghasilan_ortu !== undefined && user.penghasilan_ortu !== null && Number(user.penghasilan_ortu) > 0) {
-        gajiEl.value = user.penghasilan_ortu;
-      }
     }
 
     function toggleAccountDropdown(e) {
@@ -2226,9 +2338,17 @@
 
       const nama = document.getElementById('mhs_nama').value;
       const nim = (currentUser && (currentUser.nim || currentUser.email)) || '-';
+      const jenisPt = document.getElementById('mhs_jenis_pt').value;
       const ipk = parseFloat(document.getElementById('mhs_ipk').value);
       const smt = parseInt(document.getElementById('mhs_smt').value);
-      const gaji = parseInt(document.getElementById('mhs_gaji').value);
+      const rawUsia = document.getElementById('mhs_usia').value;
+      const usia = rawUsia ? parseInt(rawUsia, 10) : null;
+      const gaji = 0;
+      const sedangTerimaBeasiswaLain = document.getElementById('mhs_terima_beasiswa_lain').value === 'true';
+      const punyaSktm = document.getElementById('mhs_punya_sktm').value === 'true';
+      const aktifOrganisasi = document.getElementById('mhs_aktif_organisasi').value === 'true';
+      const punyaSertifikatPrestasi = document.getElementById('mhs_punya_sertifikat_prestasi').value === 'true';
+      const bersediaIkatanDinas = document.getElementById('mhs_ikatan_dinas').value === 'true';
       const esai = document.getElementById('mhs_esai').value;
 
       const controller = new AbortController();
@@ -2240,7 +2360,22 @@
           headers: {'Content-Type': 'application/json'},
           credentials: 'same-origin',
           signal: controller.signal,
-          body: JSON.stringify({ nama, nim, ipk, semester: smt, prodi, penghasilan_ortu: gaji, draf_esai: esai })
+          body: JSON.stringify({
+            nama,
+            nim,
+            ipk,
+            semester: smt,
+            prodi,
+            jenis_pt: jenisPt,
+            usia,
+            penghasilan_ortu: gaji,
+            sedang_terima_beasiswa_lain: sedangTerimaBeasiswaLain,
+            punya_sktm: punyaSktm,
+            aktif_organisasi: aktifOrganisasi,
+            punya_sertifikat_prestasi: punyaSertifikatPrestasi,
+            bersedia_ikatan_dinas: bersediaIkatanDinas,
+            draf_esai: esai
+          })
         });
 
         let apiData;
@@ -2272,7 +2407,7 @@
           const wajibEsai = b?.wajib_esai;
           const textSim = b?.score_text_similarity;
           const detail = b?.detail_evaluasi;
-          const statusValid = ['Sangat Direkomendasikan', 'Lolos Syarat Minimum', 'Tidak Lolos Kriteria Minimum'].includes(b?.status);
+          const statusValid = ['Sangat Direkomendasikan', 'Beasiswa Direkomendasikan', 'Tidak Direkomendasikan', 'Lolos Syarat Minimum', 'Tidak Lolos Kriteria Minimum'].includes(b?.status);
           const skorValid = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 
           if (!Number.isInteger(beasiswaId) || beasiswaId <= 0 || ![b?.nama_beasiswa, b?.penyelenggara, b?.metode_perhitungan].every(value => typeof value === 'string' && value.trim()) || !statusValid) {
@@ -2308,7 +2443,21 @@
               ipkOk: detail.ipk_ok,
               smtOk: detail.semester_ok,
               prodiOk: detail.prodi_ok,
-              gajiOk: detail.penghasilan_ortu_ok
+              ptOk: detail.pt_ok !== undefined ? detail.pt_ok : null,
+              usiaOk: detail.usia_ok !== undefined ? detail.usia_ok : null,
+              maxUsia: detail.max_usia ?? null,
+              gajiOk: detail.penghasilan_ortu_ok,
+              ekonomiOk: detail.ekonomi_ok !== undefined ? detail.ekonomi_ok : detail.penghasilan_ortu_ok,
+              ekonomiLabel: detail.ekonomi_label || 'Batas Gaji',
+              bebasBeasiswaOk: detail.bebas_beasiswa_ok !== undefined ? detail.bebas_beasiswa_ok : null,
+              organisasiOk: detail.organisasi_ok !== undefined ? detail.organisasi_ok : null,
+              prestasiOk: detail.prestasi_ok !== undefined ? detail.prestasi_ok : null,
+              ikatanDinasOk: detail.ikatan_dinas_ok !== undefined ? detail.ikatan_dinas_ok : null,
+              kriteriaLolos: Number.isInteger(detail.kriteria_lolos) ? detail.kriteria_lolos : null,
+              totalKriteria: Number.isInteger(detail.total_kriteria) ? detail.total_kriteria : null,
+              alasanRingkas: typeof detail.alasan_ringkas === 'string' ? detail.alasan_ringkas : '',
+              rincianKriteria: Array.isArray(detail.rincian_kriteria) ? detail.rincian_kriteria : [],
+              rumusPerhitungan: typeof detail.rumus_perhitungan === 'string' ? detail.rumus_perhitungan : ''
             }
           };
         });
@@ -2345,6 +2494,31 @@
       }
     }
 
+    function isStatusDirekomendasikan(status) {
+      return status === 'Sangat Direkomendasikan' || status === 'Beasiswa Direkomendasikan' || status === 'Lolos Syarat Minimum';
+    }
+
+    function formatDisplayStatus(status) {
+      if (status === 'Lolos Syarat Minimum') return 'Beasiswa Direkomendasikan';
+      if (status === 'Tidak Lolos Kriteria Minimum') return 'Tidak Direkomendasikan';
+      return status || '-';
+    }
+
+    function renderCriteriaChipsHtml(rincian) {
+      if (!Array.isArray(rincian) || rincian.length === 0) return '';
+      return rincian.map(c => {
+        const cls = c.terpenuhi
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-rose-50 text-rose-700 border-rose-200';
+        const icon = c.terpenuhi ? 'fa-check' : 'fa-xmark';
+        return `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-medium ${cls}">
+            <i class="fa-solid ${icon} text-[9px]"></i>
+            <span><strong>${escapeHtml(c.label)}:</strong> ${escapeHtml(c.profil_anda)} <span class="opacity-75">(syarat: ${escapeHtml(c.syarat_beasiswa)})</span></span>
+          </span>`;
+      }).join('');
+    }
+
     function renderSimulationUI(data) {
       const top = data.top;
       const isWajibEsai = top.wajibEsai !== false;
@@ -2353,18 +2527,21 @@
       document.getElementById('resTopPenyelenggara').innerText = `${top.penyelenggara} • Nominal: ${top.nominal} • Periode: ${top.periode}`;
       document.getElementById('resTopHybrid').innerText = `${top.hybridScore}%`;
       document.getElementById('resTopTerstruktur').innerText = `${top.matchTerstruktur}%`;
-      document.getElementById('resTopTerstrukturDetail').innerText = top.matchTerstruktur === 100 ? '4/4 Syarat Lolos' : `${Math.round(top.matchTerstruktur / 25)}/4 Syarat Lolos`;
+      const lolosCount = top.evalDetail.kriteriaLolos ?? Math.round((top.matchTerstruktur / 100) * (top.evalDetail.totalKriteria || 4));
+      const totalCount = top.evalDetail.totalKriteria ?? 4;
+      document.getElementById('resTopTerstrukturDetail').innerText = `${lolosCount}/${totalCount} Syarat Sesuai`;
 
       // Dynamic Status Badge
       const statusBadge = document.getElementById('resTopStatusBadge');
       if (statusBadge) {
-        const isTopLolos = top.status !== 'Tidak Lolos Kriteria Minimum';
+        const isTopRekom = isStatusDirekomendasikan(top.status);
+        const statusLabel = formatDisplayStatus(top.status);
         const statusCls = top.status === 'Sangat Direkomendasikan'
           ? 'bg-emerald-100 text-emerald-800'
-          : (isTopLolos ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
-        const statusIcon = isTopLolos ? 'fa-circle-check' : 'fa-circle-xmark';
+          : (isTopRekom ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
+        const statusIcon = isTopRekom ? 'fa-circle-check' : 'fa-circle-xmark';
         statusBadge.className = `px-2.5 py-0.5 rounded-full ${statusCls} text-[11px] font-bold flex items-center gap-1`;
-        statusBadge.innerHTML = `<i class="fa-solid ${statusIcon}"></i> ${escapeHtml(top.status)}`;
+        statusBadge.innerHTML = `<i class="fa-solid ${statusIcon}"></i> ${escapeHtml(statusLabel)}`;
       }
 
       // Dynamic Method & Breakdown Labels (Hybrid 60/40 vs 100% Rule-Based)
@@ -2412,23 +2589,60 @@
       const ipkOk = top.evalDetail.ipkOk;
       const smtOk = top.evalDetail.smtOk;
       const prodiOk = top.evalDetail.prodiOk;
-      const gajiOk = top.evalDetail.gajiOk;
+      const ptOk = top.evalDetail.ptOk;
+      const usiaOk = top.evalDetail.usiaOk;
+      const maxUsia = top.evalDetail.maxUsia;
+      const ekonomiOk = top.evalDetail.ekonomiOk;
+      const ekonomiLabel = top.evalDetail.ekonomiLabel;
+      const bebasBeasiswaOk = top.evalDetail.bebasBeasiswaOk;
+      const organisasiOk = top.evalDetail.organisasiOk;
+      const prestasiOk = top.evalDetail.prestasiOk;
+      const ikatanDinasOk = top.evalDetail.ikatanDinasOk;
 
-      const chkIpk = document.getElementById('chkIpk');
-      chkIpk.innerHTML = ipkOk ? '<i class="fa-solid fa-check"></i> <span>IPK Memenuhi</span>' : '<i class="fa-solid fa-xmark text-rose-500"></i> <span class="text-rose-600">IPK Kurang</span>';
-      chkIpk.className = `flex items-center gap-1.5 font-medium ${ipkOk ? 'text-emerald-700' : 'text-rose-600'}`;
+      const setCheckBadge = (elId, state, okText, failText, neutralText) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (state === null || state === undefined) {
+          el.innerHTML = `<i class="fa-solid fa-minus text-slate-400"></i> <span class="text-slate-500">${escapeHtml(neutralText)}</span>`;
+          el.className = 'flex items-center gap-1.5 font-medium text-slate-500';
+        } else if (state) {
+          el.innerHTML = `<i class="fa-solid fa-check"></i> <span>${escapeHtml(okText)}</span>`;
+          el.className = 'flex items-center gap-1.5 font-medium text-emerald-700';
+        } else {
+          el.innerHTML = `<i class="fa-solid fa-xmark text-rose-500"></i> <span class="text-rose-600">${escapeHtml(failText)}</span>`;
+          el.className = 'flex items-center gap-1.5 font-medium text-rose-600';
+        }
+      };
 
-      const chkSmt = document.getElementById('chkSmt');
-      chkSmt.innerHTML = smtOk ? '<i class="fa-solid fa-check"></i> <span>Semester Sesuai</span>' : '<i class="fa-solid fa-xmark text-rose-500"></i> <span class="text-rose-600">Semester Beda</span>';
-      chkSmt.className = `flex items-center gap-1.5 font-medium ${smtOk ? 'text-emerald-700' : 'text-rose-600'}`;
+      setCheckBadge('chkIpk', ipkOk, 'IPK Memenuhi', 'IPK Kurang', '-');
+      setCheckBadge('chkSmt', smtOk, 'Semester Sesuai', 'Semester Beda', '-');
+      setCheckBadge('chkProdi', prodiOk, 'Prodi Sesuai', 'Prodi Beda', '-');
+      setCheckBadge('chkPt', ptOk, 'Status PTN/PTS Sesuai', 'Khusus PTN Mitra', 'Kampus: PTN & PTS');
+      setCheckBadge('chkUsia', usiaOk, `Usia ≤ ${maxUsia} Thn`, `Usia > ${maxUsia} Thn`, 'Usia: Tidak Dibatasi');
+      setCheckBadge('chkBebasBsw', bebasBeasiswaOk, 'Bebas Beasiswa Lain', 'Terima Beasiswa Lain', 'Bebas Beasiswa: Opsional');
+      setCheckBadge(
+        'chkGaji',
+        ekonomiOk,
+        ekonomiLabel === 'SKTM / Prasejahtera' ? 'SKTM Terpenuhi' : 'Gaji Memenuhi',
+        ekonomiLabel === 'SKTM / Prasejahtera' ? 'Belum Ada SKTM' : 'Gaji Lewat',
+        'Ekonomi: Tidak Dibatasi'
+      );
+      setCheckBadge('chkOrg', organisasiOk, 'Aktif Organisasi', 'Belum Aktif Organisasi', 'Organisasi: Opsional');
+      setCheckBadge('chkPrestasi', prestasiOk, 'Sertifikat Prestasi OK', 'Butuh Sertifikat Prestasi', 'Sertifikat: Opsional');
+      setCheckBadge('chkIkatanDinas', ikatanDinasOk, 'Bersedia Ikatan Dinas', 'Wajib Ikatan Dinas', 'Ikatan Dinas: Tidak');
 
-      const chkProdi = document.getElementById('chkProdi');
-      chkProdi.innerHTML = prodiOk ? '<i class="fa-solid fa-check"></i> <span>Prodi Sesuai</span>' : '<i class="fa-solid fa-xmark text-rose-500"></i> <span class="text-rose-600">Prodi Beda</span>';
-      chkProdi.className = `flex items-center gap-1.5 font-medium ${prodiOk ? 'text-emerald-700' : 'text-rose-600'}`;
-
-      const chkGaji = document.getElementById('chkGaji');
-      chkGaji.innerHTML = gajiOk ? '<i class="fa-solid fa-check"></i> <span>Gaji Memenuhi</span>' : '<i class="fa-solid fa-xmark text-rose-500"></i> <span class="text-rose-600">Gaji Lewat</span>';
-      chkGaji.className = `flex items-center gap-1.5 font-medium ${gajiOk ? 'text-emerald-700' : 'text-rose-600'}`;
+      const topAlasanEl = document.getElementById('resTopAlasanRingkas');
+      const topChipsEl = document.getElementById('resTopCriteriaChips');
+      const topRumusEl = document.getElementById('resTopRumus');
+      if (topAlasanEl) {
+        topAlasanEl.innerText = top.evalDetail.alasanRingkas || '-';
+      }
+      if (topChipsEl) {
+        topChipsEl.innerHTML = renderCriteriaChipsHtml(top.evalDetail.rincianKriteria);
+      }
+      if (topRumusEl) {
+        topRumusEl.innerText = top.evalDetail.rumusPerhitungan || '-';
+      }
 
       // Render other rankings
       const listContainer = document.getElementById('otherRankingsList');
@@ -2437,9 +2651,10 @@
       document.getElementById('totalAnalyzedCount').innerText = `Total ${data.list.length} Beasiswa Dianalisis`;
 
       otherList.forEach((item, idx) => {
-        const isLolos = item.status !== 'Tidak Lolos Kriteria Minimum';
-        const badgeColor = item.status === 'Sangat Direkomendasikan' ? 'bg-emerald-100 text-emerald-800' : (isLolos ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
-        const icon = isLolos ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-500';
+        const isRekom = isStatusDirekomendasikan(item.status);
+        const statusLabel = formatDisplayStatus(item.status);
+        const badgeColor = item.status === 'Sangat Direkomendasikan' ? 'bg-emerald-100 text-emerald-800' : (isRekom ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
+        const icon = isRekom ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-500';
         const itemWajibEsai = item.wajibEsai !== false;
         const methodPill = itemWajibEsai
           ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Hybrid 60/40</span>'
@@ -2452,27 +2667,35 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
           </button>
         `;
+        const alasanTxt = item.evalDetail?.alasanRingkas || '';
+        const chipsHtml = renderCriteriaChipsHtml(item.evalDetail?.rincianKriteria || []);
+        const rumusTxt = item.evalDetail?.rumusPerhitungan || '';
 
         const row = `
-          <div class="p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#002D62]/40 transition flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-              <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">#${idx + 2}</span>
-              <div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <h5 class="font-bold text-xs text-slate-900">${escapeHtml(item.nama)}</h5>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">
-                    <i class="fa-solid ${icon} mr-1"></i>${escapeHtml(item.status)}
-                  </span>
-                  ${methodPill}
+          <div class="p-4 rounded-2xl border ${isRekom ? 'border-slate-200 bg-white' : 'border-rose-100 bg-rose-50/20'} hover:border-[#002D62]/40 transition space-y-2.5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">#${idx + 2}</span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h5 class="font-bold text-xs text-slate-900">${escapeHtml(item.nama)}</h5>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">
+                      <i class="fa-solid ${icon} mr-1"></i>${escapeHtml(statusLabel)}
+                    </span>
+                    ${methodPill}
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.penyelenggara)} • ${escapeHtml(item.nominal)} • ${escapeHtml(item.periode)}</p>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.penyelenggara)} • ${escapeHtml(item.nominal)} • ${escapeHtml(item.periode)}</p>
-                <div class="mt-1.5">${detailButton}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-base font-black text-slate-800">${escapeHtml(item.hybridScore)}%</span>
+                <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemWajibEsai ? 'Hybrid' : 'Rule-Based'}</span>
               </div>
             </div>
-            <div class="text-right shrink-0">
-              <span class="text-base font-black text-slate-800">${escapeHtml(item.hybridScore)}%</span>
-              <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemWajibEsai ? 'Hybrid' : 'Rule-Based'}</span>
-            </div>
+            ${alasanTxt ? `<p class="text-[11px] text-slate-700 leading-relaxed bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">${escapeHtml(alasanTxt)}</p>` : ''}
+            ${chipsHtml ? `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div>` : ''}
+            ${rumusTxt ? `<div class="text-[10px] font-mono text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-1.5">${escapeHtml(rumusTxt)}</div>` : ''}
+            <div class="pt-0.5">${detailButton}</div>
           </div>
         `;
         listContainer.insertAdjacentHTML('beforeend', row);
@@ -2481,13 +2704,20 @@
 
     // ================= KATALOG BEASISWA =================
     function formatIpkDisplay(b) {
-      return b.ipk_display || `≥ ${b.min_ipk}`;
+      if (b.ipk_display) return b.ipk_display;
+      if (b.min_ipk_pts !== null && b.min_ipk_pts !== undefined) {
+        return `PTN ≥ ${b.min_ipk}; PTS ≥ ${b.min_ipk_pts}`;
+      }
+      return `≥ ${b.min_ipk}`;
     }
 
     function formatIncomeDisplay(b) {
       if (b.gaji_display) return b.gaji_display;
-      if (b.max_gaji === null || b.max_gaji === undefined) return 'Tidak ada ambang angka pada master data';
-      return `≤ Rp ${Number(b.max_gaji).toLocaleString('id-ID')} / bulan`;
+      if (b.max_gaji !== null && b.max_gaji !== undefined) {
+        return `≤ Rp ${Number(b.max_gaji).toLocaleString('id-ID')} / bulan`;
+      }
+      if (b.wajib_sktm) return 'SKTM / Prasejahtera (tanpa batas angka)';
+      return 'Tidak dibatasi';
     }
 
     function applyAllFilters() {
@@ -2867,7 +3097,9 @@
         { label: "Durasi Bantuan", valA: escapeHtml(a.periode || 'Belum dicatat'), valB: escapeHtml(b.periode || 'Belum dicatat') },
         { label: "Syarat Minimum IPK", valA: escapeHtml(formatIpkDisplay(a)), valB: escapeHtml(formatIpkDisplay(b)) },
         { label: "Syarat Semester Aktif", valA: `Semester ${escapeHtml(a.min_smt)} s/d ${escapeHtml(a.max_smt)}`, valB: `Semester ${escapeHtml(b.min_smt)} s/d ${escapeHtml(b.max_smt)}` },
-        { label: "Batasan Gaji Orang Tua", valA: escapeHtml(formatIncomeDisplay(a)), valB: escapeHtml(formatIncomeDisplay(b)) },
+        { label: "Cakupan Kampus & Usia Maks.", valA: `${escapeHtml(a.jenis_pt_diizinkan || 'PTN/PTS')}${a.max_usia ? ` • Maks ${escapeHtml(a.max_usia)} thn` : ''}`, valB: `${escapeHtml(b.jenis_pt_diizinkan || 'PTN/PTS')}${b.max_usia ? ` • Maks ${escapeHtml(b.max_usia)} thn` : ''}` },
+        { label: "Batasan Ekonomi / SKTM", valA: escapeHtml(formatIncomeDisplay(a)), valB: escapeHtml(formatIncomeDisplay(b)) },
+        { label: "Ikatan Dinas / Rekrutmen", valA: a.wajib_ikatan_dinas ? "Ya (Wajib Ikatan Dinas)" : "Tidak ada ikatan dinas", valB: b.wajib_ikatan_dinas ? "Ya (Wajib Ikatan Dinas)" : "Tidak ada ikatan dinas" },
         { label: "Metode Seleksi Esai", valA: a.untuk_mahasiswa_aktif === false ? "Tidak masuk peringkat mahasiswa aktif" : (a.wajib_esai === false ? "Tanpa Esai (100% Rule-Based)" : "Wajib Esai (Hybrid 60/40)"), valB: b.untuk_mahasiswa_aktif === false ? "Tidak masuk peringkat mahasiswa aktif" : (b.wajib_esai === false ? "Tanpa Esai (100% Rule-Based)" : "Wajib Esai (Hybrid 60/40)") },
         { label: "Fokus Kata Kunci Esai", valA: a.wajib_esai === false ? "Tidak dipersyaratkan" : (escapeHtml((a.keywords || []).slice(0, 4).join(", ")) || "-"), valB: b.wajib_esai === false ? "Tidak dipersyaratkan" : (escapeHtml((b.keywords || []).slice(0, 4).join(", ")) || "-") },
         { label: "Status Pendaftaran", valA: escapeHtml(a.status_pendaftaran || 'Tidak Dipantau'), valB: escapeHtml(b.status_pendaftaran || 'Tidak Dipantau') }
@@ -3115,8 +3347,14 @@
       document.getElementById('beasiswaForm').reset();
       document.getElementById('beasiswaModalTitle').innerText = 'Tambah Beasiswa Baru';
       document.getElementById('modalBswId').value = '';
+      document.getElementById('modalJenisPt').value = 'PTN/PTS';
       document.getElementById('modalWajibEsai').checked = false;
       document.getElementById('modalUntukAktif').checked = true;
+      document.getElementById('modalWajibBebasBeasiswa').checked = true;
+      document.getElementById('modalWajibSktm').checked = false;
+      document.getElementById('modalWajibOrganisasi').checked = false;
+      document.getElementById('modalWajibPrestasi').checked = false;
+      document.getElementById('modalWajibIkatanDinas').checked = false;
       toggleModalKeywordsField();
       document.getElementById('beasiswaModal').classList.remove('hidden');
     }
@@ -3142,14 +3380,22 @@
         document.getElementById('modalNama').value = item.nama || '';
         document.getElementById('modalPenyelenggara').value = item.penyelenggara || '';
         document.getElementById('modalMinIpk').value = item.min_ipk;
+        document.getElementById('modalMinIpkPts').value = item.min_ipk_pts ?? '';
         document.getElementById('modalMinSmt').value = item.min_semester;
         document.getElementById('modalMaxSmt').value = item.max_semester;
+        document.getElementById('modalMaxUsia').value = item.max_usia ?? '';
         document.getElementById('modalMaxGaji').value = item.max_penghasilan_ortu ?? '';
         document.getElementById('modalNominal').value = item.nominal_bantuan || '';
         document.getElementById('modalPeriode').value = item.periode || '';
         document.getElementById('modalProdi').value = item.prodi_diizinkan || '';
+        document.getElementById('modalJenisPt').value = item.jenis_pt_diizinkan || 'PTN/PTS';
         document.getElementById('modalWajibEsai').checked = item.wajib_esai === true;
         document.getElementById('modalUntukAktif').checked = item.untuk_mahasiswa_aktif !== false;
+        document.getElementById('modalWajibBebasBeasiswa').checked = item.wajib_bebas_beasiswa !== false;
+        document.getElementById('modalWajibSktm').checked = item.wajib_sktm === true;
+        document.getElementById('modalWajibOrganisasi').checked = item.wajib_organisasi === true;
+        document.getElementById('modalWajibPrestasi').checked = item.wajib_sertifikat_prestasi === true;
+        document.getElementById('modalWajibIkatanDinas').checked = item.wajib_ikatan_dinas === true;
         document.getElementById('modalKeywords').value = item.keywords_esai || '';
         toggleModalKeywordsField();
         document.getElementById('beasiswaModal').classList.remove('hidden');
@@ -3180,14 +3426,22 @@
         nama: document.getElementById('modalNama').value.trim(),
         penyelenggara: document.getElementById('modalPenyelenggara').value.trim(),
         min_ipk: parseFloat(document.getElementById('modalMinIpk').value),
+        min_ipk_pts: document.getElementById('modalMinIpkPts').value ? parseFloat(document.getElementById('modalMinIpkPts').value) : null,
         min_semester: parseInt(document.getElementById('modalMinSmt').value),
         max_semester: parseInt(document.getElementById('modalMaxSmt').value),
+        max_usia: document.getElementById('modalMaxUsia').value ? parseInt(document.getElementById('modalMaxUsia').value, 10) : null,
         max_penghasilan_ortu: document.getElementById('modalMaxGaji').value ? parseInt(document.getElementById('modalMaxGaji').value) : null,
         nominal_bantuan: document.getElementById('modalNominal').value.trim(),
         periode: document.getElementById('modalPeriode').value.trim(),
         prodi_diizinkan: document.getElementById('modalProdi').value.trim(),
+        jenis_pt_diizinkan: document.getElementById('modalJenisPt').value,
         wajib_esai: wajibEsai,
         untuk_mahasiswa_aktif: document.getElementById('modalUntukAktif').checked,
+        wajib_bebas_beasiswa: document.getElementById('modalWajibBebasBeasiswa').checked,
+        wajib_sktm: document.getElementById('modalWajibSktm').checked,
+        wajib_organisasi: document.getElementById('modalWajibOrganisasi').checked,
+        wajib_sertifikat_prestasi: document.getElementById('modalWajibPrestasi').checked,
+        wajib_ikatan_dinas: document.getElementById('modalWajibIkatanDinas').checked,
         keywords_esai: wajibEsai ? document.getElementById('modalKeywords').value.trim() : ""
       };
 
@@ -3276,7 +3530,7 @@
           const scoreValid = typeof r?.top_score_hybrid === 'number' && Number.isFinite(r.top_score_hybrid) && r.top_score_hybrid >= 0 && r.top_score_hybrid <= 100;
           const ipkValid = typeof r?.ipk === 'number' && Number.isFinite(r.ipk) && r.ipk >= 0 && r.ipk <= 4;
           const semesterValid = Number.isInteger(r?.semester) && r.semester > 0;
-          const statusValid = ['Sangat Direkomendasikan', 'Lolos Syarat Minimum', 'Tidak Lolos Kriteria Minimum'].includes(r?.top_status);
+          const statusValid = ['Sangat Direkomendasikan', 'Beasiswa Direkomendasikan', 'Tidak Direkomendasikan', 'Lolos Syarat Minimum', 'Tidak Lolos Kriteria Minimum'].includes(r?.top_status);
           const timeValid = r?.created_at === null || r?.created_at === undefined || typeof r.created_at === 'string';
           if (!Number.isInteger(r?.id) || r.id <= 0 || !textValid || !scoreValid || !ipkValid || !semesterValid || !statusValid || !timeValid) {
             throw new Error('Format riwayat dari server tidak lengkap.');
@@ -3293,9 +3547,10 @@
           const timeStr = parsedTime && !Number.isNaN(parsedTime.getTime())
             ? parsedTime.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })
             : '-';
+          const isRekomAdmin = isStatusDirekomendasikan(r.top_status);
           const statusClass = r.top_status === 'Sangat Direkomendasikan'
             ? 'bg-emerald-100 text-emerald-800'
-            : (r.top_status === 'Tidak Lolos Kriteria Minimum' ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800');
+            : (isRekomAdmin ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
           const row = `
             <tr class="hover:bg-slate-50 transition">
               <td class="p-3.5 text-slate-400 text-[11px] whitespace-nowrap">${escapeHtml(timeStr)}</td>
@@ -3309,7 +3564,7 @@
               <td class="p-3.5 font-black text-slate-900">${escapeHtml(r.top_score_hybrid)}%</td>
               <td class="p-3.5">
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${statusClass}">
-                  ${escapeHtml(r.top_status)}
+                  ${escapeHtml(formatDisplayStatus(r.top_status))}
                 </span>
               </td>
             </tr>
@@ -3426,6 +3681,89 @@
             ],
             jadwal_resmi: "Periksa periode pendaftaran di halaman resmi",
             tanggal_kurasi: "26 November 2026"
+          },
+          {
+            match_key: "brilianscholarshipprogrambsp",
+            kategori: "prestasi",
+            url: "https://e-recruitment.bri.co.id/",
+            deskripsi: "Program beasiswa penuh & rekrutmen awal (BFLP) Bank BRI (BUMN) bagi mahasiswa aktif D4/S1 semester 5–7 dengan IPK minimal 3,25 dan ide inovasi.",
+            syarat_lengkap: [
+              "Mahasiswa aktif jenjang D4 atau S1 pada semester 5–7 di PTN/PTS terakreditasi.",
+              "IPK minimal 3,25 pada skala 4,00 dan berusia maksimal 22 tahun.",
+              "Tidak sedang menerima beasiswa lain dan wajib bersedia mengikuti perjanjian ikatan dinas/BFLP BRI setelah lulus.",
+              "Mengumpulkan ide inovasi sesuai tema tahun berjalan (mis. layanan keuangan digital / keberlanjutan)."
+            ],
+            jadwal_resmi: "Pantau pembukaan batch di e-recruitment.bri.co.id",
+            tanggal_kurasi: "28 November 2026"
+          },
+          {
+            match_key: "beasiswapertaminasobatbumi",
+            kategori: "prestasi",
+            url: "https://pfseries.pertaminafoundation.org/",
+            deskripsi: "Beasiswa BUMN Pertamina Foundation untuk mahasiswa aktif D3 (Smt 2–4) dan D4/S1 (Smt 2–6) di kampus mitra yang aktif berorganisasi serta peduli lingkungan & energi.",
+            syarat_lengkap: [
+              "Mahasiswa aktif di perguruan tinggi/politeknik mitra Pertamina Foundation: D4/S1 semester 2–6 dan D3 semester 2–4.",
+              "IPK/IPS terakhir minimal 3,00 pada skala 4,00.",
+              "Aktif dalam organisasi kemahasiswaan/sosial/lingkungan dan tidak sedang menerima beasiswa lain.",
+              "Melampirkan Motivation Letter dan karya tulis bertema lingkungan hidup / energi bersih."
+            ],
+            jadwal_resmi: "Pantau periode seleksi tahunan di pfseries.pertaminafoundation.org",
+            tanggal_kurasi: "28 November 2026"
+          },
+          {
+            match_key: "beasiswabsischolarshipinspirasi",
+            kategori: "afirmasi",
+            url: "https://bsischolarship.id/",
+            deskripsi: "Program bantuan UKT (Rp3 juta/semester) & pembinaan kepemimpinan ekonomi syariah oleh BSI Maslahat & Bank Syariah Indonesia bagi mahasiswa PTN mitra prasejahtera.",
+            syarat_lengkap: [
+              "Mahasiswa aktif tahun kedua (semester 2 menuju semester 3) D4/S1 di PTN mitra BSI Maslahat.",
+              "IPK minimal 3,00 pada skala 4,00.",
+              "Berasal dari keluarga prasejahtera (wajib SKTM kelurahan terbaru) dan tidak sedang menerima beasiswa sejenis.",
+              "Seleksi berbasis dokumen administratif & pembinaan kepemimpinan (tanpa syarat unggah esai wajib)."
+            ],
+            jadwal_resmi: "Pantau pembukaan pendaftaran di bsischolarship.id",
+            tanggal_kurasi: "28 November 2026"
+          },
+          {
+            match_key: "beasiswabaktibca",
+            kategori: "prestasi",
+            url: "https://bca.id/beasiswabaktibca",
+            deskripsi: "Beasiswa PT Bank Central Asia Tbk (Swasta) bagi mahasiswa aktif S1 (Non-Vokasi) semester 3 PTN seluruh Indonesia dengan pembinaan Bakti Champions Program.",
+            syarat_lengkap: [
+              "Khusus mahasiswa aktif S1 (Non-Vokasi) semester 3 di Perguruan Tinggi Negeri (PTN); tidak untuk D3/D4.",
+              "Usia maksimal 21 tahun, tidak sedang bekerja full-time/ikatan dinas, dan bebas beasiswa lain.",
+              "IPK minimal 3,00 (jalur Bantuan Finansial) atau 3,25 (jalur Prestasi Akademis) serta aktif berorganisasi.",
+              "Mengisi borang esai motivasi/kontribusi sosial melalui portal resmi BCA."
+            ],
+            jadwal_resmi: "Pantau jadwal tahunan di bca.id/beasiswabaktibca",
+            tanggal_kurasi: "28 November 2026"
+          },
+          {
+            match_key: "beasiswacimbniagakejarmimpi",
+            kategori: "prestasi",
+            url: "https://www.cimbniaga.co.id/id/kejar-mimpi/beasiswa",
+            deskripsi: "Beasiswa #KejarMimpi Bank CIMB Niaga bagi mahasiswa aktif D4/S1 semester 5 PTN/PTS seluruh Indonesia dengan dukungan biaya kuliah hingga semester 8.",
+            syarat_lengkap: [
+              "Mahasiswa aktif D4/S1 semester 5 di PTN atau PTS seluruh Indonesia dengan usia maksimal 22 tahun.",
+              "IPK minimal 3,25 pada skala 4,00 (rata-rata semester 1 s.d. 4).",
+              "Aktif berorganisasi, bebas beasiswa lain yang serupa, serta mengisi esai/motivasi pendaftaran."
+            ],
+            jadwal_resmi: "Umumnya dibuka sekitar Juli–Agustus tiap tahun",
+            tanggal_kurasi: "28 November 2026"
+          },
+          {
+            match_key: "beasiswadataprint",
+            kategori: "prestasi",
+            url: "https://beasiswadataprint.com/",
+            deskripsi: "Beasiswa CSR PT DataPrint (Swasta) terbuka bagi mahasiswa aktif D3, D4, dan S1 PTN/PTS seluruh Indonesia tanpa batas IPK kaku, berfokus pada esai & keaktifan.",
+            syarat_lengkap: [
+              "Mahasiswa aktif jenjang D3, D4, atau S1 di PTN/PTS seluruh Indonesia (semester 1–8).",
+              "Tidak menetapkan ambang IPK minimum kaku; aktif berorganisasi di kampus.",
+              "Tidak sedang menerima beasiswa dari perusahaan swasta lain.",
+              "Membuat esai/video esai bertema sesuai periode serta menyertakan nomor kupon produk DataPrint."
+            ],
+            jadwal_resmi: "Dibuka berkala per periode di beasiswadataprint.com",
+            tanggal_kurasi: "28 November 2026"
           }
         ];
 
@@ -3472,7 +3810,14 @@
             gaji_display: metadata?.gaji_display || '',
             wajib_esai: b.wajib_esai,
             untuk_mahasiswa_aktif: b.untuk_mahasiswa_aktif,
+            wajib_sktm: b.wajib_sktm === true,
+            wajib_organisasi: b.wajib_organisasi === true,
+            wajib_sertifikat_prestasi: b.wajib_sertifikat_prestasi === true,
+            wajib_ikatan_dinas: b.wajib_ikatan_dinas === true,
             min_ipk: b.min_ipk,
+            min_ipk_pts: b.min_ipk_pts ?? null,
+            max_usia: b.max_usia ?? null,
+            jenis_pt_diizinkan: b.jenis_pt_diizinkan || 'PTN/PTS',
             min_smt: b.min_semester,
             max_smt: b.max_semester,
             max_gaji: b.max_penghasilan_ortu === null || b.max_penghasilan_ortu === undefined ? null : b.max_penghasilan_ortu,
@@ -3575,7 +3920,6 @@
           document.getElementById('profilNim').value = profil.nim || '';
           document.getElementById('profilIpk').value = profil.ipk && Number(profil.ipk) > 0 ? profil.ipk : '';
           document.getElementById('profilSemester').value = profil.semester && Number(profil.semester) > 0 ? profil.semester : '';
-          document.getElementById('profilGaji').value = profil.penghasilan_ortu !== undefined && profil.penghasilan_ortu !== null ? profil.penghasilan_ortu : '';
           setProdiSelectValue('profilProdi', 'profilProdiCustom', profil.prodi || '');
         }
       } catch (err) {
@@ -3604,8 +3948,7 @@
           nim: document.getElementById('profilNim').value.trim(),
           prodi,
           ipk: parseFloat(document.getElementById('profilIpk').value),
-          semester: parseInt(document.getElementById('profilSemester').value, 10),
-          penghasilan_ortu: parseInt(document.getElementById('profilGaji').value || '0', 10)
+          semester: parseInt(document.getElementById('profilSemester').value, 10)
         };
         const res = await fetch('/api/mahasiswa/profil', {
           method: 'PUT',
@@ -3691,10 +4034,11 @@
         }
 
         tbody.innerHTML = items.map(r => {
+          const isRekomMhs = isStatusDirekomendasikan(r.top_status);
           const badgeCls = r.top_status === 'Sangat Direkomendasikan'
             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-            : (r.top_status === 'Lolos Syarat Minimum'
-              ? 'bg-amber-50 text-amber-700 border-amber-200'
+            : (isRekomMhs
+              ? 'bg-blue-50 text-blue-700 border-blue-200'
               : 'bg-rose-50 text-rose-700 border-rose-200');
           return `
             <tr class="hover:bg-slate-50/70 transition">
@@ -3706,7 +4050,7 @@
               <td class="p-3.5 font-bold text-[#002D62]">${escapeHtml(r.top_rekomendasi)}</td>
               <td class="p-3.5 font-bold text-slate-900">${Number(r.top_score_hybrid).toFixed(2)}%</td>
               <td class="p-3.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls}">${escapeHtml(r.top_status)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls}">${escapeHtml(formatDisplayStatus(r.top_status))}</span>
               </td>
               <td class="p-3.5 text-right whitespace-nowrap">
                 <button type="button" onclick="openRiwayatDetail(${Number(r.id)})" class="px-3 py-1.5 rounded-full bg-[#002D62]/10 hover:bg-[#002D62] text-[#002D62] hover:text-white font-bold text-[11px] transition">
@@ -3746,12 +4090,12 @@
               <strong class="text-[#002D62]">${Number(detail.top_score_hybrid).toFixed(2)}%</strong>
             </div>
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Penghasilan Ortu</span>
-              <strong class="text-slate-900">Rp ${Number(detail.penghasilan_ortu || 0).toLocaleString('id-ID')}</strong>
+              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Program Studi</span>
+              <strong class="text-slate-900">${escapeHtml(detail.prodi || '-')}</strong>
             </div>
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
               <span class="block text-[10px] text-slate-400 uppercase font-semibold">Status</span>
-              <strong class="text-slate-900">${escapeHtml(detail.top_status)}</strong>
+              <strong class="text-slate-900">${escapeHtml(formatDisplayStatus(detail.top_status))}</strong>
             </div>
           </div>
           ${detail.draf_esai ? `
@@ -3762,13 +4106,16 @@
           <div class="space-y-2">
             <h4 class="font-bold text-slate-900">Peringkat Beasiswa</h4>
             ${list.map((item, idx) => `
-              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white">
-                <div>
-                  <span class="font-bold text-[#002D62] mr-1.5">#${idx + 1}</span>
-                  <span class="font-bold text-slate-800">${escapeHtml(item.nama)}</span>
-                  <span class="block text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.status || '')} &bull; Struktur ${item.match_terstruktur ?? '-'}%${item.wajib_esai === false ? ' &bull; 100% Rule-Based' : ` &bull; Similarity ${item.score_text_similarity ?? 0}%`}</span>
+              <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-[#002D62] mr-1.5">#${idx + 1}</span>
+                    <span class="font-bold text-slate-800">${escapeHtml(item.nama || item.nama_beasiswa)}</span>
+                    <span class="block text-[11px] text-slate-500 mt-0.5">${escapeHtml(formatDisplayStatus(item.status || ''))} &bull; Struktur ${item.match_terstruktur ?? item.match_rate_terstruktur ?? '-'}%${item.wajib_esai === false ? ' &bull; 100% Rule-Based' : ` &bull; Similarity ${item.score_text_similarity ?? 0}%`}</span>
+                  </div>
+                  <span class="font-extrabold text-sm text-[#002D62]">${Number(item.score_hybrid || 0).toFixed(2)}%</span>
                 </div>
-                <span class="font-extrabold text-sm text-[#002D62]">${Number(item.score_hybrid || 0).toFixed(2)}%</span>
+                ${item.detail_evaluasi?.alasan_ringkas ? `<p class="text-[11px] text-slate-600">${escapeHtml(item.detail_evaluasi.alasan_ringkas)}</p>` : ''}
               </div>
             `).join('')}
           </div>`;
@@ -3778,7 +4125,6 @@
           setProdiSelectValue('mhs_prodi', 'mhs_prodi_custom', detail.prodi || '');
           document.getElementById('mhs_ipk').value = detail.ipk || '';
           document.getElementById('mhs_smt').value = detail.semester || '';
-          document.getElementById('mhs_gaji').value = detail.penghasilan_ortu ?? '';
           document.getElementById('mhs_esai').value = detail.draf_esai || '';
           updateCharCounter();
           closeRiwayatDetailModal();

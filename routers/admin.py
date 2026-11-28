@@ -15,12 +15,20 @@ class BeasiswaSchema(BaseModel):
     nama: str
     penyelenggara: str
     min_ipk: float
+    min_ipk_pts: Optional[float] = None
     min_semester: int
     max_semester: int
+    max_usia: Optional[int] = None
     max_penghasilan_ortu: Optional[int] = None
     prodi_diizinkan: str
+    jenis_pt_diizinkan: str = "PTN/PTS"
     wajib_esai: bool = True
     untuk_mahasiswa_aktif: bool = True
+    wajib_bebas_beasiswa: bool = True
+    wajib_sktm: bool = False
+    wajib_organisasi: bool = False
+    wajib_sertifikat_prestasi: bool = False
+    wajib_ikatan_dinas: bool = False
     keywords_esai: Optional[str] = ""
     nominal_bantuan: str
     periode: str
@@ -81,12 +89,20 @@ def tambah_beasiswa(
         nama=req.nama.strip(),
         penyelenggara=req.penyelenggara.strip(),
         min_ipk=req.min_ipk,
+        min_ipk_pts=req.min_ipk_pts,
         min_semester=req.min_semester,
         max_semester=req.max_semester,
+        max_usia=req.max_usia,
         max_penghasilan_ortu=req.max_penghasilan_ortu,
         prodi_diizinkan=req.prodi_diizinkan.strip(),
+        jenis_pt_diizinkan=(req.jenis_pt_diizinkan or "PTN/PTS").strip().upper(),
         wajib_esai=req.wajib_esai,
         untuk_mahasiswa_aktif=req.untuk_mahasiswa_aktif,
+        wajib_bebas_beasiswa=req.wajib_bebas_beasiswa,
+        wajib_sktm=req.wajib_sktm,
+        wajib_organisasi=req.wajib_organisasi,
+        wajib_sertifikat_prestasi=req.wajib_sertifikat_prestasi,
+        wajib_ikatan_dinas=req.wajib_ikatan_dinas,
         keywords_esai=(req.keywords_esai or "").strip(),
         nominal_bantuan=req.nominal_bantuan.strip(),
         periode=req.periode.strip()
@@ -121,12 +137,20 @@ def edit_beasiswa(
     bsw.nama = req.nama.strip()
     bsw.penyelenggara = req.penyelenggara.strip()
     bsw.min_ipk = req.min_ipk
+    bsw.min_ipk_pts = req.min_ipk_pts
     bsw.min_semester = req.min_semester
     bsw.max_semester = req.max_semester
+    bsw.max_usia = req.max_usia
     bsw.max_penghasilan_ortu = req.max_penghasilan_ortu
     bsw.prodi_diizinkan = req.prodi_diizinkan.strip()
+    bsw.jenis_pt_diizinkan = (req.jenis_pt_diizinkan or "PTN/PTS").strip().upper()
     bsw.wajib_esai = req.wajib_esai
     bsw.untuk_mahasiswa_aktif = req.untuk_mahasiswa_aktif
+    bsw.wajib_bebas_beasiswa = req.wajib_bebas_beasiswa
+    bsw.wajib_sktm = req.wajib_sktm
+    bsw.wajib_organisasi = req.wajib_organisasi
+    bsw.wajib_sertifikat_prestasi = req.wajib_sertifikat_prestasi
+    bsw.wajib_ikatan_dinas = req.wajib_ikatan_dinas
     bsw.keywords_esai = (req.keywords_esai or "").strip()
     bsw.nominal_bantuan = req.nominal_bantuan.strip()
     bsw.periode = req.periode.strip()

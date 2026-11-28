@@ -18,11 +18,19 @@ DATA_BEASISWA_DEFAULT = [
         "nama": "Beasiswa Djarum Plus",
         "penyelenggara": "Djarum Foundation",
         "min_ipk": 3.00,
+        "min_ipk_pts": None,
         "min_semester": 4,
         "max_semester": 4,
+        "max_usia": None,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": False,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": True,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
         "keywords_esai": "",
         "nominal_bantuan": "Rp 1.000.000,-/bulan",
         "periode": "1 Tahun"
@@ -31,11 +39,19 @@ DATA_BEASISWA_DEFAULT = [
         "nama": "Beasiswa Bank Indonesia (GenBI)",
         "penyelenggara": "Bank Indonesia",
         "min_ipk": 3.00,
+        "min_ipk_pts": None,
         "min_semester": 3,
         "max_semester": 8,
+        "max_usia": 23,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": True,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
         "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, prestasi",
         "nominal_bantuan": "Rp 1.000.000,-/bulan",
         "periode": "Maksimal 4 semester"
@@ -44,11 +60,19 @@ DATA_BEASISWA_DEFAULT = [
         "nama": "Beasiswa BCA Finance",
         "penyelenggara": "BCA Finance",
         "min_ipk": 3.30,
+        "min_ipk_pts": 3.50,
         "min_semester": 4,
         "max_semester": 6,
+        "max_usia": None,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": False,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": True,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
         "keywords_esai": "",
         "nominal_bantuan": "Rp 3.500.000,-/semester",
         "periode": "1 Tahun"
@@ -57,11 +81,19 @@ DATA_BEASISWA_DEFAULT = [
         "nama": "Beasiswa Karya Salemba Empat (KSE)",
         "penyelenggara": "Yayasan KSE",
         "min_ipk": 3.00,
+        "min_ipk_pts": None,
         "min_semester": 2,
         "max_semester": 8,
+        "max_usia": None,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN",
         "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": True,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
         "keywords_esai": "ekonomi, prasejahtera, keluarga, prestasi, motivasi, bantuan",
         "nominal_bantuan": "Rp 750.000,-/bulan",
         "periode": "1 Tahun (dapat diperpanjang)"
@@ -70,12 +102,20 @@ DATA_BEASISWA_DEFAULT = [
         "nama": "KIP Kuliah (KIPK)",
         "penyelenggara": "Puslapdik Kemdiktisaintek",
         "min_ipk": 0.00,
+        "min_ipk_pts": None,
         "min_semester": 1,
         "max_semester": 1,
+        "max_usia": None,
         "max_penghasilan_ortu": 2327386,
         "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": False,
         "untuk_mahasiswa_aktif": False,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": True,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
         "keywords_esai": "",
         "nominal_bantuan": "Biaya pendidikan + biaya hidup Rp 800.000-1.400.000/bln",
         "periode": "Selama masa studi (maks. 8 semester)"
@@ -84,14 +124,148 @@ DATA_BEASISWA_DEFAULT = [
         "nama": "Beasiswa Unggulan",
         "penyelenggara": "Kemendikdasmen",
         "min_ipk": 2.75,
+        "min_ipk_pts": None,
         "min_semester": 1,
         "max_semester": 3,
+        "max_usia": 22,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": True,
+        "wajib_ikatan_dinas": False,
         "keywords_esai": "prestasi nasional, prestasi internasional, akademik, intelektual, rekomendasi, unggul",
         "nominal_bantuan": "Biaya pendidikan + biaya hidup + biaya buku",
         "periode": "Maksimal 8 semester"
+    },
+    {
+        "nama": "BRILiaN Scholarship Program (BSP)",
+        "penyelenggara": "Bank BRI (BUMN)",
+        "min_ipk": 3.25,
+        "min_ipk_pts": None,
+        "min_semester": 5,
+        "max_semester": 7,
+        "max_usia": 22,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": True,
+        "keywords_esai": "inovasi, digital, keuangan, perbankan, teknologi, kepemimpinan, karier",
+        "nominal_bantuan": "Biaya pendidikan + uang saku + jalur BFLP",
+        "periode": "Semester 5 s.d. lulus"
+    },
+    {
+        "nama": "Beasiswa Pertamina Sobat Bumi",
+        "penyelenggara": "Pertamina Foundation (BUMN)",
+        "min_ipk": 3.00,
+        "min_ipk_pts": None,
+        "min_semester": 2,
+        "max_semester": 6,
+        "max_usia": None,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": True,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "lingkungan, energi, keberlanjutan, sosial, masyarakat, kontribusi, inovasi",
+        "nominal_bantuan": "Bantuan UKT + biaya hidup + aksi lingkungan",
+        "periode": "1 Tahun (dapat diperpanjang)"
+    },
+    {
+        "nama": "Beasiswa BSI Scholarship (Inspirasi)",
+        "penyelenggara": "BSI Maslahat & Bank Syariah Indonesia (BUMN)",
+        "min_ipk": 3.00,
+        "min_ipk_pts": None,
+        "min_semester": 2,
+        "max_semester": 3,
+        "max_usia": None,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN",
+        "wajib_esai": False,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": True,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "",
+        "nominal_bantuan": "Rp 3.000.000,-/semester (UKT) + pembinaan",
+        "periode": "Maksimal 6 semester"
+    },
+    {
+        "nama": "Beasiswa Bakti BCA",
+        "penyelenggara": "PT Bank Central Asia Tbk (Swasta)",
+        "min_ipk": 3.00,
+        "min_ipk_pts": None,
+        "min_semester": 3,
+        "max_semester": 3,
+        "max_usia": 21,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (S1 Non-Vokasi)",
+        "jenis_pt_diizinkan": "PTN",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": True,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "kepemimpinan, sosial, kontribusi, organisasi, prestasi, masyarakat, pengembangan",
+        "nominal_bantuan": "Subsidi UKT + uang saku + Bakti Champions",
+        "periode": "1 Tahun"
+    },
+    {
+        "nama": "Beasiswa CIMB Niaga (#KejarMimpi)",
+        "penyelenggara": "PT Bank CIMB Niaga Tbk (Swasta)",
+        "min_ipk": 3.25,
+        "min_ipk_pts": None,
+        "min_semester": 5,
+        "max_semester": 5,
+        "max_usia": 22,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": True,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "prestasi, kepemimpinan, organisasi, inovasi, keuangan, komunikasi, pengembangan",
+        "nominal_bantuan": "Biaya kuliah + biaya hidup + penunjang",
+        "periode": "Semester 5 s.d. 8"
+    },
+    {
+        "nama": "Beasiswa DataPrint",
+        "penyelenggara": "PT DataPrint (Swasta)",
+        "min_ipk": 0.00,
+        "min_ipk_pts": None,
+        "min_semester": 1,
+        "max_semester": 8,
+        "max_usia": None,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": True,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "kreativitas, inovasi, prestasi, motivasi, kontribusi, pemuda, digital",
+        "nominal_bantuan": "Rp 500.000,- (dana tunai sekali terima)",
+        "periode": "Per Periode"
     }
 ]
 
@@ -126,6 +300,42 @@ def ensure_schema_migrations():
                         "WHERE nama = 'Beasiswa BCA Finance'"
                     ))
                 print("[SCHOLARAI] Migrasi sasaran pendaftar dan koreksi IPK BCA selesai.")
+
+            cols = [c["name"] for c in inspector.get_columns("beasiswa")]
+            with engine.begin() as conn:
+                if "wajib_bebas_beasiswa" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_bebas_beasiswa BOOLEAN NOT NULL DEFAULT 1"))
+                if "wajib_sktm" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_sktm BOOLEAN NOT NULL DEFAULT 0"))
+                    conn.execute(text(
+                        "UPDATE beasiswa SET wajib_sktm = 1 "
+                        "WHERE LOWER(nama) LIKE '%genbi%' OR LOWER(nama) LIKE '%bca%' OR LOWER(nama) LIKE '%kse%' OR LOWER(nama) LIKE '%kip%'"
+                    ))
+                if "wajib_organisasi" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_organisasi BOOLEAN NOT NULL DEFAULT 0"))
+                    conn.execute(text(
+                        "UPDATE beasiswa SET wajib_organisasi = 1 "
+                        "WHERE LOWER(nama) LIKE '%djarum%'"
+                    ))
+                if "min_ipk_pts" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN min_ipk_pts NUMERIC(3,2) NULL"))
+                    conn.execute(text(
+                        "UPDATE beasiswa SET min_ipk_pts = 3.50 "
+                        "WHERE LOWER(nama) LIKE '%bca finance%'"
+                    ))
+                if "max_usia" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN max_usia INT NULL"))
+                    conn.execute(text("UPDATE beasiswa SET max_usia = 23 WHERE LOWER(nama) LIKE '%genbi%'"))
+                    conn.execute(text("UPDATE beasiswa SET max_usia = 22 WHERE LOWER(nama) LIKE '%unggulan%'"))
+                if "jenis_pt_diizinkan" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN jenis_pt_diizinkan VARCHAR(20) NOT NULL DEFAULT 'PTN/PTS'"))
+                    conn.execute(text("UPDATE beasiswa SET jenis_pt_diizinkan = 'PTN' WHERE LOWER(nama) LIKE '%kse%'"))
+                if "wajib_sertifikat_prestasi" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_sertifikat_prestasi BOOLEAN NOT NULL DEFAULT 0"))
+                    conn.execute(text("UPDATE beasiswa SET wajib_sertifikat_prestasi = 1 WHERE LOWER(nama) LIKE '%unggulan%'"))
+                if "wajib_ikatan_dinas" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_ikatan_dinas BOOLEAN NOT NULL DEFAULT 0"))
+                    conn.execute(text("UPDATE beasiswa SET wajib_ikatan_dinas = 1 WHERE LOWER(nama) LIKE '%brilian%'"))
 
         if "users" in table_names:
             user_cols = [c["name"] for c in inspector.get_columns("users")]
