@@ -356,3 +356,14 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - Sinkronisasi database non-destruktif: MySQL `db_simulasi_beasiswa` (`12` baris) & SQLite `scholarai.db` (`12` baris) identik.
   - Probe HTTP server live (`http://127.0.0.1:8000/app` & `http://127.0.0.1:8000/api/beasiswa`): kedua endpoint mengembalikan `200 OK`, seluruh ID UI transparansi & input baru (`mhs_ikatan_dinas`, `chkIkatanDinas`, `resTopTransparencyBox`, `resTopAlasanRingkas`, `resTopRumus`, `modalWajibIkatanDinas`) lengkap, dan `GET /api/beasiswa` mengembalikan `12` program resmi.
 - **Status**: **PASS**.
+
+---
+
+## 18. Uji Sinkronisasi Otomatis Non-Destruktif untuk Database Lama 7 Baris (2 Desember 2026)
+
+- **Target**: Memastikan perangkat yang melakukan `git pull` dari versi lama (sudah memiliki 6 atau 7 baris tabel `beasiswa`, termasuk Tanoto Foundation) otomatis mendapatkan 6 beasiswa BUMN & Swasta terbaru serta kriteria resminya saat startup server tanpa perlu hapus database manual.
+- **Hasil Pengujian (`test_sync_default_beasiswa_upgrades_legacy_7_row_db`)**:
+  - Database SQLite terisolasi diisi 6 data lama (`wajib_esai=True`) + `Beasiswa Tanoto Foundation` (`7` baris).
+  - Pemanggilan `main.sync_default_beasiswa_non_destructive(legacy_db)` otomatis menambahkan 6 program baru (`BRILiaN Scholarship Program (BSP)`, `Pertamina Sobat Bumi`, `BSI Scholarship`, `Bakti BCA`, `CIMB Niaga`, `DataPrint`), memperbarui `Beasiswa Djarum Plus` ke `wajib_esai = False`, dan menandai `Beasiswa Tanoto Foundation` `untuk_mahasiswa_aktif = False`.
+  - Suite lengkap (`python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`): **10/10 PASS** (`Ran 10 tests in 33.936s — OK`); `py_compile`: **PASS**.
+- **Status**: **PASS**.

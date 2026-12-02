@@ -400,6 +400,37 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertEqual(hasil_bri["Beasiswa CIMB Niaga (#KejarMimpi)"]["match_rate_terstruktur"], 100.0)
         self.assertFalse(hasil_bri["Beasiswa Bakti BCA"]["detail_evaluasi"]["prodi_ok"])
 
+    def test_sync_default_beasiswa_upgrades_legacy_7_row_db(self):
+        legacy_engine = create_engine("sqlite:///:memory:")
+        Base.metadata.create_all(bind=legacy_engine)
+        LegacySession = sessionmaker(autocommit=False, autoflush=False, bind=legacy_engine)
+        legacy_db = LegacySession()
+        try:
+            for item in main.DATA_BEASISWA_DEFAULT[:6]:
+                legacy_db.add(Beasiswa(**{**item, "wajib_esai": True, "untuk_mahasiswa_aktif": True}))
+            legacy_db.add(Beasiswa(
+                nama="Beasiswa Tanoto Foundation",
+                penyelenggara="Tanoto Foundation",
+                min_ipk=3.25,
+                min_semester=1,
+                max_semester=2,
+                prodi_diizinkan="S1 Mitra",
+                nominal_bantuan="UKT",
+                periode="Selama studi",
+            ))
+            legacy_db.commit()
+
+            main.sync_default_beasiswa_non_destructive(legacy_db)
+            rows = {r.nama: r for r in legacy_db.query(Beasiswa).all()}
+            self.assertEqual(len(rows), 13)
+            self.assertIn("BRILiaN Scholarship Program (BSP)", rows)
+            self.assertTrue(rows["BRILiaN Scholarship Program (BSP)"].wajib_ikatan_dinas)
+            self.assertFalse(rows["Beasiswa Djarum Plus"].wajib_esai)
+            self.assertFalse(rows["Beasiswa Tanoto Foundation"].untuk_mahasiswa_aktif)
+        finally:
+            legacy_db.close()
+            legacy_engine.dispose()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

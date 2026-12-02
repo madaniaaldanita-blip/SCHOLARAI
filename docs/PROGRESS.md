@@ -179,3 +179,11 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
   - Mengubah label status agar tidak memakai kata *"Lolos"*: menjadi **`Sangat Direkomendasikan`**, **`Beasiswa Direkomendasikan`**, dan **`Tidak Direkomendasikan`**.
   - Menambahkan `alasan_ringkas`, `syarat_cocok`, `syarat_tidak_cocok`, `rincian_kriteria` (`Profil Anda` vs `Syarat Beasiswa`), dan `rumus_perhitungan` pada respons API dan UI baik untuk **Peringkat #1** maupun setiap kartu **Peringkat Beasiswa Lainnya**.
 - **Sinkronisasi & Pengujian**: MySQL `db_simulasi_beasiswa` & SQLite `scholarai.db` disinkronkan non-destruktif ke `12` baris; `unittest` (`9/9 PASS`), `py_compile`, `node --check`, dan probe HTTP live (`/app` & `/api/beasiswa`) lulus 100%.
+
+---
+
+## [2026-12-02] Sinkronisasi Otomatis Non-Destruktif untuk DB Lama Saat Startup (`git pull`)
+- **File diubah**: `main.py`, `tests/test_akun_saya.py`.
+- **Masalah**: Pada perangkat lain yang sebelumnya sudah memiliki 6 atau 7 data beasiswa lama, `seed_database()` berhenti di pemeriksaan `count() == 0` sehingga batch 6 beasiswa BUMN & Swasta baru serta kriteria terbarunya tidak otomatis masuk setelah `git pull`.
+- **Perbaikan**: Menambahkan `sync_default_beasiswa_non_destructive(db)` di `main.py` untuk otomatis menyisipkan batch 6 beasiswa baru jika belum ada dan menyelaraskan kriteria resmi bawaan (serta menonaktifkan `untuk_mahasiswa_aktif` pada Tanoto Foundation bila masih tersisa dari versi lama) tanpa `DROP TABLE` maupun menghapus data lain.
+- **Pengujian**: `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` -> **10/10 PASS** (`OK`), `py_compile` exit code `0`.

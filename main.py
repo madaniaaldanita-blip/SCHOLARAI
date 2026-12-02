@@ -352,6 +352,48 @@ def ensure_schema_migrations():
     except Exception as e:
         print(f"[SCHOLARAI] Catatan migrasi skema: {e}")
 
+def sync_default_beasiswa_non_destructive(db: Session) -> None:
+    """Menambahkan batch beasiswa BUMN & Swasta baru serta menyelaraskan kriteria resmi pada DB lama secara aman."""
+    existing_beasiswa = db.query(Beasiswa).all()
+    existing_names = {b.nama for b in existing_beasiswa}
+    batch_bumn_swasta = {
+        "BRILiaN Scholarship Program (BSP)",
+        "Beasiswa Pertamina Sobat Bumi",
+        "Beasiswa BSI Scholarship (Inspirasi)",
+        "Beasiswa Bakti BCA",
+        "Beasiswa CIMB Niaga (#KejarMimpi)",
+        "Beasiswa DataPrint",
+    }
+    if len(existing_beasiswa) == 0:
+        for b in DATA_BEASISWA_DEFAULT:
+            db.add(Beasiswa(**b))
+        db.commit()
+        print(f"[SCHOLARAI] Data master {len(DATA_BEASISWA_DEFAULT)} beasiswa riil berhasil dimuat.")
+    elif existing_names.isdisjoint(batch_bumn_swasta):
+        defaults_map = {b["nama"]: b for b in DATA_BEASISWA_DEFAULT}
+        sync_fields = (
+            "min_ipk", "min_ipk_pts", "min_semester", "max_semester", "max_usia",
+            "prodi_diizinkan", "jenis_pt_diizinkan", "wajib_esai", "untuk_mahasiswa_aktif",
+            "wajib_bebas_beasiswa", "wajib_sktm", "wajib_organisasi",
+            "wajib_sertifikat_prestasi", "wajib_ikatan_dinas", "keywords_esai",
+        )
+        for row in existing_beasiswa:
+            if row.nama in defaults_map:
+                src = defaults_map[row.nama]
+                for field in sync_fields:
+                    if field in src:
+                        setattr(row, field, src[field])
+            elif "tanoto" in (row.nama or "").lower():
+                row.untuk_mahasiswa_aktif = False
+        added = 0
+        for b in DATA_BEASISWA_DEFAULT:
+            if b["nama"] not in existing_names:
+                db.add(Beasiswa(**b))
+                added += 1
+        db.commit()
+        print(f"[SCHOLARAI] Sinkronisasi {added} beasiswa BUMN/Swasta baru & pembaruan kriteria selesai.")
+
+
 def seed_database():
     try:
         Base.metadata.create_all(bind=engine)
@@ -387,11 +429,7 @@ def seed_database():
                 db.commit()
                 print("[SCHOLARAI] Akun default admin dan mahasiswa siap.")
 
-            if db.query(Beasiswa).count() == 0:
-                for b in DATA_BEASISWA_DEFAULT:
-                    db.add(Beasiswa(**b))
-                db.commit()
-                print(f"[SCHOLARAI] Data master {len(DATA_BEASISWA_DEFAULT)} beasiswa riil berhasil dimuat.")
+            sync_default_beasiswa_non_destructive(db)
         finally:
             db.close()
     except Exception as e:
