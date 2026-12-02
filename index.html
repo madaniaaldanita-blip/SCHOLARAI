@@ -167,7 +167,7 @@
     <div id="tab-content-simulasi" class="tab-content space-y-8">
       <!-- Hero Value Proposition Banner (Regis University Navy & Gold Style) -->
       <div class="bg-gradient-to-r from-[#001733] via-[#002D62] to-[#001733] text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden border border-white/10">
-        <div class="relative z-10 max-w-3xl space-y-4">
+        <div class="relative z-10 w-full space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-[#FDB813] tracking-widest uppercase border border-white/20">
             <i class="fa-solid fa-graduation-cap"></i> Hybrid Recommendation Engine
           </div>
@@ -175,7 +175,7 @@
             Simulasi Rekomendasi Beasiswa <br />
             <span class="italic text-[#FDE047] font-light">Mahasiswa Perguruan Tinggi</span>
           </h1>
-          <p class="text-xs sm:text-sm text-slate-200 font-light leading-relaxed max-w-2xl">
+          <p class="text-xs sm:text-sm text-slate-200 font-light leading-relaxed">
             Sistem menggunakan <strong>Adaptive Hybrid Filtering</strong>: verifikasi kriteria terstruktur (60%) + kemiripan esai TF-IDF Sastrawi (40%) untuk beasiswa bersyarat esai, serta <strong>100% Content-Based / Rule-Based Filtering</strong> untuk beasiswa tanpa syarat esai.
           </p>
         </div>
@@ -326,11 +326,11 @@
 
             <div>
               <div class="flex justify-between items-center mb-1">
-                <label class="font-semibold text-slate-700 uppercase tracking-wider">Draf Esai Motivasi & Prestasi <span class="normal-case font-normal text-slate-400">(Opsional)</span></label>
+                <label class="font-semibold text-slate-700 uppercase tracking-wider">Rencana, Pengalaman &amp; Motivasi (Esai) <span class="normal-case font-normal text-slate-400">(Opsional)</span></label>
                 <span class="text-[11px] text-slate-400" id="charCount">0 karakter</span>
               </div>
               <textarea id="mhs_esai" rows="5" oninput="updateCharCounter()"
-                placeholder="Opsional: Tuliskan draf esai motivasi/prestasi untuk beasiswa yang mewajibkan esai. Beasiswa tanpa syarat esai otomatis dihitung 100% Rule-Based."
+                placeholder="Contoh: Ceritakan pengalaman organisasi/prestasi Anda, alasan membutuhkan beasiswa, serta rencana studi dan kontribusi ke depan. (Boleh dikosongkan untuk beasiswa tanpa syarat esai.)"
                 class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition leading-relaxed text-xs"></textarea>
             </div>
 
@@ -417,7 +417,7 @@
                   </div>
                   <div class="text-right">
                     <span class="text-3xl font-black text-[#002D62] tracking-tight" id="resTopHybrid">—</span>
-                    <span class="block text-[10px] text-slate-400 uppercase font-semibold" id="resTopScoreLabel">Skor Hybrid</span>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold" id="resTopScoreLabel">Syarat Terpenuhi</span>
                   </div>
                 </div>
 
@@ -489,7 +489,6 @@
                   </div>
                   <p class="text-slate-700 leading-relaxed" id="resTopAlasanRingkas">-</p>
                   <div class="flex flex-wrap gap-1.5" id="resTopCriteriaChips"></div>
-                  <div class="text-[11px] font-mono bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-700 leading-relaxed" id="resTopRumus">-</div>
                 </div>
 
                 <!-- AI Qualitative Feedback Section -->
@@ -1558,7 +1557,7 @@
         <div class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white font-serif-luxury font-black">S</div>
         <div>
           <span class="block font-serif-luxury font-bold text-sm text-white">SCHOLARAI</span>
-          <span class="text-[10px] text-slate-400">Tugas Akhir: Sistem Simulasi Rekomendasi Beasiswa Berbasis Hybrid Content-Based Filtering & Text Similarity</span>
+          <span class="text-[10px] text-slate-400">Sistem Simulasi Rekomendasi Beasiswa Berbasis Hybrid Content-Based Filtering &amp; Text Similarity</span>
         </div>
       </div>
       <div class="flex items-center gap-4 text-[11px] text-slate-300">
@@ -2525,11 +2524,11 @@
 
       document.getElementById('resTopNama').innerText = top.nama;
       document.getElementById('resTopPenyelenggara').innerText = `${top.penyelenggara} • Nominal: ${top.nominal} • Periode: ${top.periode}`;
-      document.getElementById('resTopHybrid').innerText = `${top.hybridScore}%`;
-      document.getElementById('resTopTerstruktur').innerText = `${top.matchTerstruktur}%`;
       const lolosCount = top.evalDetail.kriteriaLolos ?? Math.round((top.matchTerstruktur / 100) * (top.evalDetail.totalKriteria || 4));
       const totalCount = top.evalDetail.totalKriteria ?? 4;
-      document.getElementById('resTopTerstrukturDetail').innerText = `${lolosCount}/${totalCount} Syarat Sesuai`;
+      document.getElementById('resTopHybrid').innerText = `${lolosCount}/${totalCount}`;
+      document.getElementById('resTopTerstruktur').innerText = `${top.matchTerstruktur}%`;
+      document.getElementById('resTopTerstrukturDetail').innerText = `${lolosCount}/${totalCount} Syarat Telah Terpenuhi`;
 
       // Dynamic Status Badge
       const statusBadge = document.getElementById('resTopStatusBadge');
@@ -2557,7 +2556,7 @@
           methodBadge.className = 'px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold';
           methodBadge.innerText = 'Hybrid 60/40 (Wajib Esai)';
         }
-        if (scoreLabel) scoreLabel.innerText = 'Skor Hybrid';
+        if (scoreLabel) scoreLabel.innerText = 'Syarat Terpenuhi';
         if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur (Bobot 60%)';
         if (tfidfLabel) tfidfLabel.innerText = 'Text Similarity Esai (Bobot 40%)';
         if (tfidfVal) tfidfVal.innerText = `${top.textSim}%`;
@@ -2570,7 +2569,7 @@
           methodBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold';
           methodBadge.innerText = '100% Rule-Based (Tanpa Esai)';
         }
-        if (scoreLabel) scoreLabel.innerText = 'Skor Rule-Based';
+        if (scoreLabel) scoreLabel.innerText = 'Syarat Terpenuhi';
         if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur (Bobot 100%)';
         if (tfidfLabel) tfidfLabel.innerText = 'Text Similarity Esai';
         if (tfidfVal) tfidfVal.innerText = 'N/A';
@@ -2633,15 +2632,11 @@
 
       const topAlasanEl = document.getElementById('resTopAlasanRingkas');
       const topChipsEl = document.getElementById('resTopCriteriaChips');
-      const topRumusEl = document.getElementById('resTopRumus');
       if (topAlasanEl) {
         topAlasanEl.innerText = top.evalDetail.alasanRingkas || '-';
       }
       if (topChipsEl) {
         topChipsEl.innerHTML = renderCriteriaChipsHtml(top.evalDetail.rincianKriteria);
-      }
-      if (topRumusEl) {
-        topRumusEl.innerText = top.evalDetail.rumusPerhitungan || '-';
       }
 
       // Render other rankings
@@ -2667,34 +2662,43 @@
             <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
           </button>
         `;
+        const itemLolosCount = item.evalDetail?.kriteriaLolos ?? Math.round((item.matchTerstruktur / 100) * (item.evalDetail?.totalKriteria || 4));
+        const itemTotalCount = item.evalDetail?.totalKriteria ?? 4;
+        const itemSyaratPill = `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${itemLolosCount === itemTotalCount ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${itemLolosCount}/${itemTotalCount} Syarat Telah Terpenuhi</span>`;
         const alasanTxt = item.evalDetail?.alasanRingkas || '';
         const chipsHtml = renderCriteriaChipsHtml(item.evalDetail?.rincianKriteria || []);
-        const rumusTxt = item.evalDetail?.rumusPerhitungan || '';
+
+        const cardAccentClass = isRekom
+          ? 'border-[#002D62]/30 bg-blue-50/20'
+          : 'border-rose-200/80 bg-rose-50/25';
+        const rankBadgeClass = isRekom
+          ? 'bg-[#002D62] text-white'
+          : 'bg-slate-200 text-slate-700';
 
         const row = `
-          <div class="p-4 rounded-2xl border ${isRekom ? 'border-slate-200 bg-white' : 'border-rose-100 bg-rose-50/20'} hover:border-[#002D62]/40 transition space-y-2.5">
+          <div class="p-4 rounded-2xl border ${cardAccentClass} hover:border-[#002D62]/50 transition space-y-2.5">
             <div class="flex items-start justify-between gap-4">
               <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">#${idx + 2}</span>
+                <span class="w-7 h-7 rounded-full ${rankBadgeClass} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">#${idx + 2}</span>
                 <div>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <h5 class="font-bold text-xs text-slate-900">${escapeHtml(item.nama)}</h5>
                     <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">
                       <i class="fa-solid ${icon} mr-1"></i>${escapeHtml(statusLabel)}
                     </span>
+                    ${itemSyaratPill}
                     ${methodPill}
                   </div>
                   <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.penyelenggara)} • ${escapeHtml(item.nominal)} • ${escapeHtml(item.periode)}</p>
                 </div>
               </div>
               <div class="text-right shrink-0">
-                <span class="text-base font-black text-slate-800">${escapeHtml(item.hybridScore)}%</span>
-                <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemWajibEsai ? 'Hybrid' : 'Rule-Based'}</span>
+                <span class="text-lg font-black ${isRekom ? 'text-[#002D62]' : 'text-slate-800'}">${itemLolosCount}/${itemTotalCount}</span>
+                <span class="block text-[9px] text-slate-400 uppercase font-semibold">Syarat Terpenuhi</span>
               </div>
             </div>
-            ${alasanTxt ? `<p class="text-[11px] text-slate-700 leading-relaxed bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">${escapeHtml(alasanTxt)}</p>` : ''}
+            ${alasanTxt ? `<p class="text-[11px] text-slate-700 leading-relaxed bg-white/80 rounded-xl px-3 py-2 border border-slate-100">${escapeHtml(alasanTxt)}</p>` : ''}
             ${chipsHtml ? `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div>` : ''}
-            ${rumusTxt ? `<div class="text-[10px] font-mono text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-1.5">${escapeHtml(rumusTxt)}</div>` : ''}
             <div class="pt-0.5">${detailButton}</div>
           </div>
         `;

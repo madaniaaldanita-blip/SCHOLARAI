@@ -287,8 +287,16 @@ def proses_rekomendasi_hybrid(
             }
         })
 
-    # Urutkan: prioritas lolos 4 kriteria, lalu skor tertinggi
-    hasil_rekomendasi.sort(key=lambda x: (x["match_rate_terstruktur"] == 100, x["score_hybrid"]), reverse=True)
+    # Urutkan: prioritas syarat terpenuhi 100%, lalu jumlah syarat terpenuhi terbanyak, persentase kecocokan tertinggi, dan skor akhir tertinggi
+    hasil_rekomendasi.sort(
+        key=lambda x: (
+            x["match_rate_terstruktur"] == 100,
+            x["detail_evaluasi"]["kriteria_lolos"],
+            x["match_rate_terstruktur"],
+            x["score_hybrid"],
+        ),
+        reverse=True,
+    )
 
     # Evaluasi Ollama dipanggil untuk peringkat pertama jika beasiswa mensyaratkan esai & terstruktur 100%
     if len(hasil_rekomendasi) > 0:

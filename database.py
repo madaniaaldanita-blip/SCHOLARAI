@@ -27,22 +27,28 @@ def get_engine():
                 raise ValueError(f"Nama database tidak valid: {db_name}")
             server_url = urlunparse((parsed.scheme, parsed.netloc, "", "", "", ""))
 
-            # Ping server MySQL
-            temp_engine = create_engine(
-                server_url,
-                pool_pre_ping=True,
-                connect_args={"connect_timeout": 2}
-            )
-            with temp_engine.connect() as conn:
-                conn.execute(text(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"))
-                conn.commit()
-            temp_engine.dispose()
+            # Ping server & auto-create DB (lewati jika user cloud tidak punya izin CREATE DATABASE)
+            try:
+                temp_engine = create_engine(
+                    server_url,
+                    pool_pre_ping=True,
+                    connect_args={"connect_timeout": 3}
+                )
+                with temp_engine.connect() as conn:
+                    conn.execute(text(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"))
+                    conn.commit()
+                temp_engine.dispose()
+            except Exception:
+                pass
 
-            # Koneksi ke DB MySQL utama
+            # Koneksi ke DB MySQL utama (dukung SSL otomatis untuk cloud MySQL jika perlu)
+            connect_args = {"connect_timeout": 5}
+            if parsed.hostname and parsed.hostname not in ("localhost", "127.0.0.1"):
+                connect_args["ssl"] = {}
             db_engine = create_engine(
                 DATABASE_URL,
                 pool_pre_ping=True,
-                connect_args={"connect_timeout": 3}
+                connect_args=connect_args
             )
             with db_engine.connect() as conn:
                 conn.execute(text("SELECT 1"))
