@@ -266,6 +266,69 @@ DATA_BEASISWA_DEFAULT = [
         "keywords_esai": "kreativitas, inovasi, prestasi, motivasi, kontribusi, pemuda, digital",
         "nominal_bantuan": "Rp 500.000,- (dana tunai sekali terima)",
         "periode": "Per Periode"
+    },
+    {
+        "nama": "Beasiswa LPDP (Reguler S2/S3)",
+        "penyelenggara": "LPDP Kementerian Keuangan RI",
+        "min_ipk": 3.00,
+        "min_ipk_pts": None,
+        "min_semester": 1,
+        "max_semester": 10,
+        "max_usia": 35,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (S2/S3)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "kontribusi, indonesia, riset, kepemimpinan, inovasi, masyarakat, pembangunan, rencana",
+        "nominal_bantuan": "Biaya pendidikan penuh + biaya hidup bulanan + tunjangan riset",
+        "periode": "S2 maks. 24 bulan / S3 maks. 48 bulan"
+    },
+    {
+        "nama": "Beasiswa Pendidikan Indonesia (BPI)",
+        "penyelenggara": "Kemendikdasmen & LPDP",
+        "min_ipk": 3.00,
+        "min_ipk_pts": None,
+        "min_semester": 1,
+        "max_semester": 8,
+        "max_usia": 35,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (S1/S2/S3)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "pendidikan, riset, kontribusi, dosen, inovasi, akademik, indonesia, pengabdian",
+        "nominal_bantuan": "Dana pendidikan penuh + biaya hidup + tunjangan buku & riset",
+        "periode": "Sesuai jenjang (S1/S2/S3)"
+    },
+    {
+        "nama": "Beasiswa Komdigi (S2 Dalam Negeri)",
+        "penyelenggara": "Kementerian Komunikasi dan Digital RI",
+        "min_ipk": 3.00,
+        "min_ipk_pts": None,
+        "min_semester": 1,
+        "max_semester": 4,
+        "max_usia": 35,
+        "max_penghasilan_ortu": None,
+        "prodi_diizinkan": "Semua Program Studi (S2)",
+        "jenis_pt_diizinkan": "PTN/PTS",
+        "wajib_esai": True,
+        "wajib_bebas_beasiswa": True,
+        "wajib_sktm": False,
+        "wajib_organisasi": False,
+        "wajib_sertifikat_prestasi": False,
+        "wajib_ikatan_dinas": False,
+        "keywords_esai": "digital, teknologi, informasi, kebijakan, inovasi, transformasi, indonesia",
+        "nominal_bantuan": "Biaya pendidikan penuh (UKT/SPP) + biaya operasional",
+        "periode": "Maksimal 2 tahun (4 semester)"
     }
 ]
 
@@ -364,12 +427,17 @@ def sync_default_beasiswa_non_destructive(db: Session) -> None:
         "Beasiswa CIMB Niaga (#KejarMimpi)",
         "Beasiswa DataPrint",
     }
+    batch_pascasarjana = {
+        "Beasiswa LPDP (Reguler S2/S3)",
+        "Beasiswa Pendidikan Indonesia (BPI)",
+        "Beasiswa Komdigi (S2 Dalam Negeri)",
+    }
     if len(existing_beasiswa) == 0:
         for b in DATA_BEASISWA_DEFAULT:
             db.add(Beasiswa(**b))
         db.commit()
         print(f"[SCHOLARAI] Data master {len(DATA_BEASISWA_DEFAULT)} beasiswa riil berhasil dimuat.")
-    elif existing_names.isdisjoint(batch_bumn_swasta):
+    elif existing_names.isdisjoint(batch_bumn_swasta) or existing_names.isdisjoint(batch_pascasarjana):
         defaults_map = {b["nama"]: b for b in DATA_BEASISWA_DEFAULT}
         sync_fields = (
             "min_ipk", "min_ipk_pts", "min_semester", "max_semester", "max_usia",

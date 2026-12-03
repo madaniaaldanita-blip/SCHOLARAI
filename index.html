@@ -210,51 +210,16 @@
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Program Studi</label>
+              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Jenjang Pendidikan</label>
               <select id="mhs_prodi" required onchange="toggleCustomProdi()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition bg-white">
-                <option value="" disabled selected>-- Pilih Program Studi --</option>
-                <optgroup label="Program Studi Umum">
-                  <option value="__custom__">Lainnya (Ketik Program Studi Sendiri)</option>
-                </optgroup>
-                <optgroup label="1. Jurusan Teknik Sipil">
-                  <option value="D3 Konstruksi Gedung">Konstruksi Gedung (D3)</option>
-                  <option value="D3 Konstruksi Sipil">Konstruksi Sipil (D3)</option>
-                  <option value="D4 Teknik Perawatan dan Perbaikan Gedung">Teknik Perawatan dan Perbaikan Gedung (Sarjana Terapan)</option>
-                  <option value="D4 Perancangan Jalan dan Jembatan">Perancangan Jalan dan Jembatan (Sarjana Terapan)</option>
-                </optgroup>
-                <optgroup label="2. Jurusan Teknik Mesin">
-                  <option value="D3 Teknik Mesin">Teknik Mesin (D3)</option>
-                  <option value="D3 Teknik Konversi Energi">Teknik Konversi Energi (D3)</option>
-                  <option value="D4 Teknik Mesin Produksi dan Perawatan">Teknik Mesin Produksi dan Perawatan (Sarjana Terapan)</option>
-                  <option value="D4 Teknologi Rekayasa Pembangkit Energi">Teknologi Rekayasa Pembangkit Energi (Sarjana Terapan)</option>
-                </optgroup>
-                <optgroup label="3. Jurusan Teknik Elektro">
-                  <option value="D3 Teknik Listrik">Teknik Listrik (D3)</option>
-                  <option value="D3 Teknik Elektronika">Teknik Elektronika (D3)</option>
-                  <option value="D3 Teknik Telekomunikasi">Teknik Telekomunikasi (D3)</option>
-                  <option value="D3 Teknik Informatika">Teknik Informatika (D3)</option>
-                  <option value="D4 Teknik Informatika">Teknik Informatika (Sarjana Terapan / D4)</option>
-                  <option value="D4 Teknologi Rekayasa Instalasi Listrik">Teknologi Rekayasa Instalasi Listrik (Sarjana Terapan)</option>
-                  <option value="D4 Teknologi Rekayasa Komputer">Teknologi Rekayasa Komputer (Sarjana Terapan)</option>
-                  <option value="D4 Teknologi Rekayasa Elektronika">Teknologi Rekayasa Elektronika (Sarjana Terapan)</option>
-                </optgroup>
-                <optgroup label="4. Jurusan Akuntansi">
-                  <option value="D3 Akuntansi">Akuntansi (D3)</option>
-                  <option value="D3 Keuangan dan Perbankan">Keuangan dan Perbankan (D3)</option>
-                  <option value="D4 Komputerisasi Akuntansi">Komputerisasi Akuntansi (Sarjana Terapan)</option>
-                  <option value="D4 Perbankan Syariah">Perbankan Syariah (Sarjana Terapan)</option>
-                  <option value="D4 Akuntansi Manajerial">Akuntansi Manajerial (Sarjana Terapan)</option>
-                  <option value="D4 Analis Keuangan">Analis Keuangan (Sarjana Terapan)</option>
-                </optgroup>
-                <optgroup label="5. Jurusan Administrasi Bisnis">
-                  <option value="D3 Administrasi Bisnis">Administrasi Bisnis (D3)</option>
-                  <option value="D3 Manajemen Pemasaran">Manajemen Pemasaran (D3)</option>
-                  <option value="D4 Manajemen Bisnis Internasional">Manajemen Bisnis Internasional (Sarjana Terapan)</option>
-                  <option value="D4 Administrasi Bisnis Terapan">Administrasi Bisnis Terapan (Sarjana Terapan)</option>
-                </optgroup>
+                <option value="" disabled selected>-- Pilih Jenjang Pendidikan --</option>
+                <option value="D3">D3 (Diploma 3)</option>
+                <option value="D4">D4 (Sarjana Terapan)</option>
+                <option value="S1">S1 (Sarjana)</option>
+                <option value="S2">S2 (Magister)</option>
+                <option value="S3">S3 (Doktor)</option>
               </select>
-              <input type="text" id="mhs_prodi_custom" placeholder="Contoh: S1 Teknik Informatika / D3 Akuntansi"
-                class="hidden mt-2 w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
+              <input type="text" id="mhs_prodi_custom" class="hidden">
             </div>
 
             <div>
@@ -273,7 +238,7 @@
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Semester</label>
-                <input type="number" id="mhs_smt" min="1" max="8" placeholder="4" value="" required
+                <input type="number" id="mhs_smt" min="1" max="10" placeholder="4" value="" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
               </div>
               <div>
@@ -916,9 +881,9 @@
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Program Studi</label>
+              <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Jenjang Pendidikan</label>
               <select id="profilProdi" required onchange="toggleCustomProdi('profilProdi', 'profilProdiCustom')" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none bg-white"></select>
-              <input type="text" id="profilProdiCustom" placeholder="Contoh: S1 Teknik Informatika / D3 Akuntansi" class="hidden mt-2 w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
+              <input type="text" id="profilProdiCustom" class="hidden">
             </div>
 
             <div class="grid grid-cols-2 gap-4">
@@ -1825,11 +1790,17 @@
       const optExists = Array.from(sel.options).some(o => o.value === cleanVal);
       if (optExists) {
         sel.value = cleanVal;
-        if (customEl) { customEl.classList.add('hidden'); customEl.required = false; customEl.value = ''; }
       } else {
-        sel.value = '__custom__';
-        if (customEl) { customEl.classList.remove('hidden'); customEl.required = true; customEl.value = cleanVal; }
+        const lower = cleanVal.toLowerCase();
+        let mapped = '';
+        if (/\b(d3|d-3|diploma\s*3|diploma\s*iii)\b/.test(lower)) mapped = 'D3';
+        else if (/\b(d4|d-4|diploma\s*4|diploma\s*iv|sarjana\s*terapan)\b/.test(lower)) mapped = 'D4';
+        else if (/\b(s1|s-1|sarjana)\b/.test(lower)) mapped = 'S1';
+        else if (/\b(s2|s-2|magister)\b/.test(lower)) mapped = 'S2';
+        else if (/\b(s3|s-3|doktor)\b/.test(lower)) mapped = 'S3';
+        sel.value = mapped;
       }
+      if (customEl) { customEl.classList.add('hidden'); customEl.required = false; customEl.value = ''; }
     }
 
     function prefillMahasiswaForm(user, force = false) {
@@ -2327,7 +2298,7 @@
       const prodiSel = document.getElementById('mhs_prodi').value;
       const prodi = prodiSel === '__custom__' ? document.getElementById('mhs_prodi_custom').value.trim() : prodiSel;
       if (!prodi) {
-        showToast('Silakan pilih atau ketik Program Studi Anda.', 'error');
+        showToast('Silakan pilih Jenjang Pendidikan Anda.', 'error');
         return;
       }
 
@@ -3768,6 +3739,46 @@
             ],
             jadwal_resmi: "Dibuka berkala per periode di beasiswadataprint.com",
             tanggal_kurasi: "28 November 2026"
+          },
+          {
+            match_key: "beasiswalpdpregulers2s3",
+            kategori: "prestasi",
+            url: "https://lpdp.kemenkeu.go.id/",
+            deskripsi: "Beasiswa pemerintah RI (LPDP Kementerian Keuangan) untuk jenjang Magister (S2) dan Doktor (S3) di perguruan tinggi terakreditasi dalam maupun luar negeri.",
+            syarat_lengkap: [
+              "WNI lulusan S1/D4 (untuk S2) atau S2 (untuk S3), termasuk mahasiswa on-going sesuai ketentuan periode berjalan.",
+              "IPK minimal 3,00 (S2) atau 3,25 (S3) pada skala 4,00, dengan usia maksimal 35 tahun (S2) atau 40 tahun (S3).",
+              "Melampirkan esai kontribusi/rencana studi, sertifikat bahasa (TOEFL/IELTS), serta surat rekomendasi.",
+              "Tidak sedang menerima beasiswa lain yang menimbulkan pendanaan ganda."
+            ],
+            jadwal_resmi: "Dibuka 2 tahap per tahun di beasiswalpdp.kemenkeu.go.id",
+            tanggal_kurasi: "3 Desember 2026"
+          },
+          {
+            match_key: "beasiswapendidikanindonesiabpi",
+            kategori: "prestasi",
+            url: "https://beasiswa.kemdikbud.go.id/",
+            deskripsi: "Beasiswa Pendidikan Indonesia (BPI) hasil kolaborasi Kemendikdasmen & LPDP untuk mendukung studi S1, S2, maupun S3 di perguruan tinggi dalam dan luar negeri.",
+            syarat_lengkap: [
+              "Terbuka untuk jenjang S1, S2, dan S3 di perguruan tinggi terakreditasi (PTN/PTS) sesuai jalur yang dibuka.",
+              "IPK minimal 3,00 pada skala 4,00 dan tidak sedang menerima beasiswa serupa.",
+              "Menyusun esai rencana studi/riset dan komitmen kontribusi bagi pendidikan Indonesia."
+            ],
+            jadwal_resmi: "Pantau pembukaan pendaftaran di beasiswa.kemdikbud.go.id",
+            tanggal_kurasi: "3 Desember 2026"
+          },
+          {
+            match_key: "beasiswakomdigis2dalamnegeri",
+            kategori: "prestasi",
+            url: "https://beasiswa.komdigi.go.id/",
+            deskripsi: "Program beasiswa Kementerian Komunikasi dan Digital RI untuk jenjang Magister (S2) Dalam Negeri bidang TIK, transformasi digital, dan kebijakan publik.",
+            syarat_lengkap: [
+              "Khusus jenjang Magister (S2) di PTN/PTS mitra dalam negeri (semester 1–4).",
+              "IPK minimal 3,00 pada skala 4,00 dan usia maksimal 35 tahun.",
+              "Menyertakan esai rencana inovasi/kontribusi transformasi digital serta tidak menerima beasiswa lain."
+            ],
+            jadwal_resmi: "Dibuka tahunan di beasiswa.komdigi.go.id",
+            tanggal_kurasi: "3 Desember 2026"
           }
         ];
 
@@ -3938,7 +3949,7 @@
       const selVal = document.getElementById('profilProdi').value;
       const prodi = selVal === '__custom__' ? document.getElementById('profilProdiCustom').value.trim() : selVal;
       if (!prodi) {
-        showAkunFormMsg('profilFormMsg', 'Program studi wajib dipilih atau diisi.', false);
+        showAkunFormMsg('profilFormMsg', 'Jenjang pendidikan wajib dipilih.', false);
         return;
       }
 

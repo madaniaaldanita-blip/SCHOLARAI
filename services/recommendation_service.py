@@ -22,7 +22,7 @@ def _is_d4_prodi(prodi_mhs: str) -> bool:
 
 
 def _check_layak_prodi(prodi_mhs: str, prodi_diizinkan: str) -> bool:
-    """Evaluasi kecocokan program studi termasuk aturan jenjang (D3 vs D4 vs S1 Non-Vokasi)."""
+    """Evaluasi kecocokan program studi termasuk aturan jenjang (D3, D4, S1, S2, S3)."""
     prodi_lower = (prodi_mhs or "").strip().lower()
     prodi_list_lower = [p.strip().lower() for p in (prodi_diizinkan or "").split(",") if p.strip()]
     if prodi_lower in prodi_list_lower:
@@ -30,18 +30,30 @@ def _check_layak_prodi(prodi_mhs: str, prodi_diizinkan: str) -> bool:
 
     is_d3 = _is_d3_prodi(prodi_mhs)
     is_d4 = _is_d4_prodi(prodi_mhs)
-    is_pasca = bool(re.search(r"\b(s2|s-2|s3|s-3|magister|doktor)\b", prodi_lower))
+    is_s2 = bool(re.search(r"\b(s2|s-2|magister)\b", prodi_lower))
+    is_s3 = bool(re.search(r"\b(s3|s-3|doktor)\b", prodi_lower))
+    is_pasca = is_s2 or is_s3
     is_s1 = (not is_d3 and not is_d4 and not is_pasca) and bool(
         re.search(r"\b(s1|s-1|sarjana)\b", prodi_lower)
     )
 
     for allowed in prodi_list_lower:
         if any(tok in allowed for tok in ("semua program studi", "semua jurusan", "semua prodi", "all")):
-            if "non-vokasi" in allowed or ("s1" in allowed and "d4" not in allowed and "d3" not in allowed):
-                if is_s1:
-                    return True
-            elif "d3" not in allowed and ("d4" in allowed or "s1" in allowed):
-                if not is_d3 and not is_pasca:
+            has_d3 = "d3" in allowed
+            has_d4 = "d4" in allowed
+            has_s1 = "s1" in allowed
+            has_s2 = "s2" in allowed
+            has_s3 = "s3" in allowed
+            if any((has_d3, has_d4, has_s1, has_s2, has_s3)):
+                if "non-vokasi" in allowed and (is_d3 or is_d4):
+                    continue
+                if (
+                    (is_d3 and has_d3)
+                    or (is_d4 and has_d4)
+                    or (is_s1 and has_s1)
+                    or (is_s2 and has_s2)
+                    or (is_s3 and has_s3)
+                ):
                     return True
             elif not is_pasca:
                 return True
