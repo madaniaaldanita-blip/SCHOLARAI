@@ -367,3 +367,20 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - Pemanggilan `main.sync_default_beasiswa_non_destructive(legacy_db)` otomatis menambahkan 6 program baru (`BRILiaN Scholarship Program (BSP)`, `Pertamina Sobat Bumi`, `BSI Scholarship`, `Bakti BCA`, `CIMB Niaga`, `DataPrint`), memperbarui `Beasiswa Djarum Plus` ke `wajib_esai = False`, dan menandai `Beasiswa Tanoto Foundation` `untuk_mahasiswa_aktif = False`.
   - Suite lengkap (`python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`): **10/10 PASS** (`Ran 10 tests in 33.936s — OK`); `py_compile`: **PASS**.
 - **Status**: **PASS**.
+
+---
+
+## 19. Uji Dual-Mode AI Evaluator: Cloud API (Groq & Gemini) + Fallback Ollama Lokal (4 Desember 2026)
+
+- **Target**: Memvalidasi fungsi `evaluasi_esai_ollama` di `llm_evaluator.py` agar mendukung konfigurasi Cloud LLM (Groq & Gemini via `.env`) saat di-*hosting* maupun Ollama lokal saat offline, lengkap dengan *graceful fallback*.
+- **Skenario Pengujian (`test_llm_evaluator_supports_groq_gemini_and_ollama_fallback`, HTTP di-mock)**:
+  1. Draf esai kosong -> langsung mengembalikan pesan ajakan tanpa memanggil jaringan.
+  2. `LLM_API_KEY` kosong -> memanggil endpoint lokal Ollama `localhost:11434/api/generate`.
+  3. `LLM_PROVIDER=groq` + `LLM_API_KEY` -> mengirim header `Authorization: Bearer ...` ke `api.groq.com/openai/v1/chat/completions` dan mem-parsing respon.
+  4. `LLM_API_KEY` diawali `AIza...` (auto-deteksi Gemini) -> mengirim header `x-goog-api-key` ke endpoint `generativelanguage.googleapis.com` dan mem-parsing kandidat teks.
+  5. Simulasi error jaringan -> mengembalikan pesan fallback aman tanpa exception.
+- **Hasil Pengujian Pasca-Edit Akhir**:
+  - Uji live `llm_evaluator.evaluasi_esai_ollama(...)` terhadap **Groq API (`openai/gpt-oss-20b`)**: **PASS** — model `llama-3.1-8b-instant` sebelumnya tidak tersedia (`404 model_not_found`), sehingga default model Groq diperbarui ke `openai/gpt-oss-20b` dan langsung menghasilkan ulasan esai Bahasa Indonesia yang baik dalam < 2 detik.
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **11/11 PASS** (`Ran 11 tests in 3.333s — OK`).
+  - `python -m py_compile llm_evaluator.py tests/test_akun_saya.py`: **PASS** (exit code `0`).
+- **Status**: **PASS**.

@@ -187,3 +187,13 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
 - **Masalah**: Pada perangkat lain yang sebelumnya sudah memiliki 6 atau 7 data beasiswa lama, `seed_database()` berhenti di pemeriksaan `count() == 0` sehingga batch 6 beasiswa BUMN & Swasta baru serta kriteria terbarunya tidak otomatis masuk setelah `git pull`.
 - **Perbaikan**: Menambahkan `sync_default_beasiswa_non_destructive(db)` di `main.py` untuk otomatis menyisipkan batch 6 beasiswa baru jika belum ada dan menyelaraskan kriteria resmi bawaan (serta menonaktifkan `untuk_mahasiswa_aktif` pada Tanoto Foundation bila masih tersisa dari versi lama) tanpa `DROP TABLE` maupun menghapus data lain.
 - **Pengujian**: `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` -> **10/10 PASS** (`OK`), `py_compile` exit code `0`.
+
+---
+
+## [2026-12-04] Dukungan Dual-Mode API LLM Cloud (Groq & Gemini) + Fallback Ollama Lokal
+- **File diubah**: `llm_evaluator.py`, `.env.example`, `tests/test_akun_saya.py`.
+- **Perubahan**:
+  - Menambahkan pembacaan konfigurasi `.env` (`LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_API_URL`) di `llm_evaluator.py` agar aplikasi siap dipakai saat *hosting* dengan **Groq** (`openai/gpt-oss-20b`) atau **Google Gemini** (`gemini-2.5-flash` via header `x-goog-api-key`), serta otomatis kembali menggunakan **Ollama lokal (`qwen2.5`)** bila `LLM_API_KEY` dikosongkan.
+  - Menjaga *graceful fallback* sehingga perhitungan skor rekomendasi tidak pernah terganggu apabila API/Ollama sedang offline atau melebihi batas kuota.
+  - Menambahkan unit test `test_llm_evaluator_supports_groq_gemini_and_ollama_fallback` dengan *mock* HTTP terisolasi.
+- **Pengujian**: `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` -> **11/11 PASS** (`Ran 11 tests in 3.333s — OK`), uji panggilan langsung ke Groq API (`openai/gpt-oss-20b`) berhasil menghasilkan ulasan esai Bahasa Indonesia, dan `py_compile` exit code `0`.

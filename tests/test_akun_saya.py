@@ -422,14 +422,56 @@ class AkunSayaAndSessionTests(unittest.TestCase):
 
             main.sync_default_beasiswa_non_destructive(legacy_db)
             rows = {r.nama: r for r in legacy_db.query(Beasiswa).all()}
-            self.assertEqual(len(rows), 13)
+            self.assertEqual(len(rows), len(main.DATA_BEASISWA_DEFAULT) + 1)
             self.assertIn("BRILiaN Scholarship Program (BSP)", rows)
+            self.assertIn("Beasiswa LPDP (Reguler S2/S3)", rows)
             self.assertTrue(rows["BRILiaN Scholarship Program (BSP)"].wajib_ikatan_dinas)
             self.assertFalse(rows["Beasiswa Djarum Plus"].wajib_esai)
             self.assertFalse(rows["Beasiswa Tanoto Foundation"].untuk_mahasiswa_aktif)
         finally:
             legacy_db.close()
             legacy_engine.dispose()
+
+    def test_llm_evaluator_supports_groq_gemini_and_ollama_fallback(self):
+        from unittest.mock import patch, MagicMock
+        import llm_evaluator
+
+        self.assertIn("masih kosong", llm_evaluator.evaluasi_esai_ollama("   ", "GenBI"))
+
+        # 1) Tanpa LLM_API_KEY -> panggil Ollama lokal
+        mock_ollama = MagicMock(status_code=200)
+        mock_ollama.json.return_value = {"response": "Ulasan Ollama lokal."}
+        with patch.dict(os.environ, {"LLM_API_KEY": "", "LLM_PROVIDER": "", "LLM_MODEL": "", "LLM_API_URL": ""}, clear=False):
+            with patch.object(llm_evaluator.requests, "post", return_value=mock_ollama) as post_mock:
+                out = llm_evaluator.evaluasi_esai_ollama("Esai motivasi sosial.", "GenBI")
+                self.assertEqual(out, "Ulasan Ollama lokal.")
+                self.assertIn("11434/api/generate", post_mock.call_args.args[0])
+
+        # 2) Groq API via .env
+        mock_groq = MagicMock(status_code=200)
+        mock_groq.json.return_value = {"choices": [{"message": {"content": "Ulasan Groq cloud."}}]}
+        with patch.dict(os.environ, {"LLM_PROVIDER": "groq", "LLM_API_KEY": "gsk_dummy_test", "LLM_MODEL": ""}, clear=False):
+            with patch.object(llm_evaluator.requests, "post", return_value=mock_groq) as post_mock:
+                out = llm_evaluator.evaluasi_esai_ollama("Esai inovasi digital.", "BRILiaN")
+                self.assertEqual(out, "Ulasan Groq cloud.")
+                self.assertEqual(post_mock.call_args.args[0], llm_evaluator.DEFAULT_GROQ_URL)
+                self.assertEqual(post_mock.call_args.kwargs["headers"]["Authorization"], "Bearer gsk_dummy_test")
+
+        # 3) Gemini auto-detect (AIza...) atau LLM_PROVIDER=gemini
+        mock_gemini = MagicMock(status_code=200)
+        mock_gemini.json.return_value = {"candidates": [{"content": {"parts": [{"text": "Ulasan Gemini cloud."}]}}]}
+        with patch.dict(os.environ, {"LLM_PROVIDER": "", "LLM_API_KEY": "AIzaDummyKeyForUnitTest", "LLM_MODEL": ""}, clear=False):
+            with patch.object(llm_evaluator.requests, "post", return_value=mock_gemini) as post_mock:
+                out = llm_evaluator.evaluasi_esai_ollama("Esai prestasi nasional.", "Beasiswa Unggulan")
+                self.assertEqual(out, "Ulasan Gemini cloud.")
+                self.assertIn("generativelanguage.googleapis.com", post_mock.call_args.args[0])
+                self.assertEqual(post_mock.call_args.kwargs["headers"]["x-goog-api-key"], "AIzaDummyKeyForUnitTest")
+
+        # 4) Kegagalan koneksi tetap fallback aman tanpa melempar exception
+        with patch.dict(os.environ, {"LLM_PROVIDER": "groq", "LLM_API_KEY": "gsk_dummy_test"}, clear=False):
+            with patch.object(llm_evaluator.requests, "post", side_effect=RuntimeError("network down")):
+                out = llm_evaluator.evaluasi_esai_ollama("Esai uji fallback.", "KSE")
+                self.assertIn("tidak tersedia", out.lower())
 
 
 if __name__ == "__main__":
