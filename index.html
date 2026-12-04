@@ -216,8 +216,6 @@
                 <option value="D3">D3 (Diploma 3)</option>
                 <option value="D4">D4 (Sarjana Terapan)</option>
                 <option value="S1">S1 (Sarjana)</option>
-                <option value="S2">S2 (Magister)</option>
-                <option value="S3">S3 (Doktor)</option>
               </select>
               <input type="text" id="mhs_prodi_custom" class="hidden">
             </div>
@@ -238,12 +236,12 @@
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Semester</label>
-                <input type="number" id="mhs_smt" min="1" max="10" placeholder="4" value="" required
+                <input type="number" id="mhs_smt" min="1" max="8" placeholder="4" value="" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
               </div>
               <div>
                 <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Usia (Thn)</label>
-                <input type="number" id="mhs_usia" min="15" max="55" placeholder="20" value="" required
+                <input type="number" id="mhs_usia" min="15" max="45" placeholder="20" value="" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#002D62] focus:ring-2 focus:ring-[#002D62]/20 outline-none transition">
               </div>
             </div>
@@ -549,12 +547,10 @@
           <div>
             <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Jenjang Pendidikan</label>
             <select id="filterJenjang" onchange="applyAllFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-800 focus:ring-2 focus:ring-[#002D62] outline-none cursor-pointer">
-              <option value="all">D3 / D4 / S1 / S2 / S3 (Semua Jenjang)</option>
+              <option value="all">D3 / D4 / S1 (Semua Jenjang)</option>
               <option value="D3">Diploma 3 (D3)</option>
               <option value="D4">Sarjana Terapan (D4)</option>
               <option value="S1">Sarjana (S1)</option>
-              <option value="S2">Magister (S2)</option>
-              <option value="S3">Doktor (S3)</option>
             </select>
           </div>
 
@@ -3648,15 +3644,15 @@
             match_key: "beasiswaunggulan",
             kategori: "prestasi",
             url: "https://beasiswaunggulan.kemendikdasmen.go.id/faq/",
-            deskripsi: "Beasiswa Kemendikdasmen bagi mahasiswa D4/S1 maupun S2/S3 berprestasi, mencakup jalur on-going (maks. semester 3) dengan syarat sertifikat UKBI dan rencana studi.",
+            deskripsi: "Beasiswa Kemendikdasmen bagi mahasiswa S1/D4 berprestasi, termasuk jalur on-going (maks. semester 3) dengan IPK minimum 2,75, sertifikat UKBI, esai, dan rencana studi.",
             syarat_lengkap: [
-              "Mahasiswa D4/S1 (IPK min. 2,75, usia maks. 22 thn) atau S2/S3 (IPK min. 3,00, usia maks. 33 thn S2 / 47 thn S3), maksimal semester 3 pada jalur on-going.",
+              "Mahasiswa D4/S1 semua program studi terakreditasi, termasuk jalur on-going (maksimal semester 3) dengan IPK minimum 2,75 dan batas usia 22 tahun.",
               "Wajib melampirkan sertifikat UKBI (Uji Kemahiran Berbahasa Indonesia) minimal predikat Madya untuk tujuan dalam negeri.",
               "Menyertakan esai, rencana studi, surat rekomendasi, serta sertifikat prestasi tingkat nasional/internasional.",
               "Pembiayaan dapat mencakup biaya pendidikan, buku, penelitian, biaya hidup, dan dokumen perjalanan."
             ],
             jadwal_resmi: "Periksa periode pendaftaran di halaman resmi",
-            tanggal_kurasi: "4 Desember 2026"
+            tanggal_kurasi: "5 Desember 2026"
           },
           {
             match_key: "brilianscholarshipprogrambsp",
@@ -3740,46 +3736,6 @@
             ],
             jadwal_resmi: "Dibuka berkala per periode di beasiswadataprint.com",
             tanggal_kurasi: "28 November 2026"
-          },
-          {
-            match_key: "beasiswalpdpregulers2s3",
-            kategori: "prestasi",
-            url: "https://lpdp.kemenkeu.go.id/",
-            deskripsi: "Beasiswa pemerintah RI (LPDP Kementerian Keuangan) untuk calon mahasiswa baru jenjang Magister (S2) dan Doktor (S3) di perguruan tinggi terakreditasi dalam maupun luar negeri.",
-            syarat_lengkap: [
-              "Ditujukan bagi calon mahasiswa baru (WNI lulusan D4/S1 untuk S2, atau S2 untuk S3). Mahasiswa on-going wajib mendaftar ke prodi/kampus berbeda dan mengundurkan diri dari studi lama jika lolos.",
-              "S2: IPK minimal 3,00 & usia maksimal 35 tahun; S3: IPK minimal 3,25 & usia maksimal 40 tahun.",
-              "Wajib melampirkan sertifikat bahasa (TOEFL/IELTS), esai kontribusi/rencana studi, serta surat rekomendasi.",
-              "Tidak sedang menerima beasiswa lain yang menimbulkan pendanaan ganda."
-            ],
-            jadwal_resmi: "Dibuka 2 tahap per tahun di lpdp.kemenkeu.go.id",
-            tanggal_kurasi: "4 Desember 2026"
-          },
-          {
-            match_key: "beasiswapendidikanindonesiabpi",
-            kategori: "prestasi",
-            url: "https://beasiswa.kemdikbud.go.id/",
-            deskripsi: "Beasiswa Pendidikan Indonesia (BPI) Kemendikdasmen & LPDP untuk calon mahasiswa baru ber-LoA Unconditional jenjang S1, S2, dan S3 (serta jalur guru/dosen tertentu maks. semester 3).",
-            syarat_lengkap: [
-              "Umumnya untuk calon mahasiswa baru ber-LoA Unconditional (jalur guru/dosen on-going tertentu maksimal semester 2–3).",
-              "IPK minimal 3,00 (S1/S2) atau 3,25 (S3); batas usia S1 maks. 30 thn, S2 maks. 40 thn, dan S3 maks. 45–51 thn sesuai jalur.",
-              "Menyusun esai rencana studi/riset, komitmen kontribusi pendidikan Indonesia, serta tidak menerima beasiswa serupa."
-            ],
-            jadwal_resmi: "Pantau pembukaan pendaftaran di portal resmi BPI Kemendikdasmen",
-            tanggal_kurasi: "4 Desember 2026"
-          },
-          {
-            match_key: "beasiswakomdigis2dalamnegeri",
-            kategori: "prestasi",
-            url: "https://beasiswa.komdigi.go.id/",
-            deskripsi: "Program beasiswa Kementerian Komunikasi dan Digital RI untuk calon mahasiswa baru S2 Dalam Negeri khusus bidang TIK, Informatika, Keamanan Siber, Komunikasi & Kebijakan Publik Digital di PT mitra.",
-            syarat_lengkap: [
-              "Khusus bidang TIK, Informatika, Keamanan Siber (IPK min. 2,90), serta Komunikasi & Kebijakan Publik Digital (IPK min. 3,00) di PT mitra.",
-              "Fokus untuk calon mahasiswa baru S2 reguler dengan wajib pengalaman kerja minimal 2 tahun dan surat izin pimpinan.",
-              "Batas usia maksimal 33–35 tahun (umum/swasta) atau 37 tahun / 42 tahun daerah 3T (PNS), serta bebas beasiswa lain."
-            ],
-            jadwal_resmi: "Dibuka tahunan di beasiswa.komdigi.go.id",
-            tanggal_kurasi: "4 Desember 2026"
           }
         ];
 

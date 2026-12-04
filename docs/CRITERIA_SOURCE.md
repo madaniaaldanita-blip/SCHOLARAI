@@ -1,10 +1,10 @@
 # Sumber dan Validasi Kriteria Beasiswa
 
-Diperbarui: 4 Desember 2026
+Diperbarui: 5 Desember 2026
 
 Dokumen ini mencatat asal setiap kriteria terstruktur (IPK, semester, prodi, batas penghasilan) dan status syarat esai (`wajib_esai`) yang dipakai mesin rekomendasi. Prinsip audit 23–28 Nov 2026: **angka dan syarat yang dihitung sistem harus tertera di sumber resmi penyelenggara. Bila situs resmi tidak menetapkan angka atau syarat esai, kriteria disimpan tanpa batas (`null`) / tanpa esai (`wajib_esai = false`) — bukan diganti angka proksi atau asumsi pihak ketiga.**
 
-## Kriteria Aktif (15 Program Master Resmi — D3/D4/S1/S2/S3)
+## Kriteria Aktif (12 Program Master Resmi — D3/D4/S1)
 
 | Beasiswa | Kategori | Kampus & Prodi | Semester | IPK min | Usia maks | Ekonomi | Bebas Beasiswa | Organisasi | Sertifikat | Ikatan Dinas | Wajib Esai |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,16 +13,13 @@ Dokumen ini mencatat asal setiap kriteria terstruktur (IPK, semester, prodi, bat
 | BCA Finance Peduli | Swasta | PTN/PTS, D4/S1 | 4–6 | 3.30 (PTN) / 3.50 (PTS) | - | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Tidak (`false`) |
 | Karya Salemba Empat (KSE) | Swasta/Yayasan | Khusus PTN mitra, D4/S1 | 2–8 | 3.00 | - | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Ya (Esai & Vlog) |
 | KIP Kuliah | Pemerintah | PTN/PTS, D3/D4/S1 (calon mhs) | 1 | - | - | Di bawah UMP + SKTM/DTSEN | Ya | Tidak | Tidak | Tidak | Tidak (`false`) |
-| Beasiswa Unggulan | Pemerintah | PTN/PTS, D4/S1/S2/S3 | 1–3 | 2.75 (D4/S1) / 3.00 (S2/S3) | 22 (S1) / 33 (S2) / 47 (S3) | Tidak dibatasi | Ya | Tidak | Ya (`true`) | Tidak | Ya (Esai, UKBI & Rencana Studi) |
+| Beasiswa Unggulan | Pemerintah | PTN/PTS, D4/S1 | 1–3 | 2.75 | 22 | Tidak dibatasi | Ya | Tidak | Ya (`true`) | Tidak | Ya (Esai, UKBI & Rencana Studi) |
 | BRILiaN Scholarship Program (BSP) | BUMN (Bank BRI) | PTN/PTS, D4/S1 | 5–7 | 3.25 | 22 | Tidak dibatasi | Ya | Tidak | Tidak | Ya (`true`) | Ya (Ide Inovasi) |
 | Beasiswa Pertamina Sobat Bumi | BUMN (Pertamina) | PTN/PTS mitra, D3/D4/S1 | 2–4 (D3) / 2–6 (D4/S1) | 3.00 | - | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Motivation Letter & Karya Tulis) |
 | Beasiswa BSI Scholarship (Inspirasi) | BUMN Syariah | Khusus PTN mitra, D4/S1 | 2–3 | 3.00 | - | SKTM (`wajib_sktm=true`) | Ya | Tidak | Tidak | Tidak | Tidak (`false`) |
 | Beasiswa Bakti BCA | Swasta (BCA) | Khusus PTN, S1 Non-Vokasi | 3 | 3.00 | 21 | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Esai Motivasi) |
 | Beasiswa CIMB Niaga (#KejarMimpi) | Swasta (CIMB Niaga) | PTN/PTS, D4/S1 | 5 | 3.25 | 22 | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Esai Motivasi) |
 | Beasiswa DataPrint | Swasta (CSR) | PTN/PTS, D3/D4/S1 | 1–8 | - | - | Tidak dibatasi | Ya | Ya | Tidak | Tidak | Ya (Esai/Video) |
-| Beasiswa LPDP (Reguler S2/S3) | Pemerintah (Kemenkeu) | PTN/PTS, S2/S3 (calon mhs baru) | 1–10 | 3.00 (S2) / 3.25 (S3) | 35 (S2) / 40 (S3) | Tidak dibatasi | Ya | Tidak | Tidak | Tidak | Ya (Esai & TOEFL/IELTS) |
-| Beasiswa Pendidikan Indonesia (BPI) | Pemerintah (Kemendikdasmen & LPDP) | PTN/PTS, S1/S2/S3 (ber-LoA / jalur guru-dosen) | 1–3 | 3.00 (S1/S2) / 3.25 (S3) | 30 (S1) / 40 (S2) / 51 (S3) | Tidak dibatasi | Ya | Tidak | Tidak | Tidak | Ya (Esai & Rencana Studi) |
-| Beasiswa Komdigi (S2 Dalam Negeri) | Pemerintah (Komdigi) | PTN/PTS mitra, Bidang TIK/Siber/Komunikasi (S2) | 1–4 | 2.90 (TIK/Siber) / 3.00 (Komunikasi) | 35 (Umum) / 37 (PNS) / 42 (3T) | Tidak dibatasi | Ya | Tidak | Tidak | Tidak | Ya (Esai & Pengalaman Kerja 2 Thn) |
 
 Catatan: sistem mengevaluasi seluruh kriteria terstruktur di atas secara dinamis sesuai syarat resmi tiap program. Syarat spesifik kampus mitra (mis. daftar perguruan tinggi mitra Djarum/BI/KSE, SKS minimal, dan UKBI) tetap dijelaskan pada ringkasan syarat resmi.
 
