@@ -129,7 +129,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 3,
         "max_usia": 22,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Semua Program Studi (D4/S1)",
+        "prodi_diizinkan": "Semua Program Studi (D4/S1/S2/S3)",
         "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
         "wajib_bebas_beasiswa": True,
@@ -294,8 +294,8 @@ DATA_BEASISWA_DEFAULT = [
         "min_ipk": 3.00,
         "min_ipk_pts": None,
         "min_semester": 1,
-        "max_semester": 8,
-        "max_usia": 35,
+        "max_semester": 3,
+        "max_usia": 40,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (S1/S2/S3)",
         "jenis_pt_diizinkan": "PTN/PTS",
@@ -312,13 +312,13 @@ DATA_BEASISWA_DEFAULT = [
     {
         "nama": "Beasiswa Komdigi (S2 Dalam Negeri)",
         "penyelenggara": "Kementerian Komunikasi dan Digital RI",
-        "min_ipk": 3.00,
+        "min_ipk": 2.90,
         "min_ipk_pts": None,
         "min_semester": 1,
         "max_semester": 4,
         "max_usia": 35,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Semua Program Studi (S2)",
+        "prodi_diizinkan": "Bidang TIK / Informatika / Keamanan Siber / Komunikasi & Kebijakan Publik Digital (S2)",
         "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
         "wajib_bebas_beasiswa": True,
@@ -437,7 +437,7 @@ def sync_default_beasiswa_non_destructive(db: Session) -> None:
             db.add(Beasiswa(**b))
         db.commit()
         print(f"[SCHOLARAI] Data master {len(DATA_BEASISWA_DEFAULT)} beasiswa riil berhasil dimuat.")
-    elif existing_names.isdisjoint(batch_bumn_swasta) or existing_names.isdisjoint(batch_pascasarjana):
+    else:
         defaults_map = {b["nama"]: b for b in DATA_BEASISWA_DEFAULT}
         sync_fields = (
             "min_ipk", "min_ipk_pts", "min_semester", "max_semester", "max_usia",

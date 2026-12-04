@@ -38,7 +38,7 @@ def _check_layak_prodi(prodi_mhs: str, prodi_diizinkan: str) -> bool:
     )
 
     for allowed in prodi_list_lower:
-        if any(tok in allowed for tok in ("semua program studi", "semua jurusan", "semua prodi", "all")):
+        if any(tok in allowed for tok in ("semua program studi", "semua jurusan", "semua prodi", "all", "bidang")):
             has_d3 = "d3" in allowed
             has_d4 = "d4" in allowed
             has_s1 = "s1" in allowed
@@ -91,7 +91,14 @@ def proses_rekomendasi_hybrid(
     beasiswa_list = db.query(Beasiswa).filter(Beasiswa.untuk_mahasiswa_aktif.is_(True)).all()
     hasil_rekomendasi = []
     jenis_pt_clean = (jenis_pt or "PTN").strip().upper()
+    prodi_lower_mhs = (prodi or "").strip().lower()
     is_d3 = _is_d3_prodi(prodi)
+    is_d4 = _is_d4_prodi(prodi)
+    is_s2 = bool(re.search(r"\b(s2|s-2|magister)\b", prodi_lower_mhs))
+    is_s3 = bool(re.search(r"\b(s3|s-3|doktor)\b", prodi_lower_mhs))
+    is_s1 = (not is_d3 and not is_d4 and not is_s2 and not is_s3) and bool(
+        re.search(r"\b(s1|s-1|sarjana)\b", prodi_lower_mhs)
+    )
 
     for bsw in beasiswa_list:
         keywords_list = [k.strip() for k in (bsw.keywords_esai or "").split(",") if k.strip()]
@@ -107,11 +114,19 @@ def proses_rekomendasi_hybrid(
                 "profil_anda": profil_txt,
             })
 
+        nama_lower = bsw.nama.lower()
         min_ipk_pts = getattr(bsw, "min_ipk_pts", None)
         ipk_threshold = float(min_ipk_pts) if (jenis_pt_clean == "PTS" and min_ipk_pts is not None) else float(bsw.min_ipk)
+        ipk_note = ""
+        if ("lpdp" in nama_lower or "pendidikan indonesia" in nama_lower or "(bpi)" in nama_lower) and is_s3:
+            ipk_threshold = max(ipk_threshold, 3.25)
+            ipk_note = " (khusus S3)"
+        elif "unggulan" in nama_lower and (is_s2 or is_s3):
+            ipk_threshold = max(ipk_threshold, 3.00)
+            ipk_note = " (khusus S2/S3)"
         layak_ipk = ipk >= ipk_threshold
         ipk_syarat_txt = f">= {ipk_threshold:.2f} ({jenis_pt_clean})" if min_ipk_pts is not None else (
-            "Tanpa batas IPK kaku" if ipk_threshold <= 0 else f">= {ipk_threshold:.2f}"
+            "Tanpa batas IPK kaku" if ipk_threshold <= 0 else f">= {ipk_threshold:.2f}{ipk_note}"
         )
         _add_check("IPK Minimum", layak_ipk, ipk_syarat_txt, f"{ipk:.2f}")
 
@@ -134,12 +149,36 @@ def proses_rekomendasi_hybrid(
         else:
             pt_ok = None
 
-        # Batas usia maksimum (GenBI 22 D3 / 23 D4-S1; Unggulan 22; BRILiaN 22; CIMB 22; Bakti BCA 21)
+        # Batas usia maksimum dinamis per jenjang (GenBI D3 22/23; LPDP S2 35/S3 40; BPI S1 30/S2 40/S3 51; Unggulan S1 22/S2 33/S3 47)
         raw_max_usia = getattr(bsw, "max_usia", None)
         if raw_max_usia is not None and usia is not None:
-            effective_max_usia = min(int(raw_max_usia), 22) if (is_d3 and "genbi" in bsw.nama.lower()) else int(raw_max_usia)
+            effective_max_usia = int(raw_max_usia)
+            usia_note = ""
+            if is_d3 and "genbi" in nama_lower:
+                effective_max_usia = min(effective_max_usia, 22)
+                usia_note = " (khusus D3)"
+            elif "lpdp" in nama_lower and is_s3:
+                effective_max_usia = 40
+                usia_note = " (khusus S3)"
+            elif "pendidikan indonesia" in nama_lower or "(bpi)" in nama_lower:
+                if is_s1:
+                    effective_max_usia = 30
+                    usia_note = " (khusus S1)"
+                elif is_s2:
+                    effective_max_usia = 40
+                    usia_note = " (khusus S2)"
+                elif is_s3:
+                    effective_max_usia = 51
+                    usia_note = " (khusus S3)"
+            elif "unggulan" in nama_lower:
+                if is_s2:
+                    effective_max_usia = 33
+                    usia_note = " (khusus S2)"
+                elif is_s3:
+                    effective_max_usia = 47
+                    usia_note = " (khusus S3)"
             usia_ok = usia <= effective_max_usia
-            usia_syarat = f"<= {effective_max_usia} tahun" + (" (khusus D3)" if (is_d3 and "genbi" in bsw.nama.lower()) else "")
+            usia_syarat = f"<= {effective_max_usia} tahun{usia_note}"
             _add_check("Batas Usia", usia_ok, usia_syarat, f"{usia} tahun")
         else:
             effective_max_usia = int(raw_max_usia) if raw_max_usia is not None else None
