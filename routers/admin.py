@@ -29,6 +29,7 @@ class BeasiswaSchema(BaseModel):
     wajib_organisasi: bool = False
     wajib_sertifikat_prestasi: bool = False
     wajib_ikatan_dinas: bool = False
+    wajib_proposal_penelitian: bool = False
     keywords_esai: Optional[str] = ""
     nominal_bantuan: str
     periode: str

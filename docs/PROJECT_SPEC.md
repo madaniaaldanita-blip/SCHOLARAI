@@ -18,7 +18,7 @@ Sistem dilengkapi dengan sistem manajemen peran terpadu (Role-Based Access Contr
 ## 3. Spesifikasi Kriteria & Algoritma
 
 ### 3.1 Kriteria Terstruktur (Adaptif sesuai Syarat Resmi)
-Dievaluasi secara dinamis berdasarkan kriteria yang berlaku pada tiap beasiswa (IPK minimum termasuk perbedaan PTN/PTS & jenjang S2/S3, rentang semester aktif, jenjang pendidikan `D3/D4/S1/S2/S3`, jenis PT `PTN/PTS`, batas usia maksimum per jenjang, bebas beasiswa lain, SKTM/prasejahtera, keaktifan organisasi, sertifikat prestasi, dan kesediaan ikatan dinas).
+Dievaluasi secara dinamis berdasarkan kriteria yang berlaku pada tiap beasiswa (IPK minimum termasuk perbedaan PTN/PTS, rentang semester aktif, jenjang pendidikan `D3/D4/S1/S2/S3`, jenis PT `PTN/PTS`, batas usia maksimum, bebas beasiswa lain, SKTM/prasejahtera, keaktifan organisasi, sertifikat prestasi, kesediaan ikatan dinas, dan kepemilikan proposal penelitian).
 
 $$\text{Match Rate Terstruktur} = \left(\frac{\text{Jumlah Syarat Terpenuhi}}{\text{Total Syarat Berlaku}}\right) \times 100\%$$
 

@@ -36,27 +36,6 @@ DATA_BEASISWA_DEFAULT = [
         "periode": "1 Tahun"
     },
     {
-        "nama": "Beasiswa Bank Indonesia (GenBI)",
-        "penyelenggara": "Bank Indonesia",
-        "min_ipk": 3.00,
-        "min_ipk_pts": None,
-        "min_semester": 3,
-        "max_semester": 8,
-        "max_usia": 23,
-        "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
-        "jenis_pt_diizinkan": "PTN/PTS",
-        "wajib_esai": True,
-        "wajib_bebas_beasiswa": True,
-        "wajib_sktm": True,
-        "wajib_organisasi": False,
-        "wajib_sertifikat_prestasi": False,
-        "wajib_ikatan_dinas": False,
-        "keywords_esai": "komunitas, sosial, ekonomi, kebangsaan, kontribusi, masyarakat, prestasi",
-        "nominal_bantuan": "Rp 1.000.000,-/bulan",
-        "periode": "Maksimal 4 semester"
-    },
-    {
         "nama": "Beasiswa BCA Finance",
         "penyelenggara": "BCA Finance",
         "min_ipk": 3.30,
@@ -97,49 +76,6 @@ DATA_BEASISWA_DEFAULT = [
         "keywords_esai": "ekonomi, prasejahtera, keluarga, prestasi, motivasi, bantuan",
         "nominal_bantuan": "Rp 750.000,-/bulan",
         "periode": "1 Tahun (dapat diperpanjang)"
-    },
-    {
-        "nama": "KIP Kuliah (KIPK)",
-        "penyelenggara": "Puslapdik Kemdiktisaintek",
-        "min_ipk": 0.00,
-        "min_ipk_pts": None,
-        "min_semester": 1,
-        "max_semester": 1,
-        "max_usia": None,
-        "max_penghasilan_ortu": 2327386,
-        "prodi_diizinkan": "Semua Program Studi (D3/D4/S1)",
-        "jenis_pt_diizinkan": "PTN/PTS",
-        "wajib_esai": False,
-        "untuk_mahasiswa_aktif": False,
-        "wajib_bebas_beasiswa": True,
-        "wajib_sktm": True,
-        "wajib_organisasi": False,
-        "wajib_sertifikat_prestasi": False,
-        "wajib_ikatan_dinas": False,
-        "keywords_esai": "",
-        "nominal_bantuan": "Biaya pendidikan + biaya hidup Rp 800.000-1.400.000/bln",
-        "periode": "Selama masa studi (maks. 8 semester)"
-    },
-    {
-        "nama": "Beasiswa Unggulan",
-        "penyelenggara": "Kemendikdasmen",
-        "min_ipk": 2.75,
-        "min_ipk_pts": None,
-        "min_semester": 1,
-        "max_semester": 3,
-        "max_usia": 22,
-        "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Semua Program Studi (D4/S1/S2/S3)",
-        "jenis_pt_diizinkan": "PTN/PTS",
-        "wajib_esai": True,
-        "wajib_bebas_beasiswa": True,
-        "wajib_sktm": False,
-        "wajib_organisasi": False,
-        "wajib_sertifikat_prestasi": True,
-        "wajib_ikatan_dinas": False,
-        "keywords_esai": "prestasi nasional, prestasi internasional, akademik, intelektual, rekomendasi, unggul",
-        "nominal_bantuan": "Biaya pendidikan + biaya hidup + biaya buku",
-        "periode": "Maksimal 8 semester"
     },
     {
         "nama": "BRILiaN Scholarship Program (BSP)",
@@ -268,13 +204,13 @@ DATA_BEASISWA_DEFAULT = [
         "periode": "Per Periode"
     },
     {
-        "nama": "Beasiswa LPDP (Reguler S2/S3)",
-        "penyelenggara": "LPDP Kementerian Keuangan RI",
+        "nama": "Beasiswa Yayasan Dana Darma Pancasila (DDP)",
+        "penyelenggara": "Yayasan Dana Darma Pancasila (Swasta)",
         "min_ipk": 3.00,
         "min_ipk_pts": None,
         "min_semester": 1,
         "max_semester": 10,
-        "max_usia": 35,
+        "max_usia": None,
         "max_penghasilan_ortu": None,
         "prodi_diizinkan": "Semua Program Studi (S2/S3)",
         "jenis_pt_diizinkan": "PTN/PTS",
@@ -284,20 +220,21 @@ DATA_BEASISWA_DEFAULT = [
         "wajib_organisasi": False,
         "wajib_sertifikat_prestasi": False,
         "wajib_ikatan_dinas": False,
-        "keywords_esai": "kontribusi, indonesia, riset, kepemimpinan, inovasi, masyarakat, pembangunan, rencana",
-        "nominal_bantuan": "Biaya pendidikan penuh + biaya hidup bulanan + tunjangan riset",
-        "periode": "S2 maks. 24 bulan / S3 maks. 48 bulan"
+        "wajib_proposal_penelitian": True,
+        "keywords_esai": "pancasila, tata nilai, tata kelola, tata sejahtera, tesis, disertasi, penelitian, proposal",
+        "nominal_bantuan": "Rp 10.000.000 (S2) / Rp 17.500.000 (S3)",
+        "periode": "Tesis S2 (1 thn) / Disertasi S3 (2-3 thn)"
     },
     {
-        "nama": "Beasiswa Pendidikan Indonesia (BPI)",
-        "penyelenggara": "Kemendikdasmen & LPDP",
-        "min_ipk": 3.00,
+        "nama": "Dexa Award Science Scholarship (DASS)",
+        "penyelenggara": "Dexa Group (Swasta)",
+        "min_ipk": 0.00,
         "min_ipk_pts": None,
         "min_semester": 1,
-        "max_semester": 3,
-        "max_usia": 40,
+        "max_semester": 8,
+        "max_usia": None,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Semua Program Studi (S1/S2/S3)",
+        "prodi_diizinkan": "Semua Program Studi (S1/S2)",
         "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
         "wajib_bebas_beasiswa": True,
@@ -305,30 +242,32 @@ DATA_BEASISWA_DEFAULT = [
         "wajib_organisasi": False,
         "wajib_sertifikat_prestasi": False,
         "wajib_ikatan_dinas": False,
-        "keywords_esai": "pendidikan, riset, kontribusi, dosen, inovasi, akademik, indonesia, pengabdian",
-        "nominal_bantuan": "Dana pendidikan penuh + biaya hidup + tunjangan buku & riset",
-        "periode": "Sesuai jenjang (S1/S2/S3)"
+        "wajib_proposal_penelitian": True,
+        "keywords_esai": "kesehatan manusia, obat, farmasi, sintetik, biologis, herbal, formulasi, diagnostik, riset, proposal",
+        "nominal_bantuan": "Beasiswa penuh S2 + biaya riset tesis",
+        "periode": "Hingga lulus S2 (maks. 2 tahun)"
     },
     {
-        "nama": "Beasiswa Komdigi (S2 Dalam Negeri)",
-        "penyelenggara": "Kementerian Komunikasi dan Digital RI",
-        "min_ipk": 2.90,
+        "nama": "CIMB ASEAN Scholarship",
+        "penyelenggara": "CIMB Group (Swasta)",
+        "min_ipk": 3.25,
         "min_ipk_pts": None,
         "min_semester": 1,
-        "max_semester": 4,
-        "max_usia": 35,
+        "max_semester": 6,
+        "max_usia": 25,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Bidang TIK / Informatika / Keamanan Siber / Komunikasi & Kebijakan Publik Digital (S2)",
+        "prodi_diizinkan": "Semua Program Studi (S1/S2)",
         "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
         "wajib_bebas_beasiswa": True,
         "wajib_sktm": False,
-        "wajib_organisasi": False,
+        "wajib_organisasi": True,
         "wajib_sertifikat_prestasi": False,
-        "wajib_ikatan_dinas": False,
-        "keywords_esai": "digital, teknologi, informasi, kebijakan, inovasi, transformasi, indonesia",
-        "nominal_bantuan": "Biaya pendidikan penuh (UKT/SPP) + biaya operasional",
-        "periode": "Maksimal 2 tahun (4 semester)"
+        "wajib_ikatan_dinas": True,
+        "wajib_proposal_penelitian": False,
+        "keywords_esai": "perbankan, keuangan, kepemimpinan, asean, karier, organisasi, inovasi, digital",
+        "nominal_bantuan": "Beasiswa penuh (kuliah, biaya hidup, laptop & tiket)",
+        "periode": "Hingga lulus (sisa studi min. 1 tahun)"
     }
 ]
 
@@ -399,6 +338,9 @@ def ensure_schema_migrations():
                 if "wajib_ikatan_dinas" not in cols:
                     conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_ikatan_dinas BOOLEAN NOT NULL DEFAULT 0"))
                     conn.execute(text("UPDATE beasiswa SET wajib_ikatan_dinas = 1 WHERE LOWER(nama) LIKE '%brilian%'"))
+                if "wajib_proposal_penelitian" not in cols:
+                    conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_proposal_penelitian BOOLEAN NOT NULL DEFAULT 0"))
+                    conn.execute(text("UPDATE beasiswa SET wajib_proposal_penelitian = 1 WHERE LOWER(nama) LIKE '%darma pancasila%'"))
 
         if "users" in table_names:
             user_cols = [c["name"] for c in inspector.get_columns("users")]
@@ -427,10 +369,13 @@ def sync_default_beasiswa_non_destructive(db: Session) -> None:
         "Beasiswa CIMB Niaga (#KejarMimpi)",
         "Beasiswa DataPrint",
     }
-    batch_pascasarjana = {
+    batch_removed = {
         "Beasiswa LPDP (Reguler S2/S3)",
         "Beasiswa Pendidikan Indonesia (BPI)",
         "Beasiswa Komdigi (S2 Dalam Negeri)",
+        "Beasiswa Bank Indonesia (GenBI)",
+        "KIP Kuliah (KIPK)",
+        "Beasiswa Unggulan",
     }
     if len(existing_beasiswa) == 0:
         for b in DATA_BEASISWA_DEFAULT:
@@ -443,10 +388,13 @@ def sync_default_beasiswa_non_destructive(db: Session) -> None:
             "min_ipk", "min_ipk_pts", "min_semester", "max_semester", "max_usia",
             "prodi_diizinkan", "jenis_pt_diizinkan", "wajib_esai", "untuk_mahasiswa_aktif",
             "wajib_bebas_beasiswa", "wajib_sktm", "wajib_organisasi",
-            "wajib_sertifikat_prestasi", "wajib_ikatan_dinas", "keywords_esai",
+            "wajib_sertifikat_prestasi", "wajib_ikatan_dinas", "wajib_proposal_penelitian",
+            "keywords_esai", "nominal_bantuan", "periode",
         )
         for row in existing_beasiswa:
-            if row.nama in defaults_map:
+            if row.nama in batch_removed:
+                db.delete(row)
+            elif row.nama in defaults_map:
                 src = defaults_map[row.nama]
                 for field in sync_fields:
                     if field in src:

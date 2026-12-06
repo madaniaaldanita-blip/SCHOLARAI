@@ -22,6 +22,7 @@ class Beasiswa(Base):
     wajib_organisasi = Column(Boolean, nullable=False, default=False)
     wajib_sertifikat_prestasi = Column(Boolean, nullable=False, default=False)
     wajib_ikatan_dinas = Column(Boolean, nullable=False, default=False)
+    wajib_proposal_penelitian = Column(Boolean, nullable=False, default=False)
     keywords_esai = Column(Text, nullable=True, default="")
     nominal_bantuan = Column(String(100), nullable=False)
     periode = Column(String(50), nullable=False)

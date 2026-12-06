@@ -23,6 +23,8 @@ class ProfilMahasiswaInput(BaseModel):
     aktif_organisasi: bool = False
     punya_sertifikat_prestasi: bool = False
     bersedia_ikatan_dinas: bool = False
+    punya_proposal_penelitian: bool = False
+    ringkasan_proposal: Optional[str] = ""
     draf_esai: Optional[str] = ""
 
 @router.post("/api/simulasi-rekomendasi")
@@ -50,6 +52,8 @@ def simulasi_rekomendasi(
         aktif_organisasi=payload.aktif_organisasi,
         punya_sertifikat_prestasi=payload.punya_sertifikat_prestasi,
         bersedia_ikatan_dinas=payload.bersedia_ikatan_dinas,
+        punya_proposal_penelitian=payload.punya_proposal_penelitian,
+        ringkasan_proposal=payload.ringkasan_proposal or "",
     )
 
     # Simpan riwayat simulasi ke database

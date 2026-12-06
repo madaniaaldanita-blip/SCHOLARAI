@@ -773,15 +773,15 @@
           <span class="lbl" id="catalogCountLabel">Program di Master Data</span>
         </div>
         <div class="stat">
-          <span class="num" data-target="60" data-suffix="%">0</span>
-          <span class="lbl">Bobot Dasar Kriteria (Hybrid)</span>
+          <span class="num" data-target="5" data-suffix="">0</span>
+          <span class="lbl">Jenjang (D3, D4, S1, S2 &amp; S3)</span>
         </div>
         <div class="stat">
-          <span class="num" data-target="40" data-suffix="%">0</span>
-          <span class="lbl">Bobot Dasar Esai TF-IDF (Hybrid)</span>
+          <span class="num" data-target="2" data-suffix="">0</span>
+          <span class="lbl">Metode (Rule-Based &amp; TF-IDF)</span>
         </div>
       </div>
-      <p class="hero-note reveal">Bobot 60:40 adalah parameter awal desain, bukan bobot yang terbukti optimal. TF-IDF mengukur kemiripan kata, bukan prediksi kelolosan. SCHOLARAI bukan portal pendaftaran resmi dan tidak menjamin penerimaan beasiswa.</p>
+      <p class="hero-note reveal">TF-IDF mengukur kemiripan kata pada esai atau ringkasan proposal, bukan prediksi kelolosan. SCHOLARAI bukan portal pendaftaran resmi dan tidak menjamin penerimaan beasiswa.</p>
     </div>
   </header>
 
@@ -800,15 +800,15 @@
           <span class="caption">Beasiswa prestasi dari Djarum Foundation untuk mahasiswa S1/D4 semester 4</span>
         </a>
         <div class="galeri-right reveal">
-          <a href="https://kip-kuliah.kemdiktisaintek.go.id" target="_blank" rel="noopener noreferrer" class="photo-card">
-            <span class="chip">KIP-Kuliah</span>
+          <a href="https://pfseries.pertaminafoundation.org" target="_blank" rel="noopener noreferrer" class="photo-card">
+            <span class="chip">Pertamina Sobat Bumi</span>
             <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Suasana kelas mahasiswa">
-            <span class="caption">KIP Kuliah — bantuan pemerintah bagi calon mahasiswa yang memenuhi ketentuan ekonomi; tidak masuk peringkat mahasiswa aktif</span>
+            <span class="caption">Beasiswa BUMN Pertamina Foundation untuk mahasiswa D3, D4, dan S1 berjiwa kepemimpinan &amp; kepedulian lingkungan</span>
           </a>
-          <a href="https://beasiswaunggulan.kemendikdasmen.go.id" target="_blank" rel="noopener noreferrer" class="photo-card">
-            <span class="chip">Beasiswa Unggulan</span>
+          <a href="https://bca.id/beasiswabaktibca" target="_blank" rel="noopener noreferrer" class="photo-card">
+            <span class="chip">Bakti BCA</span>
             <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Wisuda mahasiswa">
-            <span class="caption">Program Kemendikdasmen; jalur on-going antara lain mensyaratkan IPK minimum 2,75, dengan ketentuan lain sesuai jalur</span>
+            <span class="caption">Program CSR PT Bank Central Asia Tbk untuk mahasiswa S1 berprestasi dan aktif berorganisasi di PTN</span>
           </a>
         </div>
       </div>
@@ -897,10 +897,10 @@
           <div class="faq-a"><div class="faq-a-inner">
             Sistem menggunakan <strong>Hybrid Filtering</strong> dengan dua komponen:
             <ul>
-              <li><strong>Rule-Based Filtering (60%)</strong> — verifikasi syarat resmi yang berlaku pada masing-masing beasiswa (IPK PTN/PTS, semester, program studi/jenjang, cakupan kampus, batas usia, bebas beasiswa lain, syarat SKTM, organisasi, sertifikat prestasi, dan kesediaan ikatan dinas).</li>
-              <li><strong>Content-Based Similarity (40%)</strong> — analisis kemiripan draf esai terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
+              <li><strong>Rule-Based Filtering</strong> — verifikasi syarat resmi yang berlaku pada masing-masing beasiswa (IPK PTN/PTS, semester, jenjang pendidikan, cakupan kampus, batas usia, bebas beasiswa lain, syarat SKTM, organisasi, sertifikat prestasi, kesediaan ikatan dinas, dan proposal penelitian).</li>
+              <li><strong>Content-Based Similarity</strong> — analisis kemiripan draf esai atau ringkasan proposal terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
             </ul>
-            Bobot <strong>60:40</strong> adalah parameter awal desain, bukan bobot yang telah dibuktikan optimal. Khusus beasiswa mahasiswa aktif yang <strong>tidak mensyaratkan dokumen esai</strong> (Djarum Plus, BCA Finance, dan BSI Scholarship Inspirasi), skor dihitung <strong>100% Rule-Based</strong>. Setiap hasil menampilkan status rekomendasi serta transparansi syarat yang cocok, syarat yang tidak cocok, dan rumus perhitungannya. KIP Kuliah tetap menjadi referensi katalog untuk calon mahasiswa dan tidak masuk peringkat simulasi mahasiswa aktif.
+            Khusus beasiswa mahasiswa aktif yang <strong>tidak mensyaratkan dokumen esai</strong> (Djarum Plus, BCA Finance, dan BSI Scholarship Inspirasi), evaluasi dihitung langsung dari <strong>Rule-Based</strong> syarat resminya. Setiap hasil menampilkan status rekomendasi serta transparansi syarat yang cocok dan belum cocok.
           </div></div>
         </div>
         <div class="faq-item reveal">

@@ -80,6 +80,8 @@ def proses_rekomendasi_hybrid(
     aktif_organisasi: bool = False,
     punya_sertifikat_prestasi: bool = False,
     bersedia_ikatan_dinas: bool = False,
+    punya_proposal_penelitian: bool = False,
+    ringkasan_proposal: str = "",
 ) -> List[Dict[str, Any]]:
     """
     Menjalankan evaluasi rekomendasi adaptif sesuai syarat resmi tiap program:
@@ -130,13 +132,24 @@ def proses_rekomendasi_hybrid(
         )
         _add_check("IPK Minimum", layak_ipk, ipk_syarat_txt, f"{ipk:.2f}")
 
-        # Pertamina Sobat Bumi membatasi D3 hingga semester 4 dan D4/S1 hingga semester 6
-        effective_max_smt = min(int(bsw.max_semester), 4) if (is_d3 and "sobat bumi" in bsw.nama.lower()) else int(bsw.max_semester)
-        layak_smt = int(bsw.min_semester) <= semester <= effective_max_smt
-        smt_syarat_txt = f"Semester {bsw.min_semester}" if int(bsw.min_semester) == effective_max_smt else f"Semester {bsw.min_semester}-{effective_max_smt}"
-        if is_d3 and effective_max_smt < int(bsw.max_semester):
-            smt_syarat_txt += " (khusus D3)"
-        _add_check("Semester Aktif", layak_smt, smt_syarat_txt, f"Semester {semester}")
+        # Pertamina Sobat Bumi membatasi D3 hingga semester 4 dan D4/S1 hingga semester 6;
+        # DDP & Dexa Award tidak menetapkan batas angka semester kaku di sumber resminya
+        if "darma pancasila" in nama_lower or "dexa award" in nama_lower:
+            effective_max_smt = int(bsw.max_semester)
+            layak_smt = True
+        else:
+            effective_max_smt = int(bsw.max_semester)
+            smt_note = ""
+            if is_d3 and "sobat bumi" in nama_lower:
+                effective_max_smt = min(effective_max_smt, 4)
+                smt_note = " (khusus D3)"
+            elif is_s2 and "cimb asean" in nama_lower:
+                effective_max_smt = min(effective_max_smt, 2)
+                smt_note = " (khusus S2, sisa studi min. 1 thn)"
+            layak_smt = int(bsw.min_semester) <= semester <= effective_max_smt
+            smt_syarat_txt = f"Semester {bsw.min_semester}" if int(bsw.min_semester) == effective_max_smt else f"Semester {bsw.min_semester}-{effective_max_smt}"
+            smt_syarat_txt += smt_note
+            _add_check("Semester Aktif", layak_smt, smt_syarat_txt, f"Semester {semester}")
 
         layak_prodi = _check_layak_prodi(prodi, bsw.prodi_diizinkan or "")
         _add_check("Jenjang & Prodi", layak_prodi, bsw.prodi_diizinkan or "-", prodi or "-")
@@ -252,13 +265,74 @@ def proses_rekomendasi_hybrid(
                 "Bersedia" if bersedia_ikatan_dinas else "Tidak / Belum bersedia",
             )
 
+        # Syarat proposal penelitian tugas akhir (mis. Yayasan Dana Darma Pancasila)
+        wajib_proposal = bool(getattr(bsw, "wajib_proposal_penelitian", False))
+        if wajib_proposal:
+            if "darma pancasila" in nama_lower:
+                proposal_txt_lower = (ringkasan_proposal or "").strip().lower()
+                ranah_pancasila_keywords = (
+                    "pancasila", "tata nilai", "tata kelola", "tata sejahtera",
+                    "tiga ranah", "ekonomi kerakyatan", "gotong royong",
+                    "bhinneka", "keadilan sosial", "ketuhanan", "kemanusiaan",
+                    "persatuan indonesia", "musyawarah",
+                )
+                tema_pancasila_ok = any(kw in proposal_txt_lower for kw in ranah_pancasila_keywords)
+                proposal_ok = bool(punya_proposal_penelitian) and tema_pancasila_ok
+                if not punya_proposal_penelitian:
+                    profil_proposal_txt = "Tidak / Belum ada"
+                elif not tema_pancasila_ok:
+                    profil_proposal_txt = "Tema proposal belum berkaitan dengan Tiga Ranah Pancasila"
+                else:
+                    profil_proposal_txt = "Memiliki proposal bertema Tiga Ranah Pancasila"
+                syarat_proposal_txt = (
+                    "Proposal penelitian lolos sidang bertema Tiga Ranah Pancasila "
+                    "(tata nilai, tata kelola, tata sejahtera)"
+                )
+            elif "dexa award" in nama_lower:
+                proposal_txt_lower = (ringkasan_proposal or "").strip().lower()
+                kesehatan_keywords = (
+                    "kesehatan", "obat", "farmasi", "biologis", "sintetik",
+                    "herbal", "bahan alam", "formulasi", "diagnostik", "penyakit",
+                    "medis", "bioteknologi", "vaksin", "klinis", "terapi",
+                )
+                tema_kesehatan_ok = any(kw in proposal_txt_lower for kw in kesehatan_keywords)
+                proposal_ok = bool(punya_proposal_penelitian) and tema_kesehatan_ok
+                if not punya_proposal_penelitian:
+                    profil_proposal_txt = "Tidak / Belum ada"
+                elif not tema_kesehatan_ok:
+                    profil_proposal_txt = "Tema proposal belum berkaitan dengan kesehatan manusia"
+                else:
+                    profil_proposal_txt = "Memiliki proposal bertema kesehatan manusia"
+                syarat_proposal_txt = (
+                    "Proposal riset S2 bertema kesehatan manusia "
+                    "(obat, bahan alam, formulasi, atau diagnostik)"
+                )
+            else:
+                proposal_ok = bool(punya_proposal_penelitian)
+                profil_proposal_txt = "Memiliki proposal" if punya_proposal_penelitian else "Tidak / Belum ada"
+                syarat_proposal_txt = "Proposal penelitian lolos sidang & surat kampus"
+
+            _add_check(
+                "Proposal Penelitian",
+                proposal_ok,
+                syarat_proposal_txt,
+                profil_proposal_txt,
+            )
+        else:
+            proposal_ok = None
+
         total_kriteria = len(rincian_kriteria)
         kriteria_lolos = sum(1 for item in rincian_kriteria if item["terpenuhi"])
         match_terstruktur = (kriteria_lolos / float(total_kriteria)) * 100.0 if total_kriteria > 0 else 0.0
         semua_kriteria_terpenuhi = (kriteria_lolos == total_kriteria)
 
         if wajib_esai:
-            score_text_sim = hitung_text_similarity(draf_esai or "", keywords_list)
+            teks_untuk_tf_idf = (
+                f"{ringkasan_proposal or ''} {draf_esai or ''}".strip()
+                if wajib_proposal
+                else (draf_esai or "")
+            )
+            score_text_sim = hitung_text_similarity(teks_untuk_tf_idf, keywords_list)
             hybrid_score = (match_terstruktur * BOBOT_TERSTRUKTUR) + (score_text_sim * BOBOT_TEKS)
             metode_perhitungan = "Hybrid (60% Rule-Based + 40% TF-IDF)"
             rumus_perhitungan = (
@@ -299,12 +373,22 @@ def proses_rekomendasi_hybrid(
                 + "."
             )
 
+        effective_nominal = bsw.nominal_bantuan
+        effective_periode = bsw.periode
+        if "darma pancasila" in nama_lower:
+            if is_s2:
+                effective_nominal = "Rp 10.000.000,- (Bantuan Riset Tesis S2)"
+                effective_periode = "Maks. 1 tahun (Tesis S2)"
+            elif is_s3:
+                effective_nominal = "Rp 17.500.000,- (Bantuan Riset Disertasi S3)"
+                effective_periode = "Maks. 2–3 tahun (Disertasi S3)"
+
         hasil_rekomendasi.append({
             "beasiswa_id": bsw.id,
             "nama_beasiswa": bsw.nama,
             "penyelenggara": bsw.penyelenggara,
-            "nominal_bantuan": bsw.nominal_bantuan,
-            "periode": bsw.periode,
+            "nominal_bantuan": effective_nominal,
+            "periode": effective_periode,
             "status": status_kelayakan,
             "wajib_esai": wajib_esai,
             "metode_perhitungan": metode_perhitungan,
@@ -328,6 +412,7 @@ def proses_rekomendasi_hybrid(
                 "organisasi_ok": organisasi_ok,
                 "prestasi_ok": prestasi_ok,
                 "ikatan_dinas_ok": ikatan_dinas_ok,
+                "proposal_ok": proposal_ok,
                 "kriteria_lolos": kriteria_lolos,
                 "total_kriteria": total_kriteria,
                 "alasan_ringkas": alasan_ringkas,
@@ -338,9 +423,10 @@ def proses_rekomendasi_hybrid(
             }
         })
 
-    # Urutkan: prioritas syarat terpenuhi 100%, lalu jumlah syarat terpenuhi terbanyak, persentase kecocokan tertinggi, dan skor akhir tertinggi
+    # Urutkan: prioritas jenjang/prodi cocok dulu, lalu syarat terpenuhi 100%, jumlah syarat terpenuhi terbanyak, persentase kecocokan tertinggi, dan skor akhir tertinggi
     hasil_rekomendasi.sort(
         key=lambda x: (
+            bool(x["detail_evaluasi"]["prodi_ok"]),
             x["match_rate_terstruktur"] == 100,
             x["detail_evaluasi"]["kriteria_lolos"],
             x["match_rate_terstruktur"],
