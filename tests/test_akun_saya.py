@@ -258,7 +258,7 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertTrue(hasil_d4["Beasiswa Djarum Plus"]["detail_evaluasi"]["organisasi_ok"])
         self.assertTrue(hasil_d4["Beasiswa BCA Finance"]["detail_evaluasi"]["ekonomi_ok"])
 
-        # 2) PTS D4 (IPK 3.35, smt 4, usia 24): BCA butuh 3.50 utk PTS -> ipk_ok False; KSE khusus PTN -> pt_ok False; GenBI maks 23 -> usia_ok False
+        # 2) PTS S1 (IPK 3.35, smt 4, usia 24): BCA butuh 3.50 utk PTS -> ipk_ok False; KSE khusus PTN -> pt_ok False; Djarum lolos 100%
         r_pts = self.client.post("/api/simulasi-rekomendasi", json={
             "nama": "Mahasiswa PTS Usia 24",
             "ipk": 3.35,
@@ -277,12 +277,11 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertFalse(hasil_pts["Beasiswa BCA Finance"]["detail_evaluasi"]["ipk_ok"])
         self.assertEqual(hasil_pts["Beasiswa BCA Finance"]["detail_evaluasi"]["ipk_dipakai"], 3.5)
         self.assertFalse(hasil_pts["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["pt_ok"])
-        self.assertFalse(hasil_pts["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["usia_ok"])
         self.assertEqual(hasil_pts["Beasiswa Djarum Plus"]["score_hybrid"], 100.0)
 
-        # 3) Tanpa sertifikat prestasi & tanpa SKTM & tidak aktif organisasi (smt 2, usia 19, PTN): Unggulan gagal prestasi_ok
+        # 3) Tanpa SKTM & tidak aktif organisasi (smt 2, PTN): KSE gagal ekonomi_ok; Djarum gagal organisasi_ok & semester_ok
         r_no_sktm = self.client.post("/api/simulasi-rekomendasi", json={
-            "nama": "Mahasiswa Tanpa Sertifikat",
+            "nama": "Mahasiswa Tanpa SKTM",
             "ipk": 3.50,
             "semester": 2,
             "prodi": "D4 Teknik Informatika",
@@ -296,7 +295,6 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         })
         self.assertEqual(r_no_sktm.status_code, 200)
         hasil_no_sktm = {x["nama_beasiswa"]: x for x in r_no_sktm.json()["hasil"]}
-        self.assertFalse(hasil_no_sktm["Beasiswa Unggulan"]["detail_evaluasi"]["prestasi_ok"])
         self.assertFalse(hasil_no_sktm["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["ekonomi_ok"])
         self.assertFalse(hasil_no_sktm["Beasiswa Djarum Plus"]["detail_evaluasi"]["organisasi_ok"])
 
@@ -322,7 +320,7 @@ class AkunSayaAndSessionTests(unittest.TestCase):
             self.assertIn("tidak cocok", item["detail_evaluasi"]["alasan_ringkas"].lower())
             self.assertTrue(len(item["detail_evaluasi"]["syarat_tidak_cocok"]) >= 1)
 
-        # 5) D3 Akuntansi smt 4 usia 23 -> GenBI D3 batas usia 22 thn -> usia_ok False; Pertamina Sobat Bumi D3 smt 2-4 lolos smt; DataPrint lolos 100%; Bakti BCA & D4-only ditolak prodi
+        # 5) D3 Akuntansi smt 4 usia 23 -> Pertamina Sobat Bumi D3 smt 2-4 lolos smt; DataPrint lolos 100%; Bakti BCA & D4-only ditolak prodi
         r_d3 = self.client.post("/api/simulasi-rekomendasi", json={
             "nama": "Mahasiswa D3 Akuntansi",
             "ipk": 3.60,
@@ -339,9 +337,6 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         })
         self.assertEqual(r_d3.status_code, 200)
         hasil_d3 = {x["nama_beasiswa"]: x for x in r_d3.json()["hasil"]}
-        self.assertTrue(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["prodi_ok"])
-        self.assertFalse(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["usia_ok"])
-        self.assertEqual(hasil_d3["Beasiswa Bank Indonesia (GenBI)"]["detail_evaluasi"]["max_usia"], 22)
         self.assertTrue(hasil_d3["Beasiswa Pertamina Sobat Bumi"]["detail_evaluasi"]["prodi_ok"])
         self.assertTrue(hasil_d3["Beasiswa Pertamina Sobat Bumi"]["detail_evaluasi"]["semester_ok"])
         self.assertEqual(hasil_d3["Beasiswa Pertamina Sobat Bumi"]["detail_evaluasi"]["max_semester_dipakai"], 4)
@@ -351,7 +346,6 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertFalse(hasil_d3["Beasiswa Djarum Plus"]["detail_evaluasi"]["prodi_ok"])
         self.assertFalse(hasil_d3["Beasiswa BCA Finance"]["detail_evaluasi"]["prodi_ok"])
         self.assertFalse(hasil_d3["Beasiswa Karya Salemba Empat (KSE)"]["detail_evaluasi"]["prodi_ok"])
-        self.assertFalse(hasil_d3["Beasiswa Unggulan"]["detail_evaluasi"]["prodi_ok"])
         self.assertFalse(hasil_d3["Beasiswa Bakti BCA"]["detail_evaluasi"]["prodi_ok"])
 
         # 6) Mahasiswa S1 smt 3 (Bakti BCA S1 Non-Vokasi lolos) & smt 5 (BRILiaN wajib ikatan dinas)
@@ -400,6 +394,28 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         self.assertEqual(hasil_bri["Beasiswa CIMB Niaga (#KejarMimpi)"]["match_rate_terstruktur"], 100.0)
         self.assertFalse(hasil_bri["Beasiswa Bakti BCA"]["detail_evaluasi"]["prodi_ok"])
 
+        # 8) S2 + proposal penelitian bertema Tiga Ranah Pancasila -> DDP & Dexa dicek proposal_ok adaptif
+        r_s2 = self.client.post("/api/simulasi-rekomendasi", json={
+            "nama": "Mahasiswa S2 Riset",
+            "ipk": 3.55,
+            "semester": 2,
+            "prodi": "S2 Ilmu Politik",
+            "jenis_pt": "PTN",
+            "usia": 24,
+            "sedang_terima_beasiswa_lain": False,
+            "punya_sktm": False,
+            "aktif_organisasi": True,
+            "punya_sertifikat_prestasi": False,
+            "bersedia_ikatan_dinas": False,
+            "punya_proposal_penelitian": True,
+            "ringkasan_proposal": "Implementasi nilai Pancasila dan tata kelola ekonomi kerakyatan",
+            "draf_esai": "tata nilai pancasila penelitian tesis",
+        })
+        self.assertEqual(r_s2.status_code, 200)
+        hasil_s2 = {x["nama_beasiswa"]: x for x in r_s2.json()["hasil"]}
+        self.assertTrue(hasil_s2["Beasiswa Yayasan Dana Darma Pancasila (DDP)"]["detail_evaluasi"]["proposal_ok"])
+        self.assertFalse(hasil_s2["Dexa Award Science Scholarship (DASS)"]["detail_evaluasi"]["proposal_ok"])
+
     def test_sync_default_beasiswa_upgrades_legacy_7_row_db(self):
         legacy_engine = create_engine("sqlite:///:memory:")
         Base.metadata.create_all(bind=legacy_engine)
@@ -424,8 +440,11 @@ class AkunSayaAndSessionTests(unittest.TestCase):
             rows = {r.nama: r for r in legacy_db.query(Beasiswa).all()}
             self.assertEqual(len(rows), len(main.DATA_BEASISWA_DEFAULT) + 1)
             self.assertIn("BRILiaN Scholarship Program (BSP)", rows)
-            self.assertIn("Beasiswa LPDP (Reguler S2/S3)", rows)
+            self.assertIn("Beasiswa Yayasan Dana Darma Pancasila (DDP)", rows)
+            self.assertIn("Dexa Award Science Scholarship (DASS)", rows)
+            self.assertIn("CIMB ASEAN Scholarship", rows)
             self.assertTrue(rows["BRILiaN Scholarship Program (BSP)"].wajib_ikatan_dinas)
+            self.assertTrue(rows["Beasiswa Yayasan Dana Darma Pancasila (DDP)"].wajib_proposal_penelitian)
             self.assertFalse(rows["Beasiswa Djarum Plus"].wajib_esai)
             self.assertFalse(rows["Beasiswa Tanoto Foundation"].untuk_mahasiswa_aktif)
         finally:

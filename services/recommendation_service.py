@@ -365,7 +365,7 @@ def proses_rekomendasi_hybrid(
                 f"({', '.join(syarat_cocok)})."
             )
             if wajib_esai and (score_text_sim or 0) < 37.5:
-                alasan_ringkas += " Tingkatkan kesesuaian kata kunci pada draf esai agar mencapai predikat Sangat Direkomendasikan (>= 75%)."
+                alasan_ringkas += " Tingkatkan kesesuaian kata kunci pada draf esai agar skor hybrid mencapai predikat Sangat Direkomendasikan (>= 75%)."
         else:
             alasan_ringkas = (
                 f"Belum direkomendasikan karena {len(syarat_tidak_cocok)} dari {total_kriteria} syarat tidak cocok: "

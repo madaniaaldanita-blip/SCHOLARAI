@@ -1397,12 +1397,12 @@
           </div>
           <div>
             <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Min. Semester</label>
-            <input type="number" min="1" max="8" id="modalMinSmt" required
+            <input type="number" min="1" max="14" id="modalMinSmt" required
               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
           </div>
           <div>
             <label class="block font-semibold text-slate-700 uppercase tracking-wider mb-1">Max. Semester</label>
-            <input type="number" min="1" max="8" id="modalMaxSmt" required
+            <input type="number" min="1" max="14" id="modalMaxSmt" required
               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#002D62] outline-none">
           </div>
         </div>
@@ -3147,9 +3147,14 @@
       document.getElementById('beasiswaDetailModal').classList.add('hidden');
     }
 
-    function simulasikanBeasiswa() {
+    function simulasikanBeasiswa(bswId) {
       switchTab('simulasi');
-      showToast('Formulir simulasi dibuka. Sistem akan memeringkat beasiswa yang berlaku untuk simulasi mahasiswa aktif berdasarkan profilmu.', 'info');
+      const target = bswId ? beasiswaData.find(item => Number(item.id) === Number(bswId)) : null;
+      document.getElementById('simForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const msg = target
+        ? `Formulir simulasi dibuka untuk menguji kecocokan profilmu dengan ${target.nama} dan beasiswa lainnya.`
+        : 'Formulir simulasi dibuka. Sistem akan memeringkat beasiswa yang berlaku untuk simulasi mahasiswa aktif berdasarkan profilmu.';
+      showToast(msg, 'info');
     }
 
     // ================= KOMPARASI BEASISWA =================

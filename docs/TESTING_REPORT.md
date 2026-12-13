@@ -384,3 +384,27 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **11/11 PASS** (`Ran 11 tests in 3.333s — OK`).
   - `python -m py_compile llm_evaluator.py tests/test_akun_saya.py`: **PASS** (exit code `0`).
 - **Status**: **PASS**.
+
+---
+
+## 20. Uji Sinkronisasi Pasca `git pull` (`d0a694a`) — 12 Beasiswa BUMN/Swasta & Proposal Penelitian (7 Desember 2026)
+
+- **Target**: Memastikan seluruh perubahan hasil `git pull` (`ee3a8c2..d0a694a`, termasuk `wajib_proposal_penelitian`, TF-IDF tema `ringkasan_proposal`, dan 12 beasiswa BUMN/Swasta D3–S3) berjalan konsisten dengan basis data lokal, unit test, sintaks JS, dan 13 halaman diagram.
+- **Hasil Pengujian Pasca-Edit**:
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` (terhubung langsung ke MySQL `db_simulasi_beasiswa` setelah juga lulus di SQLite fallback): **11/11 PASS** (`Ran 11 tests in 5.538s — OK`), termasuk pengujian adaptif `wajib_proposal_penelitian` pada **Yayasan Dana Darma Pancasila (DDP)** dan **Dexa Award Science Scholarship (DASS)** serta sinkronisasi 12 program aktif.
+  - `python -m py_compile main.py models/beasiswa.py routers/admin.py routers/simulasi.py services/recommendation_service.py tests/test_akun_saya.py`: **PASS** (`exit code 0`).
+  - `node --check` terhadap ekstrak skrip inline [index.html](file:///d:/TA/index.html) (`140.794` byte): **PASS** (`exit code 0`).
+  - `main.seed_database()` lokal: menyinkronkan `12` program beasiswa aktif pada SQLite (`scholarai.db`).
+  - Validasi 13 halaman [SCHOLARAI_Diagrams.drawio](file:///d:/TA/docs/diagrams/SCHOLARAI_Diagrams.drawio) (`verify_drawio.py` & `check_waypoints.py`): **PASS** (`bad_edges=0`, `overlaps=0`, `waypoint_hits=0`).
+- **Status**: **PASS**.
+
+---
+
+## 21. Uji Pasca-Perbaikan Audit Bagian Madania (13 Desember 2026)
+
+- **Target**: Memastikan perbaikan kode bagian Madania (`index.html`, `landing.html`, `main.py`, `services/recommendation_service.py`, `seed_real_data.py`) tidak merusak alur aplikasi dan berjalan baik pada MySQL XAMPP (`db_simulasi_beasiswa`).
+- **Hasil Pengujian**:
+  - `python -m py_compile main.py seed_real_data.py services/recommendation_service.py`: **PASS** (`exit code 0`).
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` (terhubung ke MySQL `db_simulasi_beasiswa`): **11/11 PASS** (`Ran 11 tests in 1.925s — OK`).
+  - Uji interaktif browser langsung untuk perubahan tombol `simulasikanBeasiswa(bswId)` dan modal semester `1–14` belum dijalankan pada sesi ini.
+- **Status**: **PASS** (terbatas pada *py_compile* dan 11 unit test backend/UI statis).

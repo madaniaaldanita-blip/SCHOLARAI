@@ -197,3 +197,37 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
   - Menjaga *graceful fallback* sehingga perhitungan skor rekomendasi tidak pernah terganggu apabila API/Ollama sedang offline atau melebihi batas kuota.
   - Menambahkan unit test `test_llm_evaluator_supports_groq_gemini_and_ollama_fallback` dengan *mock* HTTP terisolasi.
 - **Pengujian**: `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` -> **11/11 PASS** (`Ran 11 tests in 3.333s — OK`), uji panggilan langsung ke Groq API (`openai/gpt-oss-20b`) berhasil menghasilkan ulasan esai Bahasa Indonesia, dan `py_compile` exit code `0`.
+
+---
+
+## [2026-12-07] Pembaruan Paket Lengkap 13 Diagram Sistem Sesuai Kondisi Terkini
+- **File diubah**: `docs/diagrams/build_diagrams.js`, `docs/diagrams/SCHOLARAI_Diagrams.drawio`.
+- **Perubahan**:
+  - Menyusun ulang `SCHOLARAI_Diagrams.drawio` menjadi **13 halaman diagram** sesuai konvensi dokumentasi sistem profesional: `ERD bulat`, `DFD level 0`, `DFD LEVEL 1`, `ERD fiks`, `Use Case Diagram`, `Class Diagram`, `Super Activity`, `Admin Activity`, `User Activity`, `Statechart`, `sequence`, `component`, dan `deployment`.
+  - Seluruh diagram diselaraskan 100% dengan implementasi SCHOLARAI terbaru (`landing.html`, OTP email + `email_service.py`, `require_auth` pada `/api/simulasi-rekomendasi`, 15 master beasiswa, evaluasi syarat adaptif s.d. 9 kriteria termasuk `min_ipk_pts`, `max_usia`, `jenis_pt_diizinkan`, `wajib_ikatan_dinas`, Hybrid 60/40 vs 100% Rule-Based, serta dual-mode `llm_evaluator` Groq/Gemini + fallback Ollama `qwen2.5`).
+- **Verifikasi**: `node d:\TA\docs\diagrams\build_diagrams.js` menghasilkan `13` halaman (`618` sel, `273.230` byte); `verify_drawio.py` dan `check_waypoints.py` mengonfirmasi `bad_edges=0`, `overlaps=0`, dan `waypoint_hits=0` di seluruh 13 halaman.
+
+---
+
+## [2026-12-07] Sinkronisasi `git pull` (`d0a694a`): 12 Beasiswa BUMN/Swasta (D3–S3), Proposal Penelitian, & Penyelarasan Test + Diagram
+- **File ditarik (`origin/main` `ee3a8c2..d0a694a`)**: `models/beasiswa.py`, `routers/admin.py`, `routers/simulasi.py`, `services/recommendation_service.py`, `main.py`, `index.html`, `landing.html`, `docs/PROJECT_SPEC.md`, `docs/CRITERIA_SOURCE.md`.
+- **File diselaraskan lokal**: `tests/test_akun_saya.py`, `docs/diagrams/build_diagrams.js`, `docs/diagrams/SCHOLARAI_Diagrams.drawio`.
+- **Perubahan**:
+  - Menarik commit `8b08845..d0a694a` secara *fast-forward*: fokus ke **12 beasiswa BUMN/Swasta (jenjang D3–S3)** termasuk **Yayasan Dana Darma Pancasila (DDP)**, **Dexa Award Science Scholarship (DASS)**, dan **CIMB ASEAN Scholarship**, penambahan kolom `wajib_proposal_penelitian` + evaluasi TF-IDF tema proposal (`punya_proposal_penelitian`, `ringkasan_proposal`), serta pembersihan label bobot persenan di UI.
+  - Memperbarui `tests/test_akun_saya.py` agar selaras dengan 12 beasiswa aktif terkini dan menambahkan verifikasi untuk fitur baru `wajib_proposal_penelitian` & tema proposal.
+  - Memperbarui `docs/diagrams/build_diagrams.js` & `SCHOLARAI_Diagrams.drawio` (`274.334` byte, `13` halaman, `622` sel, ID unik `page-1..page-13`) agar selaras 100% dengan kode aktual: menambahkan `wajib_proposal_penelitian` dan `Judul Proposal (S2/S3)`, menghapus klaim non-eksisten (`Cetak PDF`, `@mhs.polines.ac.id` khusus saat daftar, dan klaim `Uji TF-IDF` di Admin yang sebenarnya hanya menampilkan pipeline + daftar kata kunci), serta menyesuaikan jumlah `12` beasiswa BUMN/Swasta.
+  - Menjalankan `main.seed_database()` untuk menyinkronkan MySQL `db_simulasi_beasiswa` (dan SQLite fallback `scholarai.db`) ke 12 program aktif + kolom `wajib_proposal_penelitian`.
+- **Pengujian**: `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` pada MySQL `db_simulasi_beasiswa` -> **11/11 PASS** (`Ran 11 tests in 5.538s — OK`), `py_compile` PASS, `node --check` pada inline JS `index.html` PASS, dan validasi 13 halaman Draw.io `bad_edges=0, overlaps=0, waypoint_hits=0`.
+
+---
+
+## [2026-12-13] Perbaikan Hasil Audit Bagian Madania (`madaniaaldanita-blip`)
+- **File diubah**: `index.html`, `landing.html`, `main.py`, `services/recommendation_service.py`, `seed_real_data.py` (lokal/ignored).
+- **Perubahan**:
+  - Memperbarui `simulasikanBeasiswa(bswId)` di `index.html` agar menerima `bswId`, menggulir ke formulir `#simForm`, dan menampilkan nama beasiswa tujuan pada notifikasi toast.
+  - Menaikkan batas `max` input `#modalMinSmt` dan `#modalMaxSmt` di modal Admin `index.html` dari `8` ke `14` agar selaras dengan batas semester profil mahasiswa.
+  - Memperbarui teks AI pada bagian Tentang, kartu mahasiswa, dan FAQ `landing.html` agar mencerminkan dukungan **Cloud LLM (Groq/Gemini) dan Ollama lokal**.
+  - Menjelaskan pada `alasan_ringkas` di `services/recommendation_service.py` bahwa batas `>= 75%` merujuk ke **skor hybrid**.
+  - Menghapus variabel tidak terpakai `batch_bumn_swasta` pada `sync_default_beasiswa_non_destructive()` di `main.py`.
+  - Mengganti skrip destruktif lama di `seed_real_data.py` agar memanggil `main.seed_database()` secara non-destruktif tanpa `DROP TABLE` maupun kredensial hardcode.
+- **Pengujian**: `python -m py_compile main.py seed_real_data.py services/recommendation_service.py` (`exit code 0`) dan `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` pada MySQL `db_simulasi_beasiswa` -> **11/11 PASS** (`Ran 11 tests in 1.925s — OK`).

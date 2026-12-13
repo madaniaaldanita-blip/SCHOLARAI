@@ -361,14 +361,6 @@ def sync_default_beasiswa_non_destructive(db: Session) -> None:
     """Menambahkan batch beasiswa BUMN & Swasta baru serta menyelaraskan kriteria resmi pada DB lama secara aman."""
     existing_beasiswa = db.query(Beasiswa).all()
     existing_names = {b.nama for b in existing_beasiswa}
-    batch_bumn_swasta = {
-        "BRILiaN Scholarship Program (BSP)",
-        "Beasiswa Pertamina Sobat Bumi",
-        "Beasiswa BSI Scholarship (Inspirasi)",
-        "Beasiswa Bakti BCA",
-        "Beasiswa CIMB Niaga (#KejarMimpi)",
-        "Beasiswa DataPrint",
-    }
     batch_removed = {
         "Beasiswa LPDP (Reguler S2/S3)",
         "Beasiswa Pendidikan Indonesia (BPI)",
