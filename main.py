@@ -340,7 +340,7 @@ def ensure_schema_migrations():
                     conn.execute(text("UPDATE beasiswa SET wajib_ikatan_dinas = 1 WHERE LOWER(nama) LIKE '%brilian%'"))
                 if "wajib_proposal_penelitian" not in cols:
                     conn.execute(text("ALTER TABLE beasiswa ADD COLUMN wajib_proposal_penelitian BOOLEAN NOT NULL DEFAULT 0"))
-                    conn.execute(text("UPDATE beasiswa SET wajib_proposal_penelitian = 1 WHERE LOWER(nama) LIKE '%darma pancasila%'"))
+                    conn.execute(text("UPDATE beasiswa SET wajib_proposal_penelitian = 1 WHERE LOWER(nama) LIKE '%darma pancasila%' OR LOWER(nama) LIKE '%dexa award%'"))
 
         if "users" in table_names:
             user_cols = [c["name"] for c in inspector.get_columns("users")]

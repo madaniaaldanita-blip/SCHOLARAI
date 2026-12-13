@@ -104,6 +104,7 @@ def tambah_beasiswa(
         wajib_organisasi=req.wajib_organisasi,
         wajib_sertifikat_prestasi=req.wajib_sertifikat_prestasi,
         wajib_ikatan_dinas=req.wajib_ikatan_dinas,
+        wajib_proposal_penelitian=req.wajib_proposal_penelitian,
         keywords_esai=(req.keywords_esai or "").strip(),
         nominal_bantuan=req.nominal_bantuan.strip(),
         periode=req.periode.strip()
@@ -152,6 +153,7 @@ def edit_beasiswa(
     bsw.wajib_organisasi = req.wajib_organisasi
     bsw.wajib_sertifikat_prestasi = req.wajib_sertifikat_prestasi
     bsw.wajib_ikatan_dinas = req.wajib_ikatan_dinas
+    bsw.wajib_proposal_penelitian = req.wajib_proposal_penelitian
     bsw.keywords_esai = (req.keywords_esai or "").strip()
     bsw.nominal_bantuan = req.nominal_bantuan.strip()
     bsw.periode = req.periode.strip()

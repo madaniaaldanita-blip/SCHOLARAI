@@ -1,3 +1,4 @@
+import html
 import os
 import smtplib
 from email.message import EmailMessage
@@ -84,7 +85,7 @@ def send_otp_email(
         <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1;">{subtitle}</p>
       </div>
       <div style="padding: 24px; color: #0f172a; font-size: 14px; line-height: 1.6;">
-        <p>Halo <strong>{nama_lengkap}</strong>,</p>
+        <p>Halo <strong>{html.escape(nama_lengkap)}</strong>,</p>
         <p>{intro_text}</p>
         <div style="text-align: center; margin: 22px 0;">
           <span style="display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: 8px; padding: 12px 24px; background: #f8fafc; border: 2px dashed #002D62; border-radius: 12px; color: #002D62;">
