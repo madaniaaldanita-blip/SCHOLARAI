@@ -408,3 +408,14 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` (terhubung ke MySQL `db_simulasi_beasiswa`): **11/11 PASS** (`Ran 11 tests in 1.925s — OK`).
   - Uji interaktif browser langsung untuk perubahan tombol `simulasikanBeasiswa(bswId)` dan modal semester `1–14` belum dijalankan pada sesi ini.
 - **Status**: **PASS** (terbatas pada *py_compile* dan 11 unit test backend/UI statis).
+
+---
+
+## 22. Verifikasi Generator Mockup UI/UX FigCraft & Preview PNG (13 Desember 2026)
+
+- **Target**: Memastikan skrip generator `docs/ui-ux/figcraft/build_scholarai_mockups.py` menghasilkan dokumen native `.figcraft` dan 7 preview PNG (Design System, Bagian Madania M1–M3, Bagian Salma S1–S3) secara bersih tanpa tabrakan teks.
+- **Hasil Verifikasi**:
+  - `python d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py`: **PASS** (`EXIT:0`, `1032` perintah FigCraft selaras `landing.html` & `index.html`, `7` PNG di `docs/ui-ux/figcraft/previews/`).
+  - `python -m py_compile d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py`: **PASS** (`exit code 0`).
+  - Pemeriksaan visual seluruh `7` PNG (`00_Design_System`, `M1–M3`, `S1–S3`): **PASS**.
+- **Status**: **PASS**.

@@ -231,3 +231,15 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
   - Menghapus variabel tidak terpakai `batch_bumn_swasta` pada `sync_default_beasiswa_non_destructive()` di `main.py`.
   - Mengganti skrip destruktif lama di `seed_real_data.py` agar memanggil `main.seed_database()` secara non-destruktif tanpa `DROP TABLE` maupun kredensial hardcode.
 - **Pengujian**: `python -m py_compile main.py seed_real_data.py services/recommendation_service.py` (`exit code 0`) dan `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` pada MySQL `db_simulasi_beasiswa` -> **11/11 PASS** (`Ran 11 tests in 1.925s — OK`).
+
+---
+
+## [2026-12-13] Pembaruan Dokumentasi & Mockup UI/UX FigCraft Terbagi (Madania & Salma)
+- **File dibuat/diperbarui**: `docs/ui-ux/DASHBOARD_DESIGN_ANALYSIS.md`, `docs/ui-ux/figcraft/build_scholarai_mockups.py`, `docs/ui-ux/figcraft/scholarai_full_dashboard.figcraft`, dan 7 file PNG di `docs/ui-ux/figcraft/previews/`.
+- **Perubahan**:
+  - Menyelaraskan dokumentasi analisis dan mockup FigCraft dari konsep lama (Nov 2026) ke sistem SCHOLARAI terbaru (`12` beasiswa BUMN/Swasta D3–S3, email publik + OTP 6-digit, Akun Saya, Proposal Penelitian S2/S3 & DASS, Hybrid 60/40 vs 100% Rule-Based, Dual-Mode Cloud LLM Groq/Gemini & Ollama).
+  - Membagi kanvas FigCraft ke 3 halaman dan 7 frame sesuai kontribusi fitur:
+    - **Bersama**: `00_Design_System_SCHOLARAI.png`
+    - **Bagian Madania (`madaniaaldanita-blip`)**: `M1_Hasil_Simulasi_Hybrid_Breakdown.png`, `M2_Detail_Katalog_Modal.png`, `M3_Akun_Saya_dan_Panel_Admin.png`
+    - **Bagian Salma (`salma12-blip`)**: `S1_Landing_Page_Publik.png`, `S2_Auth_Login_OTP_Reset_Password.png`, `S3_Form_Simulasi_Katalog_Komparasi_TFIDF.png`
+- **Verifikasi**: `python d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py` (`1032` perintah FigCraft selaras layout web asli `landing.html` & `index.html`, `7` PNG ter-export) dan `python -m py_compile d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py` (`exit code 0`), serta verifikasi visual langsung pada seluruh `7` PNG hasil render.
