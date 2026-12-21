@@ -419,3 +419,177 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
   - `python -m py_compile d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py`: **PASS** (`exit code 0`).
   - Pemeriksaan visual seluruh `7` PNG (`00_Design_System`, `M1–M3`, `S1–S3`): **PASS**.
 - **Status**: **PASS**.
+
+---
+
+## 23. Verifikasi Pembangunan Desain Live Figma — Bagian Madania (13 Desember 2026)
+
+- **Target**: Membangun Design System (`SCHOLARAI Tokens` + komponen reusable) dan layar bagian Madania (`M1`, `M2`, `M3A`, `M3B`) langsung di Figma (`https://www.figma.com/design/0dS1ZiRvdorDswljhhd3Rl`) selaras dengan `index.html`.
+- **Hasil Verifikasi**:
+  - `create_new_file` + `use_figma` pada `3` halaman (`0:1`, `2:4`, `2:5`, batas maksimal Starter plan = `3` halaman): **PASS** (`3:18`, `6:4`, `6:214`, `6:284`, `6:414`).
+  - `get_screenshot` visual check:
+    - `00_Design_System_SCHOLARAI` (`3:18`): **PASS**
+    - `M1_Simulasi_dan_Hasil_Hybrid` (`6:4`, setelah perbaikan lebar 11-item checklist): **PASS**
+    - `M2_Modal_Detail_Katalog` (`6:214`, setelah perbaikan bullet auto-height): **PASS**
+    - `M3A_Akun_Saya` (`6:284`, setelah perbaikan transparansi banner): **PASS**
+    - `M3B_Panel_Admin_CRUD` (`6:414`): perbaikan kotak syarat (`7:9`, `height: 109`) berhasil diterapkan lewat `use_figma`, namun pengambilan screenshot ulang terhenti oleh batas kuota tool call MCP pada Figma Starter plan.
+- **Status**: **PASS** (`M3B` terverifikasi via node output `height: 109`, screenshot ulang belum diambil karena limit Starter plan).
+
+---
+
+## 24. Verifikasi Paket UI/UX Khusus Bagian Madania — Export `.fig`, PDF & PNG (13 Desember 2026)
+
+- **Target**: Memastikan `docs/ui-ux/figcraft/build_scholarai_mockups.py` menghasilkan paket UI/UX **khusus bagian Madania (`madaniaaldanita-blip`)** secara terpisah (`00 - Design System` + 5 frame: `M1`, `M2A`, `M2B`, `M3A`, `M3B`) beserta file siap import Figma (`SCHOLARAI_Madania.fig`), PDF, dan preview PNG tanpa clipping maupun duplikasi tata letak.
+- **Hasil Verifikasi**:
+  - `python -m py_compile d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py`: **PASS** (`exit code 0`).
+  - `python d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py`: **PASS** (`exit code 0`, `1091` perintah FigCraft).
+  - File output yang dihasilkan di `docs/ui-ux/figcraft/previews/`:
+    - `00_Design_System_SCHOLARAI.png` (`484.693` byte) — visual check **PASS**
+    - `M1_Hasil_Simulasi_Hybrid_Breakdown.png` (`469.374` byte) — visual check **PASS**
+    - `M2A_Cari_Beasiswa_Katalog.png` (`282.042` byte) — visual check **PASS**
+    - `M2B_Detail_Katalog_Modal.png` (`281.149` byte) — visual check **PASS**
+    - `M3A_Akun_Saya_dan_Dropdown.png` (`241.136` byte, pasca-perbaikan z-order dropdown di atas card `Ubah Password`) — visual check **PASS**
+    - `M3B_Panel_Admin_CRUD_dan_Log.png` (`477.055` byte) — visual check **PASS**
+    - `SCHOLARAI_Madania.fig` (`99.036` byte)
+    - `SCHOLARAI_Madania_All_Pages.pdf` (`244.521` byte)
+- **Status**: **PASS**.
+
+---
+
+## 25. Verifikasi Video Penjelasan Sistem & Pemutar Interaktif Bimbingan (13 Desember 2026)
+
+- **Target**: Memastikan `docs/SCHOLARAI_Video_Penjelasan_Bimbingan.mp4` dan `docs/SCHOLARAI_Video_Player_Bimbingan.html` tergenerasi utuh tanpa kerusakan frame maupun pemotongan teks.
+- **Hasil Verifikasi**:
+  - Render script (`build_explainer.py`): **PASS** (`Command exited with code 0`).
+  - `cv2.VideoCapture` check pada `docs/SCHOLARAI_Video_Penjelasan_Bimbingan.mp4`: **PASS** (`opened: True`, `2800` frame, `20.0 fps`, `1920x1080`, `103.772.122` byte, durasi `140.0` detik).
+  - Pemutar interaktif `docs/SCHOLARAI_Video_Player_Bimbingan.html`: tercipta utuh (`34.425` byte) dengan dukungan Web Speech API `id-ID` dan 6 Q&A dosen.
+  - Pemeriksaan visual sample frame (`video_frame_sample.png`, Bab 09): **PASS** (seluruh naskah narasi, kartu, dan alur terlihat rapi tanpa clipping).
+- **Status**: **PASS**.
+
+---
+
+## 26. Verifikasi Video Penjelasan Lengkap 14 Bab Bersuara Indonesia (13 Desember 2026)
+
+- **Target**: Memastikan `docs/SCHOLARAI_Video_Penjelasan_Lengkap_Bersuara.mp4` memuat seluruh 14 bab teknis secara mendalam dengan audio narasi Bahasa Indonesia yang valid serta pembaruan `docs/SCHOLARAI_Video_Player_Bimbingan.html`.
+- **Hasil Verifikasi**:
+  - Sintesis audio 14 bab (`edge-tts`, `id-ID-GadisNeural`): **PASS** (`bab01.mp3` s.d. `bab14.mp3` selesai tanpa error).
+  - Penggabungan `ffmpeg` H.264 + AAC ke `docs/SCHOLARAI_Video_Penjelasan_Lengkap_Bersuara.mp4`: **PASS** (`54.443.877` byte).
+  - Inspeksi stream `ffmpeg -i`: **PASS** (`Duration: 00:24:27.81`, `Video: h264 yuv420p 1920x1080 24 fps`, `Audio: aac 44100 Hz mono 119 kb/s`).
+  - Pembaruan `docs/SCHOLARAI_Video_Player_Bimbingan.html` (`52.346` byte) & `docs/SCHOLARAI_NotebookLM_Master_Brief.md` (`22.282` byte): **PASS**.
+  - Pemeriksaan visual sample frame Bab 13 (`video_v2_sample.png`): **PASS** (semua kartu, kotak kode/rumus, alur eksekusi, poin hafalan, dan naskah terbaca jelas; hanya ujung huruf `S)` pada pill judul kanan `PENJELASAN KE DOSEN (RINGKAS)` sedikit mepet tepi kanan pill tanpa mengganggu konten penjelasan).
+- **Status**: **PASS**.
+
+---
+
+## 27. Verifikasi Dokumen Word Panduan Belajar Bimbingan (14 Desember 2026)
+
+- **Target**: Memastikan `docs/Panduan_Belajar_Bimbingan_SCHOLARAI.docx` tersusun utuh dan dapat dibuka oleh library `python-docx`.
+- **Hasil Verifikasi**:
+  - Skrip pembentuk `build_word_guide.py`: **PASS** (`exit code 0`, `49.286` byte).
+  - Pembacaan struktur lewat `docx.Document()`: **PASS** (`61` paragraf, `17` tabel, `1` section).
+- **Status**: **PASS**.
+
+---
+
+## 28. Uji Pasca `git pull` (`e341e51`, 14 Desember 2026)
+
+- **Target**: Memastikan perubahan dari `origin/main` (`e341e51`: `index.html`, `landing.html`, `main.py`, `routers/admin.py`, `services/email_service.py`) terintegrasi aman tanpa konflik terhadap file kerja lokal.
+- **Hasil Pengujian**:
+  - `git pull --ff-only origin main`: **PASS** (`Updating 4df0f51..e341e51`).
+  - `python -m py_compile main.py routers/admin.py services/email_service.py`: **PASS** (`exit code 0`).
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **11/11 PASS** (`Ran 11 tests in 2.371s — OK`, menggunakan fallback SQLite karena layanan MySQL belum dinyalakan pada sesi ini).
+- **Status**: **PASS**.
+
+---
+
+## 29. Verifikasi PDF Lampiran Log Bimbingan 14 Desember 2026
+
+- **Target**: Memastikan `docs/Lampiran_Bimbingan_SCHOLARAI_14Des2026.pdf` siap diunggah ke portal log bimbingan dengan ukuran `<= 2 MB` serta tata letak rapi.
+- **Hasil Verifikasi**:
+  - Skrip `build_bimbingan_pdf.py`: **PASS** (`exit code 0`, `4` halaman, `1.015.986` byte / `992.2 KB`).
+  - Pemeriksaan visual halaman 1 & 3 (`pdf_p1.png`, `pdf_p3.png`): **PASS**.
+- **Status**: **PASS**.
+
+---
+
+## 30. Evaluasi 4 Metode (*Ablation Study*) & Metrik Kinerja Python (Kontribusi Madania, 14 Desember 2026)
+
+- **Target**: Menjalankan eksperimen Python pada dataset uji terkontrol (`40` profil x `12` beasiswa = `480` pasangan; `82` positif, `398` negatif) untuk membandingkan *Rule-Based Filtering Only*, *TF-IDF Cosine Only*, *Hybrid 1 (Filtering-First 60:40)*, dan *Hybrid 2 (Cosine-First 40:60)* menggunakan basis data SQLite terisolasi.
+- **Perintah Pengujian**:
+  - `python d:\TA\evaluation\build_dataset.py`
+  - `python d:\TA\evaluation\evaluate_methods.py`
+  - `python d:\TA\evaluation\plot_charts.py`
+- **Hasil Pengujian (`evaluation/evaluation_results.json`)**:
+  - **Rule-Based Filtering Only**: `TP=82, FP=18, TN=380, FN=0` | `Accuracy=96.25%`, `Precision=82.00%`, `Recall=100.00%`, `F1=90.11%` | `P@3=67.71%`, `R@3=88.49%` | `MAE=14.95`, `RMSE=20.30` | `Lat=1.44 ms` | `Div=12/12`.
+  - **TF-IDF Cosine Similarity Only**: `TP=63, FP=50, TN=348, FN=19` | `Accuracy=85.62%`, `Precision=55.75%`, `Recall=76.83%`, `F1=64.62%` | `P@3=56.25%`, `R@3=73.65%` | `MAE=46.93`, `RMSE=51.19` | `Lat=65.25 ms` | `Div=11/12`.
+  - **Hybrid 1 (Filtering-First 60:40, Terkalibrasi TF-IDF>=20% / Skor>=68%)**: `TP=77, FP=0, TN=398, FN=5` | **`Accuracy=98.96%`**, **`Precision=100.00%`**, `Recall=93.90%`, **`F1=96.86%`** | **`P@3=68.75%`**, **`R@3=89.53%`**, `MRR=1.0000` | **`MAE=5.69`**, **`RMSE=10.32`** | `Lat=16.44 ms` | **`Div=12/12` (`Entropy=0.9608`)**.
+  - **Hybrid 1 Ketat Produksi (`>=75%` / *Sangat Direkomendasikan*)**: `TP=56, FP=0, TN=398, FN=26` | `Accuracy=94.58%`, `Precision=100.00%`, `Recall=68.29%`, `F1=81.16%`.
+  - **Hybrid 2 (Cosine-First 40:60)**: `TP=63, FP=0, TN=398, FN=19` | `Accuracy=96.04%`, `Precision=100.00%`, `Recall=76.83%`, `F1=86.90%` | `P@3=60.42%`, `R@3=78.59%` | `MAE=22.65`, `RMSE=27.44` | `Lat=31.10 ms` | `Div=11/12`.
+- **Status**: **PASS**.
+
+---
+
+## 31. Verifikasi Penghilangan Angka `(>= 75%)` pada Pesan Saran (`services/recommendation_service.py`, 14 Desember 2026)
+
+- **Target**: Memastikan penghapusan teks `(>= 75%)` pada `alasan_ringkas` (`services/recommendation_service.py` baris `368`) tidak memengaruhi logika rekomendasi maupun keamanan aplikasi.
+- **Perintah Pengujian**:
+  - `python -m py_compile services/recommendation_service.py`
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`
+  - Verifikasi langsung `alasan_ringkas` untuk kasus `5/5` syarat dengan `draf_esai=""` pada Pertamina Sobat Bumi.
+- **Hasil Pengujian**:
+  - `python -m py_compile d:\TA\services\recommendation_service.py`: **PASS**.
+  - Simulasi langsung kasus `5/5` syarat pada Pertamina Sobat Bumi (`draf_esai=""`): **PASS** (`alasan_ringkas` kini berbunyi `"Lengkapi atau sesuaikan draf esai dengan tema beasiswa untuk meningkatkan skor kesesuaian rekomendasi."` tanpa angka `75%`).
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **`11/11` PASS** (`Ran 11 tests in 2.493s — OK`).
+- **Status**: **PASS**.
+
+---
+
+## 32. Uji Pasca-Pull `cc662b6`, Revisi Web Madania (`REV-M1..M3`), & Re-Run Evaluasi 4 Metode (`REV-M4`, 21 Desember 2026)
+
+- **Target**: Memverifikasi integrasi commit `cc662b6` (`salma12-blip`), penerapan revisi UI Tab Simulasi bagian Madania (`index.html`), serta sinkronisasi angka eksperimen 4 metode pasca pemisahan `ringkasan_proposal` dari `teks_untuk_tf_idf` (`services/recommendation_service.py:331`).
+- **Perintah & Hasil Pengujian**:
+  - `python -m py_compile main.py llm_evaluator.py routers/mahasiswa.py services/recommendation_service.py`: **PASS** (`exit code 0`).
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` (pada SQLite fallback karena MySQL lokal belum menyala): **`11/11` PASS** (`Ran 11 tests in 2.511s — OK`).
+  - `python d:\TA\evaluation\evaluate_methods.py` & `python d:\TA\evaluation\plot_charts.py`: **PASS** (`480` pasangan uji). Pembaruan angka pasca-`cc662b6`:
+    - **Hybrid 1 (Filtering-First 60:40)**: `TP=77, FP=0, TN=398, FN=5` | `Accuracy=98.96%`, `Precision=100.00%`, `Recall=93.90%`, `F1=96.86%` | `P@3=68.75%`, `R@3=89.53%`, `MRR=1.0000` | `MAE=5.79`, `RMSE=10.48` | `Lat=17.48 ms` (`P95=22.76 ms`) | `Div=12/12`.
+    - **Hybrid 1 Ketat Produksi (`>=75%`)**: `TP=55, FP=0, TN=398, FN=27` | `Accuracy=94.38%`, `Precision=100.00%`, `Recall=67.07%`, `F1=80.29%`.
+  - Pemeriksaan lanjutan pasca-penyeragaman rasio `X/Y` pada `#resTopTerstruktur`, Detail Riwayat, dan Log Riwayat Admin (`index.html`):
+    - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **`11/11` PASS** (SQLite fallback).
+    - Pemeriksaan sintaks JS via `node --check` belum dijalankan karena `node.exe` tidak terinstal di lingkungan lokal saat ini.
+- **Status**: **PASS** (backend & evaluasi Python 100% lulus; uji klik browser menunggu penggabungan tugas Salma `REV-S1..S4`).
+
+---
+
+## 33. Uji TF-IDF-Guided AI Coaching, Fallback Offline Terstruktur, & Upgrade UI Hasil Simulasi (21 Desember 2026)
+
+- **Target**: Memastikan penambahan deteksi gap kata kunci Sastrawi (`analisis_kata_kunci_esai`), penyuntikan fokus TF-IDF ke prompt AI & fallback offline (`llm_evaluator.py`), serta pembaruan tampilan hasil simulasi (`index.html`) berjalan tanpa regresi pada aturan kelayakan maupun unit test.
+- **Hasil Pengujian**:
+  - `python -m py_compile text_processing.py llm_evaluator.py services/recommendation_service.py`: **PASS** (`exit code 0`).
+  - Uji fungsi `analisis_kata_kunci_esai()` + `_offline_tfidf_feedback()` dengan esai contoh `"Saya memimpin organisasi mahasiswa..."`: **PASS** — kata `"memimpin"` terdeteksi cocok dengan kata kunci `"kepemimpinan"` dan kata kunci kosong (`"energi"`) otomatis masuk ke saran perbaikan terstruktur.
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` (mencakup asersi baru `kata_kunci_cocok`, `kata_kunci_saran`, `keselarasan_tema`; berjalan pada SQLite fallback): **11/11 PASS** (`Ran 11 tests in 1.743s — OK`).
+  - Pemeriksaan ID elemen DOM baru pada `index.html`: **PASS** (`MISSING_DOM_IDS: []`).
+- **Catatan**: Pengujian visual & fungsional dilanjutkan secara live via Chrome E2E (`25d16e08-1c27-4554-ace0-6b51069d1727`) dan verifikasi ulang Playwright headless terhadap `http://127.0.0.1:8000/app` (lihat bagian 34).
+- **Status**: **PASS**.
+
+---
+
+## 34. Audit E2E Live Browser & Perbaikan 5 Temuan UI (21 Desember 2026)
+
+- **Target**: Memvalidasi seluruh alur web terbaru di browser nyata (`1440x900`) — login mahasiswa, simulasi layak + wajib esai (`D3`/`D4`), chip TF-IDF, kartu ulasan AI terstruktur, modal `Detail Riwayat`, peringatan IPK rendah (`0/12` layak), `Logout`, serta `Panel Admin` (navbar 6 tab & tabel `Log Riwayat Simulasi Mahasiswa`).
+- **Temuan Putaran 1 (Live Chrome E2E) & Perbaikan (`index.html`)**:
+  1. Heading markdown `**Sudah Baik**` dkk. dari respons AI Cloud tampil mentah (karena urutan regex `.replace(/^[-*•]\s*/, '')` sebelum `.replace(/\*\*/g, '')`) -> diperbaiki di `renderAiFeedbackHtml()` + `formatMarkdownSafe()` (sanitasi `escapeHtml()` dulu baru `<strong>...</strong>`).
+  2. Badge sumber AI selalu bertuliskan `TF-IDF Guided` -> dijadikan dinamis (`#resTopAiSourceBadge`: `AI Cloud + TF-IDF` / `Fallback TF-IDF Lokal` / `Info Evaluasi`).
+  3. Kartu `PERINGKAT #1` pada `#resultsSummaryStrip` memotong rasio `(5/5)` -> dipisah menjadi `#sumTopName` (`truncate`) dan pill `#sumTopRatio` (`shrink-0`).
+  4. Hasil simulasi lama tetap muncul setelah logout -> `setUserLoggedOut()` kini me-reset `currentSimulationResult` dan menampilkan `#resultsEmptyState`.
+  5. Nilai input IPK sempat memuat float panjang (`3.450000047683716`) dan navbar Admin 6 tab membungkus 2 baris -> diformat `toFixed(2)` (`#mhs_ipk`, `#profilIpk`, detail riwayat) serta `.tab-btn` desktop diberi `whitespace-nowrap`.
+- **Hasil Verifikasi Ulang Akhir**:
+  - `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v`: **`11/11` PASS** (`Ran 11 tests in 1.783s — OK`, SQLite fallback).
+  - **Playwright E2E (`1440x900`, `http://127.0.0.1:8000/app`):** **PASS**
+    - `SIM_IPK_VAL: '3.45'` | `PROF_IPK_VAL: '3.45'`.
+    - Peringkat #1 `Beasiswa Pertamina Sobat Bumi`: `5/5`, `#resultsSummaryStrip` menampilkan pill `5/5` utuh, `#resTopTfidfTopicsBox` tampil (`3/7 Fokus Terdeteksi` dengan chip hijau & kuning).
+    - `#resTopAiFeedback`: **`3` kartu HTML berwarna terstruktur** (*Sudah Baik*, *Bagian yang Perlu Diubah*, *Saran Kalimat Pengganti*), **`AI_BADGE: AI Cloud + TF-IDF`**, **`HAS_RAW_STARS: False`** *(kemunculan `%` tunggal hanya di kalimat contoh `"15%"` dari saran esai AI, bukan skor sistem)*.
+    - `Logout`: `#resultsContainer` tersembunyi & `#resultsEmptyState` tampil kembali.
+    - `Panel Admin`: seluruh **6 tab navbar desktop tampil 1 baris** (`h: 28px`), header kolom log `SYARAT TERPENUHI`, isi baris memakai format `X/Y syarat` tanpa `%`.
+    - `PAGE_ERRORS: []` *(hanya 401 awal `/api/auth/me` sebelum login dan 404 resource non-kritis)*; seluruh baris riwayat uji `Madania Uji*` dibersihkan dari `scholarai.db` (`CLEANED_TEST_ROWS: 4` + `1`).
+- **Sisa Di Luar Bagian Madania**: Item `REV-S1..S4` milik Salma (`landing.html`, tombol `KIP/Afirmasi`, visibilitas proposal `S1` DASS, Tab TF-IDF) belum diubah sesuai pembagian tugas di `docs/RENCANA_REVISI_MADANIA_SALMA.md`.
+- **Status**: **PASS**.

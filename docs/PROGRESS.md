@@ -243,3 +243,146 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
     - **Bagian Madania (`madaniaaldanita-blip`)**: `M1_Hasil_Simulasi_Hybrid_Breakdown.png`, `M2_Detail_Katalog_Modal.png`, `M3_Akun_Saya_dan_Panel_Admin.png`
     - **Bagian Salma (`salma12-blip`)**: `S1_Landing_Page_Publik.png`, `S2_Auth_Login_OTP_Reset_Password.png`, `S3_Form_Simulasi_Katalog_Komparasi_TFIDF.png`
 - **Verifikasi**: `python d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py` (`1032` perintah FigCraft selaras layout web asli `landing.html` & `index.html`, `7` PNG ter-export) dan `python -m py_compile d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py` (`exit code 0`), serta verifikasi visual langsung pada seluruh `7` PNG hasil render.
+
+---
+
+## [2026-12-13] Pembuatan Desain Langsung di Figma (`SCHOLARAI UI-UX — Bagian Madania`)
+- **URL Figma**: `https://www.figma.com/design/0dS1ZiRvdorDswljhhd3Rl` (`fileKey: 0dS1ZiRvdorDswljhhd3Rl`, akun `madania.33424012@mhs.polines.ac.id`)
+- **Isi Desain (`3` Halaman Figma Starter)**:
+  1. `00 - Design System` (`0:1`): koleksi variable `SCHOLARAI Tokens` (`15` token warna), tipografi `Playfair Display` & `Plus Jakarta Sans`, `4` komponen tombol reusable (`Button/Primary Navy`, `Button/Emerald CTA`, `Button/Secondary Outline`, `Button/Danger Logout`), dan badge status.
+  2. `M1 & M2 - Simulasi & Detail Katalog` (`2:4`): frame `M1_Simulasi_dan_Hasil_Hybrid` (`6:4`, lengkap dengan Hero Banner, Form Kiri, Peringkat #1, `11` checklist, Transparansi Alasan & Perhitungan, Ulasan AI Evaluator, Peringkat Lainnya) dan `M2_Modal_Detail_Katalog` (`6:214`, modal Dexa Award DASS).
+  3. `M3 - Akun Saya & Panel Admin` (`2:5`): frame `M3A_Akun_Saya` (`6:284`, banner profil, form Profil Akademik Tersimpan, Ubah Password, tabel Riwayat Simulasi Saya) dan `M3B_Panel_Admin_CRUD` (`6:414`, Hero Admin, `4` kartu statistik, tabel CRUD `12` beasiswa, modal Tambah/Edit `Semester 1–14` & `Wajib Proposal Penelitian`).
+- **Verifikasi**: Screenshot visual via `get_screenshot` lolos pada `00 - Design System` (`3:18`), `M1` (`6:4`), `M2` pasca-perbaikan (`6:214`), dan `M3A` (`6:284`); perbaikan tinggi kotak syarat pada `M3B` (`7:9`, `height: 109`) berhasil diterapkan via `use_figma`, sementara screenshot ulang `M3B` tertahan batas kuota tool call Figma Starter plan.
+
+---
+
+## [2026-12-13] Pembaruan Paket UI/UX Khusus Bagian Madania (5 Frame Lengkap + Export `.fig` & PDF)
+- **File dibuat/diperbarui**: `docs/ui-ux/figcraft/build_scholarai_mockups.py`, `docs/ui-ux/figcraft/scholarai_madania.figcraft`, `docs/ui-ux/DASHBOARD_DESIGN_ANALYSIS.md`, serta output di `docs/ui-ux/figcraft/previews/` (`00_Design_System_SCHOLARAI.png`, `M1_Hasil_Simulasi_Hybrid_Breakdown.png`, `M2A_Cari_Beasiswa_Katalog.png`, `M2B_Detail_Katalog_Modal.png`, `M3A_Akun_Saya_dan_Dropdown.png`, `M3B_Panel_Admin_CRUD_dan_Log.png`, `SCHOLARAI_Madania.fig`, `SCHOLARAI_Madania_All_Pages.pdf`).
+- **Perubahan**:
+  - Memfokuskan paket UI/UX FigCraft/Figma **khusus bagian Madania (`madaniaaldanita-blip`)** tanpa mencampurkan layar Salma agar dapat langsung diimpor ke Figma maupun dilampirkan terpisah pada laporan.
+  - Melengkapi fitur milik Madania dari riwayat Git (`3fef2a9`, `4e1af67`, `ff54468`, `ee3a8c2`, `897e835`) menjadi **5 frame layar lengkap + 1 Design System**:
+    - `M1_Hasil_Simulasi_Hybrid_Breakdown`
+    - `M2A_Cari_Beasiswa_Katalog` (halaman penuh `Cari & Eksplorasi Beasiswa` dengan filter lengkap, Pilihan Cepat, dan grid 6 kartu 2x2)
+    - `M2B_Detail_Katalog_Modal` (Modal Ketentuan Resmi DASS di atas latar `Cari Beasiswa`)
+    - `M3A_Akun_Saya_dan_Dropdown` (dengan Navbar Account Dropdown Menu terbuka di kanan atas, Banner Akun, Profil Tersimpan, Ubah Password, dan Riwayat Simulasi Saya)
+    - `M3B_Panel_Admin_CRUD_dan_Log` (Hero Admin, 4 statistik, Master CRUD 12 beasiswa, Modal Tambah/Edit Smt 1–14, serta tabel penuh `Log Riwayat Simulasi Mahasiswa` 7 kolom).
+  - Membersihkan preview lama/bagian Salma di `docs/ui-ux/figcraft/previews/` agar direktori output hanya memuat aset bagian Madania.
+- **Verifikasi**: `python -m py_compile` PASS (`exit code 0`), `python d:\TA\docs\ui-ux\figcraft\build_scholarai_mockups.py` PASS (`1091` perintah FigCraft), `SCHOLARAI_Madania.fig` (`99.036` byte) & `SCHOLARAI_Madania_All_Pages.pdf` (`244.521` byte) ter-export, serta pemeriksaan visual langsung pada seluruh `6` PNG hasil render dinyatakan bersih tanpa clipping atau tabrakan elemen.
+
+---
+
+## [2026-12-13] Video Penjelasan Sistem & Pemutar Narasi Bimbingan TA
+- **File dibuat**: `docs/SCHOLARAI_Video_Penjelasan_Bimbingan.mp4`, `docs/SCHOLARAI_Video_Player_Bimbingan.html`.
+- **Perubahan**:
+  - Menyusun penjelasan menyeluruh 10 Bab persiapan bimbingan dosen: latar belakang masalah, arsitektur 3 lapis (Frontend/Backend/Database), peran Frontend (`landing.html` & `index.html` + `fetch()`), 5 fungsi inti Backend (`main.py`, `routers/`, `services/`), alur end-to-end `POST /api/simulasi-rekomendasi`, algoritma Rule-Based + TF-IDF Sastrawi (60:40 vs 100%), peran AI Evaluator opsional (`llm_evaluator.py`), database & isolasi riwayat, mekanisme pembaruan data manual terkontrol (`Panel Admin CRUD` + `sync_default_beasiswa_non_destructive()`), serta simulasi Tanya-Jawab dosen.
+  - Merender video Full HD `1920x1080` (`140.0` detik, `2800` frame @ `20 fps`, codec `mp4v`) dan pemutar HTML interaktif dengan narasi suara Bahasa Indonesia (`Web Speech API id-ID`).
+- **Verifikasi**: `cv2.VideoCapture` memverifikasi file MP4 valid (`2800` frame, `1920x1080`, `20.0 fps`), ukuran `103.772.122` byte, HTML player `34.425` byte, dan pemeriksaan visual sample frame Bab 09 mengonfirmasi tata letak terbaca rapi tanpa teks terpotong.
+
+---
+
+## [2026-12-13] Upgrade Video Penjelasan Lengkap 14 Bab Bersuara Indonesia (`24m 27s`, H.264 + AAC) & Materi NotebookLM
+- **File dibuat/diperbarui**: `docs/SCHOLARAI_Video_Penjelasan_Lengkap_Bersuara.mp4`, `docs/SCHOLARAI_Video_Player_Bimbingan.html`, `docs/SCHOLARAI_NotebookLM_Master_Brief.md`.
+- **Perubahan**:
+  - Memperluas cakupan penjelasan menjadi **14 Bab mendalam** meliputi: masalah nyata & posisi sistem, analogi arsitektur 3 lapis, isi detail `landing.html` & 6 tab `index.html`, cara komunikasi JS `fetch()` vs `localStorage`, fungsi `main.py` & 4 router modular, keamanan `PBKDF2-SHA256` / cookie `HMAC-SHA256` `HttpOnly` / OTP / RBAC `401`/`403`, tracing end-to-end 1 klik `POST /api/simulasi-rekomendasi`, 11 indikator Rule-Based adaptif, pipeline TF-IDF + Sastrawi (`text_processing.py`), contoh hitung nyata Hybrid `60:40` vs `100% Rule-Based`, peran opsional AI (`llm_evaluator.py`), database 3 tabel + auto-fallback SQLite, mekanisme pembaruan data manual terkontrol (`Panel Admin CRUD` + `sync_default_beasiswa_non_destructive()` + snapshot JSON `hasil_lengkap_json` + status `"Tidak Dipantau"`), serta 6 simulasi Tanya-Jawab dosen.
+  - Menyintesis suara narator Bahasa Indonesia (`edge-tts`, voice `id-ID-GadisNeural`) untuk seluruh 14 bab dan menggabungkannya menggunakan `ffmpeg` (`imageio-ffmpeg`) menjadi MP4 `1920x1080` (`H.264` + `AAC 44100 Hz`), serta memperbarui pemutar HTML interaktif ke 14 bab dan menyusun naskah sumber siap tempel untuk NotebookLM.
+- **Verifikasi**: `ffmpeg -i` memverifikasi video valid berdurasi `00:24:27.81` (`54.443.877` byte, video `h264 1920x1080 24 fps`, audio `aac 44100 Hz mono 119 kb/s`), pemutar HTML (`52.346` byte), brief NotebookLM (`22.282` byte), serta inspeksi visual sample frame Bab 13 (`video_v2_sample.png`).
+
+---
+
+## [2026-12-14] Pembuatan Dokumen Word Panduan Belajar Bimbingan (`Panduan_Belajar_Bimbingan_SCHOLARAI.docx`)
+- **File dibuat**: `docs/Panduan_Belajar_Bimbingan_SCHOLARAI.docx`.
+- **Perubahan**:
+  - Menyusun panduan belajar bimbingan tugas akhir dalam bahasa santai dan mudah dipahami, lengkap dengan analogi restoran untuk arsitektur 3 lapis (Frontend/Backend/Database), tabel pemetaan file proyek, cara kerja `fetch()` vs `localStorage`, fungsi 4 router FastAPI & keamanan (`PBKDF2-SHA256`, cookie `HMAC-SHA256` `HttpOnly`, OTP, RBAC `401`/`403`), tracing 1 klik simulasi, algoritma Rule-Based 11 syarat + TF-IDF Sastrawi + contoh hitung `60:40` vs `100% Rule-Based`, peran AI opsional, mekanisme pembaruan data manual terkontrol (`Panel Admin CRUD` real-time + startup sync `main.py` + snapshot JSON), serta bank 6 Tanya-Jawab dosen + 4 kalimat yang perlu dihindari.
+- **Verifikasi**: Generasi `python-docx` PASS (`49.286` byte) dan verifikasi baca ulang `Document()` mengonfirmasi `61` paragraf, `17` tabel terformat (tabel data, banner cover, serta kotak callout & tanya-jawab), dan `1` section tanpa error.
+
+---
+
+## [2026-12-14] Sinkronisasi `git pull` (`e341e51`)
+- **Commit ditarik (`4df0f51..e341e51`, *fast-forward*)**: `e341e51` oleh `salma12-blip` (`fix: sinkronisasi proposal penelitian S1-S3, skor hybrid %, sanitasi OTP, dan copy LLM`).
+- **File diperbarui dari remote**: `index.html`, `landing.html`, `main.py`, `routers/admin.py`, `services/email_service.py`.
+- **Ringkasan perubahan**:
+  - Input proposal penelitian di `index.html` diperluas untuk jenjang `S1`, `S2`, dan `S3` (termasuk label checklist khusus `Proposal Riset Kesehatan` untuk Dexa Award DASS), serta penambahan baris `Proposal Penelitian` pada tab Komparasi dan mapping katalog.
+  - Tampilan angka besar kartu hasil Top #1 dan daftar peringkat lainnya menampilkan persentase skor (`Skor Hybrid` / `Skor Rule-Based`), sementara rasio syarat tetap tampil pada sub-detail.
+  - `routers/admin.py` kini menyimpan field `wajib_proposal_penelitian` pada `POST`/`PUT`, dan `main.py` menandai `wajib_proposal_penelitian = 1` pada migrasi untuk Darma Pancasila & Dexa Award.
+  - `services/email_service.py` menambahkan sanitasi `html.escape(nama_lengkap)` pada template HTML email OTP; `landing.html` dan footer `index.html` diselaraskan ke teks `Cloud LLM (Groq/Gemini) / Ollama`.
+- **Verifikasi**: `python -m py_compile main.py routers/admin.py services/email_service.py` PASS (`exit code 0`), dan `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` **11/11 PASS** (`Ran 11 tests in 2.371s — OK`, berjalan di SQLite fallback karena MySQL lokal belum menyala saat pengujian).
+
+---
+
+## [2026-12-14] Pembuatan PDF Lampiran Log Bimbingan 14 Desember 2026 (`< 2 MB`)
+- **File dibuat**: `docs/Lampiran_Bimbingan_SCHOLARAI_14Des2026.pdf`.
+- **Perubahan**:
+  - Menyusun dokumen lampiran 4 halaman A4 siap unggah (`992.2 KB`, di bawah batas `2 MB`) berisi poin arahan revisi dosen (14/12/2026), tabel perbandingan perbaikan kode sebelum vs sesudah (`1234e5d` & `e341e51`), bukti uji simulasi web aktual (`4/5` vs `5/5` syarat) & katalog Cari Beasiswa, serta dokumentasi antarmuka `M1` dan `M3B`.
+- **Verifikasi**: Generasi PDF (`build_bimbingan_pdf.py`) PASS (`exit code 0`, `4` halaman, `1.015.986` byte / `992.2 KB`), serta pemeriksaan visual pada `pdf_p1.png` dan `pdf_p3.png` bersih tanpa teks terpotong.
+
+---
+
+## [2026-12-14] Eksperimen Evaluasi 4 Metode, Metrik Kinerja Python, Grafik, & Dokumentasi Bab IV (Bagian Madania)
+- **File dibuat**:
+  - `evaluation/build_dataset.py`, `evaluation/data_uji_scholarai.csv`, `evaluation/ground_truth_pairs.csv` (`40` profil x `12` beasiswa = `480` pasangan uji; `82` positif, `398` negatif).
+  - `evaluation/evaluate_methods.py`, `evaluation/evaluation_results.json`, `evaluation/evaluation_summary_4_methods.csv`, `evaluation/evaluation_detailed_predictions.csv`.
+  - `evaluation/plot_charts.py` -> `evaluation/charts/chart_01_perbandingan_metrik.png`, `chart_02_confusion_matrix_4_metode.png`, `chart_03_mae_rmse_latency.png`.
+  - `docs/EVALUASI_4_METODE_BAB_IV_MADANIA.md` dan `docs/Dokumentasi_Evaluasi_Madania_Bab_IV.docx`.
+- **Ringkasan hasil**:
+  - Mengukur 4 metode (*Rule-Based Only*, *TF-IDF Cosine Only*, *Hybrid 1 Filtering-First 60:40*, *Hybrid 2 Cosine-First 40:60*) menggunakan `Confusion Matrix`, `Accuracy`, `Precision`, `Recall`, `Specificity`, `F1-Score`, `Precision@3/5`, `Recall@3/5`, `MRR`, `MAE`, `RMSE`, `Latensi`, `Diversity`, dan analisis kalibrasi ambang produksi (`>=75%` vs `>=68%` vs `>=60%`).
+  - Menyusun pembahasan Bab IV siap pakai + klarifikasi tegas bahwa skor `%` adalah skor kesesuaian profil terhadap syarat & kata kunci, bukan probabilitas kelulusan `100%`.
+- **Verifikasi**: Eksperimen 4 metode & 3 grafik PNG PASS, dokumen Word diverifikasi terbaca, serta pencatatan lengkap ditambahkan ke `docs/TESTING_REPORT.md`.
+
+---
+
+## [2026-12-14] Penghilangan Angka Ambang Internal `(>= 75%)` dari Teks Saran Web
+- **File diubah**: `services/recommendation_service.py` (baris `368`).
+- **Perubahan**:
+  - Mengubah teks `alasan_ringkas` ketika `wajib_esai` dan `score_text_sim < 37.5` agar tidak menampilkan angka ambang internal `(>= 75%)` pada antarmuka pengguna (`"Lengkapi atau sesuaikan draf esai dengan tema beasiswa untuk meningkatkan skor kesesuaian rekomendasi."`), sementara logika batas `hybrid_score >= 75` tetap berjalan di backend.
+- **Verifikasi**: `python -m py_compile services/recommendation_service.py` PASS dan unit test regresi PASS.
+
+---
+
+## [2026-12-14] Pembuatan Google Docs Online Dokumentasi Revisi & Evaluasi Bab IV (Madania)
+- **Link Google Docs (`daniamada2@gmail.com`)**: `https://docs.google.com/document/d/1RlF1zajYo-rPB2HVDE-0-SXLvTIKZ5vlEbvGucVp8Pw/edit`
+- **Isi dokumen**: Ringkasan revisi 14 Desember 2026, pembagian tugas Madania vs Salma, posisi Excel Polines (`data alumni/`), dataset uji `480` pasangan, 4 tabel terformat (*auto-fit*), 3 grafik PNG tersemat (`chart_01`, `chart_02`, `chart_03`), narasi Bab IV, dan klarifikasi makna skor `%`.
+- **Verifikasi**: `gdocs mutate import-md`, `gdocs mutate insert-image-from-file` (`3/3` gambar terpasang, `list-images` & `word-count`: `1304` kata, `9375` karakter, `205` baris), dan `gdocs readonly get-url` **PASS**.
+
+---
+
+## [2026-12-21] Ekstraksi Transkrip Lengkap Video Bimbingan `20261214_113326.mp4` (`33m 54s`) & Rencana Pembagian Revisi
+- **File dibuat**: `docs/Transkrip_Bimbingan_14Des2026.md`, `docs/RENCANA_REVISI_MADANIA_SALMA.md`.
+- **Perubahan**:
+  - Mengekstrak jalur audio penuh dari video rekaman konsultasi bimbingan `20261214_113326.mp4` (`00:33:54.43`) dan menyusun transkrip verbatim lengkap berbahasa Indonesia–Jawa dari menit `00:00` hingga `33:54`, dilengkapi tabel indeks topik dan pemisahan jelas antara sesi tanya-jawab teknis bimbingan dan jeda obrolan santai ruangan.
+  - Menyusun dokumen spesifikasi pembagian revisi pasca-pull `cc662b6` secara eksak untuk **Salma** (`REV-S1` s.d. `REV-S4`) dan **Madania** (`REV-M1` s.d. `REV-M4`) lengkap dengan target file/baris, teks sebelum–sesudah, dan batasan anti-improvisasi.
+- **Verifikasi**: Audit penuh 4 segmen audio (`00:00–09:20`, `09:20–18:40`, `18:40–28:00`, `28:00–33:54`) selesai dan dokumen spesifikasi diverifikasi terbaca utuh.
+
+---
+
+## [2026-12-21] Sinkronisasi `git pull` (`cc662b6`) & Eksekusi Revisi Bagian Madania (`REV-M1` s.d. `REV-M4`)
+- **Commit ditarik (`e341e51..cc662b6`, *fast-forward*)**: `cc662b6` oleh `salma12-blip` (tampilan rasio syarat `X/Y`, pemisahan proposal dari TF-IDF, dan evaluasi AI terstruktur pada `index.html`, `llm_evaluator.py`, `main.py`, `routers/mahasiswa.py`, `services/recommendation_service.py`).
+- **File diubah (Bagian Madania)**: `index.html`, `evaluation/evaluation_results.json`, `evaluation/evaluation_summary_4_methods.csv`, `evaluation/evaluation_detailed_predictions.csv`, `evaluation/charts/*`, `docs/EVALUASI_4_METODE_BAB_IV_MADANIA.md`, `docs/TESTING_REPORT.md`, `docs/RENCANA_REVISI_MADANIA_SALMA.md`.
+- **Perubahan (`REV-M1` s.d. `REV-M4`)**:
+  - `REV-M1`: Menambahkan keterangan sumber data kurasi manual admin (12 beasiswa BUMN/swasta, bukan *crawling*, di luar LPDP/KIP-K) pada banner hero Tab Simulasi `index.html`.
+  - `REV-M2`: Menambahkan catatan arti rasio syarat `X/Y` di kotak `#resTopTransparencyBox` serta menyeragamkan 3 sisa tampilan persentase (`#resTopTerstruktur`, daftar peringkat Modal Detail Riwayat, dan tabel Log Riwayat Admin) ke format `X/Y`.
+  - `REV-M3`: Menambahkan banner peringatan `#resNoMatchBanner` di `#resultsContainer` serta toggle di `renderSimulationUI()` apabila tidak ada satu pun beasiswa yang memenuhi 100% syarat wajib.
+  - `REV-M4`: Menjalankan ulang `evaluate_methods.py` dan `plot_charts.py` pasca-`cc662b6` lalu menyelaraskan angka metrik pada `EVALUASI_4_METODE_BAB_IV_MADANIA.md` dan `TESTING_REPORT.md`.
+- **Verifikasi**: `python -u -m unittest tests/test_akun_saya.py tests/test_security_sqli.py -v` -> **11/11 PASS** (SQLite fallback), serta re-run eksperimen Python `480` pasangan uji PASS. Bagian Salma (`REV-S1` s.d. `REV-S4`) tidak diubah agar bebas konflik Git.
+
+---
+
+## [2026-12-21] Peningkatan TF-IDF-Guided AI Coaching & UI Hasil Simulasi (`index.html`, `text_processing.py`, `llm_evaluator.py`, `services/recommendation_service.py`)
+- **File diubah**: `text_processing.py`, `llm_evaluator.py`, `services/recommendation_service.py`, `index.html`, `tests/test_akun_saya.py`.
+- **Perubahan**:
+  - `text_processing.py`: Menambahkan `analisis_kata_kunci_esai()` untuk mendeteksi fokus kata kunci resmi yang sudah muncul (*stemming* Sastrawi) vs yang belum muncul pada draf esai tanpa mengubah fungsi skor `hitung_text_similarity()`.
+  - `services/recommendation_service.py`: Menambahkan `kata_kunci_cocok`, `kata_kunci_saran`, dan label kualitatif `keselarasan_tema` ke `detail_evaluasi`, menyuntikkan hasil TF-IDF ke `evaluasi_esai_ollama()`, serta mengoptimalkan stemming esai agar cukup sekali per simulasi.
+  - `llm_evaluator.py`: Menyuntikkan gap kata kunci TF-IDF ke `_build_prompt()` agar saran kalimat pengganti AI tepat sasaran, serta menambahkan `_offline_tfidf_feedback()` terstruktur apabila layanan AI eksternal tidak tersedia.
+  - `index.html`: Menambahkan ringkasan eksekutif `#resultsSummaryStrip`, progress bar rasio `X/Y` (tanpa `%`), kotak pemetaan chip fokus tema TF-IDF Sastrawi (`#resTopTfidfTopicsBox`), parser kartu ulasan AI terstruktur (`renderAiFeedbackHtml()`), filter daftar peringkat lainnya (`Semua | Direkomendasikan | Belum Memenuhi`), dan perbaikan bug deteksi `hasEsaiFilled` langsung dari input esai.
+- **Verifikasi**: `py_compile` PASS, `tests/test_akun_saya.py` + `tests/test_security_sqli.py` **11/11 PASS** (`Ran 11 tests in 1.743s`, SQLite fallback), `MISSING_DOM_IDS: []`, dan uji langsung `analisis_kata_kunci_esai` + `_offline_tfidf_feedback` PASS.
+
+---
+
+## [2026-12-21] Audit Live Browser E2E & Perbaikan 5 Temuan UI (`index.html`)
+- **File diubah**: `index.html`, `docs/TESTING_REPORT.md`, `docs/PROGRESS.md`.
+- **Perbaikan pasca-uji E2E**:
+  - Memperbaiki urutan regex pada `renderAiFeedbackHtml()` + `formatMarkdownSafe()` agar heading markdown AI (`**Sudah Baik**`, `**Bagian yang Perlu Diubah**`, `**Saran Kalimat Pengganti**`) terurai bersih menjadi 3 kartu berwarna HTML tanpa `**` mentah.
+  - Menjadikan badge sumber AI (`#resTopAiSourceBadge`) dinamis (`AI Cloud + TF-IDF` / `Fallback TF-IDF Lokal` / `Info Evaluasi`).
+  - Memisahkan `#sumTopName` dan pill `#sumTopRatio` (`5/5`) pada `#resultsSummaryStrip` agar tidak terpotong.
+  - Mereset `#resultsContainer` ke `#resultsEmptyState` saat logout di `setUserLoggedOut()`.
+  - Memformat input IPK 2 desimal (`toFixed(2)`) pada prefill simulasi, profil, dan muat ulang riwayat, serta merapikan 6 tab navbar Admin menjadi 1 baris (`whitespace-nowrap`, `h: 28px`).
+- **Verifikasi**: `tests/test_akun_saya.py` + `tests/test_security_sqli.py` **11/11 PASS** (`Ran 11 tests in 1.783s`, SQLite fallback), verifikasi Playwright E2E `1440x900` PASS (`AI_CARDS_COUNT: 3`, `HAS_RAW_STARS: False`, `PAGE_ERRORS: []`, `CLEANED_TEST_ROWS` tuntas), dan inspeksi visual screenshot `e2e_fix_results.png` bersih.

@@ -65,27 +65,27 @@
       </div>
 
       <!-- Module Navigation Tabs (Desktop) -->
-      <nav class="hidden lg:flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-full border border-slate-200 text-xs font-semibold">
-        <button onclick="switchTab('simulasi')" id="tab-btn-simulasi" class="tab-btn px-4 py-2 rounded-full bg-[#002D62] text-white shadow-sm transition">
-          <i class="fa-solid fa-calculator mr-1.5"></i> Simulasi Rekomendasi
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200 text-xs font-semibold shrink-0">
+        <button onclick="switchTab('simulasi')" id="tab-btn-simulasi" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-full bg-[#002D62] text-white shadow-sm transition">
+          <i class="fa-solid fa-calculator mr-1"></i> Simulasi Rekomendasi
         </button>
-        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="tab-btn px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition">
-          <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Cari Beasiswa
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 hover:text-[#002D62] transition">
+          <i class="fa-solid fa-magnifying-glass mr-1"></i> Cari Beasiswa
         </button>
-        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="tab-btn px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition">
-          <i class="fa-solid fa-code-compare mr-1.5"></i> Komparasi
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 hover:text-[#002D62] transition">
+          <i class="fa-solid fa-code-compare mr-1"></i> Komparasi
         </button>
         <!-- Tab Akun Saya: Tersembunyi secara default, muncul saat user sudah login -->
-        <button onclick="switchTab('akun')" id="tab-btn-akun" class="tab-btn hidden px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
+        <button onclick="switchTab('akun')" id="tab-btn-akun" class="tab-btn hidden whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
           <i class="fa-solid fa-user-gear"></i>
           <span>Akun Saya</span>
         </button>
         <!-- Tab TF-IDF: Tersembunyi secara default, hanya muncul saat login sebagai Administrator -->
-        <button onclick="switchTab('tfidf')" id="tab-btn-tfidf" class="tab-btn hidden px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
-          <i class="fa-solid fa-brain mr-1.5"></i> Eksplorasi TF-IDF
+        <button onclick="switchTab('tfidf')" id="tab-btn-tfidf" class="tab-btn hidden whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
+          <i class="fa-solid fa-brain mr-1"></i> Eksplorasi TF-IDF
         </button>
         <!-- Tab Admin: Tersembunyi secara default, hanya muncul saat login sebagai Administrator -->
-        <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn hidden px-4 py-2 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
+        <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn hidden whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 hover:text-[#002D62] transition items-center gap-1.5">
           <i class="fa-solid fa-shield-halved text-[#FDB813]"></i>
           <span>Panel Admin</span>
         </button>
@@ -176,7 +176,7 @@
             <span class="italic text-[#FDE047] font-light">Mahasiswa Perguruan Tinggi</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-200 font-light leading-relaxed">
-            Sistem menggunakan <strong>Adaptive Hybrid Filtering</strong>: verifikasi kriteria terstruktur + kemiripan teks TF-IDF Sastrawi untuk beasiswa bersyarat esai/proposal, serta <strong>Rule-Based Filtering</strong> untuk beasiswa tanpa syarat esai.
+            Sistem menggunakan <strong>Adaptive Hybrid Filtering</strong>: verifikasi kriteria terstruktur + kemiripan teks TF-IDF Sastrawi untuk beasiswa bersyarat esai/proposal, serta <strong>Rule-Based Filtering</strong> untuk beasiswa tanpa syarat esai. Data syarat berasal dari 12 beasiswa BUMN dan swasta yang dikurasi manual oleh admin ke basis data sistem (bukan crawling otomatis dan tidak mencakup LPDP/KIP-K).
           </p>
         </div>
       </div>
@@ -380,16 +380,56 @@
           </div>
 
           <!-- Results Container (Tampil setelah simulasi dijalankan) -->
-          <div id="resultsContainer" class="hidden space-y-6">
+          <div id="resultsContainer" class="hidden space-y-5">
+            <div id="resNoMatchBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950 flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 text-sm"></i>
+              <div>
+                <strong class="block font-bold">Belum Ada Beasiswa yang Memenuhi 100% Syarat Wajib</strong>
+                <span>Profil saat ini belum memenuhi seluruh kriteria administratif dari 12 beasiswa di basis data. Daftar di bawah ditampilkan berurutan berdasarkan kesesuaian terdekat agar syarat yang kurang dapat langsung terlihat.</span>
+              </div>
+            </div>
+
+            <!-- Executive Summary Strip -->
+            <div id="resultsSummaryStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-white rounded-2xl p-3.5 border border-emerald-200/80 shadow-sm flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Layak Syarat</span>
+                  <strong class="text-sm font-black text-slate-900" id="sumEligibleCount">—</strong>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-blue-200/80 shadow-sm flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-[#002D62] flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Peringkat #1</span>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <strong class="text-xs font-extrabold text-[#002D62] truncate" id="sumTopName">—</strong>
+                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-blue-50 text-[#002D62] border border-blue-200 shrink-0" id="sumTopRatio">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-indigo-200/80 shadow-sm flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Tema Esai (TF-IDF)</span>
+                  <strong class="text-xs font-extrabold text-indigo-800 block truncate" id="sumEssayAlign">—</strong>
+                </div>
+              </div>
+            </div>
+
             <!-- Top 1 Recommendation Spotlight Card -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#002D62] shadow-xl relative overflow-hidden">
-              <div class="absolute -top-12 -right-12 w-40 h-40 bg-blue-50/70 rounded-full pointer-events-none"></div>
-
               <div class="relative z-10 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#002D62]/[0.04] via-white to-amber-50/50 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 px-6 sm:px-8 pt-6 pb-4 border-b border-slate-100">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-[#002D62] text-white text-[11px] font-black tracking-widest uppercase">
-                      Peringkat #1
+                    <span class="px-3 py-1 rounded-full bg-[#002D62] text-white text-[11px] font-black tracking-widest uppercase inline-flex items-center gap-1.5 shadow-sm">
+                      <i class="fa-solid fa-crown text-[#FDB813] text-[10px]"></i> Peringkat #1
                     </span>
                     <span id="resTopStatusBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
                       <i class="fa-regular fa-circle-question"></i> Belum ada hasil
@@ -399,8 +439,11 @@
                     </span>
                   </div>
                   <div class="text-right">
-                    <span class="text-3xl font-black text-[#002D62] tracking-tight" id="resTopHybrid">—</span>
-                    <span class="block text-[10px] text-slate-400 uppercase font-semibold" id="resTopScoreLabel">Syarat Terpenuhi</span>
+                    <span class="text-3xl font-black text-[#002D62] tracking-tight leading-none" id="resTopHybrid">—</span>
+                    <span class="block text-[10px] text-slate-500 uppercase font-semibold mt-0.5" id="resTopScoreLabel">Syarat Terpenuhi</span>
+                    <div class="w-24 h-1.5 rounded-full bg-slate-200 overflow-hidden ml-auto mt-1.5">
+                      <div id="resTopProgressBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+                    </div>
                   </div>
                 </div>
 
@@ -410,21 +453,37 @@
                 </div>
 
                 <!-- Score Breakdown Grid -->
-                <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
-                  <div class="space-y-1">
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" id="resTopTerstrukturLabel">Kriteria Terstruktur</span>
-                    <div class="flex items-baseline gap-2">
-                      <span class="text-lg font-black text-slate-800" id="resTopTerstruktur">—</span>
-                      <span class="text-[11px] text-emerald-600 font-semibold" id="resTopTerstrukturDetail">-</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                  <div class="space-y-1 bg-slate-50/90 p-4 rounded-2xl border border-slate-200/80">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5" id="resTopTerstrukturLabel">
+                      <i class="fa-solid fa-list-check text-emerald-600"></i> Kriteria Terstruktur
+                    </span>
+                    <div class="flex items-baseline gap-2 pt-0.5">
+                      <span class="text-xl font-black text-slate-900" id="resTopTerstruktur">—</span>
+                      <span class="text-[11px] text-emerald-700 font-semibold" id="resTopTerstrukturDetail">-</span>
                     </div>
                   </div>
-                  <div class="space-y-1">
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" id="resTopTfidfLabel">Evaluasi Esai &amp; Tema (AI)</span>
-                    <div class="flex items-baseline gap-2">
-                      <span class="text-lg font-black text-slate-800" id="resTopTfidf">—</span>
+                  <div class="space-y-1 bg-indigo-50/40 p-4 rounded-2xl border border-indigo-100">
+                    <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-wider flex items-center gap-1.5" id="resTopTfidfLabel">
+                      <i class="fa-solid fa-sparkles text-indigo-600"></i> Evaluasi Esai &amp; Tema
+                    </span>
+                    <div class="flex flex-col pt-0.5">
+                      <span class="text-base font-black text-slate-900" id="resTopTfidf">—</span>
                       <span class="text-[11px] text-[#002D62] font-semibold" id="resTopTfidfDetail">Ulasan Terstruktur</span>
                     </div>
                   </div>
+                </div>
+
+                <!-- Deteksi Tema TF-IDF Sastrawi -->
+                <div id="resTopTfidfTopicsBox" class="hidden bg-indigo-50/35 border border-indigo-100 rounded-2xl p-4 space-y-2 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-[#002D62] flex items-center gap-1.5">
+                      <i class="fa-solid fa-tags text-indigo-600"></i>
+                      <span>Pemetaan Fokus Tema Esai (TF-IDF Sastrawi)</span>
+                    </span>
+                    <span id="resTopTfidfTopicSummary" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-800 border border-indigo-200">-</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" id="resTopTfidfTopicChips"></div>
                 </div>
 
                 <!-- Verification Checklist -->
@@ -475,20 +534,25 @@
                   </div>
                   <p class="text-slate-700 leading-relaxed" id="resTopAlasanRingkas">-</p>
                   <div class="flex flex-wrap gap-1.5" id="resTopCriteriaChips"></div>
+                  <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/70">
+                    <strong>Catatan Hasil:</strong> Rasio syarat (X/Y) menunjukkan kecocokan profil terhadap syarat resmi basis data, bukan jaminan kepastian diterima oleh penyelenggara.
+                  </p>
                 </div>
 
                 <!-- AI Qualitative Feedback Section -->
-                <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 space-y-2">
-                  <div class="flex items-center justify-between">
+                <div class="bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/50 border border-blue-200/80 rounded-2xl p-4 space-y-3">
+                  <div class="flex items-center justify-between border-b border-blue-100 pb-2.5">
                     <div class="flex items-center gap-2 text-xs font-bold text-[#002D62]">
-                      <i class="fa-solid fa-robot"></i>
-                      <span>Ulasan AI Evaluator</span>
+                      <span class="w-6 h-6 rounded-lg bg-[#002D62] text-white flex items-center justify-center text-[11px]">
+                        <i class="fa-solid fa-robot"></i>
+                      </span>
+                      <span>Pelatih Esai &amp; Evaluasi AI Terstruktur</span>
                     </div>
-                    <span class="text-[10px] font-semibold bg-blue-100 text-[#002D62] px-2 py-0.5 rounded-full">Kualitatif</span>
+                    <span id="resTopAiSourceBadge" class="text-[10px] font-bold bg-blue-100 text-[#002D62] px-2.5 py-0.5 rounded-full whitespace-nowrap">TF-IDF Guided</span>
                   </div>
-                  <p class="text-xs text-slate-700 italic leading-relaxed" id="resTopAiFeedback">
+                  <div class="text-xs text-slate-700 leading-relaxed space-y-2" id="resTopAiFeedback">
                     -
-                  </p>
+                  </div>
                 </div>
 
                 <!-- Tombol Cek Ketentuan & Website Resmi -->
@@ -503,10 +567,19 @@
 
             <!-- Other Recommendation Rankings -->
             <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <h4 class="font-serif-luxury text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-ranking-star text-[#002D62]"></i> Peringkat Beasiswa Lainnya</span>
-                <span class="text-xs font-normal text-slate-400" id="totalAnalyzedCount">Total Beasiswa Dianalisis</span>
-              </h4>
+              <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-serif-luxury text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-ranking-star text-[#002D62]"></i> Peringkat Beasiswa Lainnya
+                  </h4>
+                  <span class="text-[11px] font-normal text-slate-400" id="totalAnalyzedCount">Total Beasiswa Dianalisis</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]" id="otherRankingsFilterBar">
+                  <button type="button" onclick="filterOtherRankings('all')" id="rankFilterAll" class="px-3 py-1 rounded-full font-bold bg-[#002D62] text-white transition">Semua</button>
+                  <button type="button" onclick="filterOtherRankings('eligible')" id="rankFilterEligible" class="px-3 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Direkomendasikan</button>
+                  <button type="button" onclick="filterOtherRankings('ineligible')" id="rankFilterIneligible" class="px-3 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Belum Memenuhi</button>
+                </div>
+              </div>
 
               <div class="space-y-3" id="otherRankingsList">
                 <!-- Dynamically populated via JS -->
@@ -830,7 +903,7 @@
                 <th class="p-3.5">Prodi & Semester</th>
                 <th class="p-3.5">IPK</th>
                 <th class="p-3.5">Rekomendasi Utama</th>
-                <th class="p-3.5">Skor Hybrid</th>
+                <th class="p-3.5">Syarat Terpenuhi</th>
                 <th class="p-3.5">Status</th>
               </tr>
             </thead>
@@ -1841,7 +1914,7 @@
       if (prodiEl && user.prodi && (force || !prodiEl.value)) {
         setProdiSelectValue('mhs_prodi', 'mhs_prodi_custom', user.prodi);
       }
-      if (ipkEl && (force || !ipkEl.value) && user.ipk && Number(user.ipk) > 0) ipkEl.value = user.ipk;
+      if (ipkEl && (force || !ipkEl.value) && user.ipk && Number(user.ipk) > 0) ipkEl.value = Number(user.ipk).toFixed(2);
       if (smtEl && (force || !smtEl.value) && user.semester && Number(user.semester) > 0) smtEl.value = user.semester;
       if (typeof updateRequiredSimHighlights === 'function') updateRequiredSimHighlights();
       if (typeof updateProposalVisibilityByJenjang === 'function') updateProposalVisibilityByJenjang();
@@ -1962,6 +2035,15 @@
       const tfidfTabBtnM = document.getElementById('tab-btn-m-tfidf');
       if (tfidfTabBtn) tfidfTabBtn.classList.add('hidden');
       if (tfidfTabBtnM) tfidfTabBtnM.classList.add('hidden');
+
+      // Reset hasil simulasi saat logout agar tidak menampilkan data akun sebelumnya
+      currentSimulationResult = null;
+      const resElOut = document.getElementById('resultsContainer');
+      const errElOut = document.getElementById('simulationErrorState');
+      const emptyElOut = document.getElementById('resultsEmptyState');
+      if (resElOut) resElOut.classList.add('hidden');
+      if (errElOut) errElOut.classList.add('hidden');
+      if (emptyElOut) emptyElOut.classList.remove('hidden');
 
       // Kembali ke tab simulasi jika sebelumnya ada di tab terproteksi
       ['admin', 'tfidf', 'akun'].forEach(id => {
@@ -2547,7 +2629,10 @@
               totalKriteria: Number.isInteger(detail.total_kriteria) ? detail.total_kriteria : null,
               alasanRingkas: typeof detail.alasan_ringkas === 'string' ? detail.alasan_ringkas : '',
               rincianKriteria: Array.isArray(detail.rincian_kriteria) ? detail.rincian_kriteria : [],
-              rumusPerhitungan: typeof detail.rumus_perhitungan === 'string' ? detail.rumus_perhitungan : ''
+              rumusPerhitungan: typeof detail.rumus_perhitungan === 'string' ? detail.rumus_perhitungan : '',
+              kataKunciCocok: Array.isArray(detail.kata_kunci_cocok) ? detail.kata_kunci_cocok : [],
+              kataKunciSaran: Array.isArray(detail.kata_kunci_saran) ? detail.kata_kunci_saran : [],
+              keselarasanTema: typeof detail.keselarasan_tema === 'string' ? detail.keselarasan_tema : ''
             }
           };
         });
@@ -2609,17 +2694,246 @@
       }).join('');
     }
 
+    let currentOtherRankingsFilter = 'all';
+
+    function renderTfidfTopicsHtml(cocok, saran, maxChips = 10) {
+      const matched = Array.isArray(cocok) ? cocok : [];
+      const missing = Array.isArray(saran) ? saran : [];
+      const chips = [];
+      matched.slice(0, maxChips).forEach(kw => {
+        chips.push(`<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100/80 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check text-[9px]"></i> ${escapeHtml(kw)}</span>`);
+      });
+      const rem = Math.max(0, maxChips - chips.length);
+      missing.slice(0, rem).forEach(kw => {
+        chips.push(`<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200"><i class="fa-solid fa-plus text-[9px]"></i> Saran: ${escapeHtml(kw)}</span>`);
+      });
+      return chips.join('');
+    }
+
+    function formatMarkdownSafe(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function renderAiFeedbackHtml(rawText) {
+      const text = typeof rawText === 'string' ? rawText.trim() : '';
+      if (!text || text === '-') {
+        return '<p class="text-slate-500 italic">Ulasan AI belum tersedia untuk hasil ini.</p>';
+      }
+      const sectionMeta = [
+        { key: 'Sudah Baik', title: 'Sudah Baik', cls: 'bg-emerald-50/80 border-emerald-200 text-emerald-950', badge: 'text-emerald-700', icon: 'fa-circle-check text-emerald-600' },
+        { key: 'Bagian yang Perlu Diubah', title: 'Bagian yang Perlu Diubah', cls: 'bg-amber-50/80 border-amber-200 text-amber-950', badge: 'text-amber-800', icon: 'fa-pen-to-square text-amber-600' },
+        { key: 'Saran Kalimat Pengganti', title: 'Saran Kalimat Pengganti', cls: 'bg-indigo-50/80 border-indigo-200 text-indigo-950', badge: 'text-indigo-800', icon: 'fa-wand-magic-sparkles text-indigo-600' },
+        { key: 'Kesesuaian Tema Proposal', title: 'Kesesuaian Tema Proposal', cls: 'bg-sky-50/80 border-sky-200 text-sky-950', badge: 'text-sky-800', icon: 'fa-file-lines text-sky-600' }
+      ];
+      const lines = text.split(/\r?\n/);
+      const blocks = [];
+      let preamble = [];
+      let activeBlock = null;
+
+      lines.forEach(line => {
+        const trimmedRaw = line.trim();
+        if (!trimmedRaw || /^-{3,}$/.test(trimmedRaw)) return;
+        const headingNorm = trimmedRaw
+          .replace(/\*\*/g, '')
+          .replace(/__/g, '')
+          .replace(/^#+\s*/, '')
+          .replace(/^\d+[.)]\s*/, '')
+          .replace(/^[-*•]\s*/, '')
+          .trim();
+        const headingLower = headingNorm.toLowerCase();
+        const matched = sectionMeta.find(s => {
+          const k = s.key.toLowerCase();
+          return headingLower === k || headingLower.startsWith(k + ':') || headingLower.startsWith(k + ' -');
+        });
+        if (matched) {
+          if (activeBlock) blocks.push(activeBlock);
+          const restMatch = headingNorm.slice(matched.key.length).replace(/^[:\-\s–—]+/, '').trim();
+          const rawAfterKey = trimmedRaw.replace(/^#+\s*/, '').replace(/^\d+[.)]\s*/, '').replace(/^[-*•]\s*/, '');
+          const colonIdx = rawAfterKey.indexOf(':');
+          let body = '';
+          if (restMatch && colonIdx !== -1) {
+            body = rawAfterKey.slice(colonIdx + 1).replace(/^\*\*\s*/, '').trim();
+          } else if (restMatch) {
+            body = restMatch;
+          }
+          activeBlock = { meta: matched, parts: body ? [body] : [] };
+        } else if (activeBlock) {
+          activeBlock.parts.push(trimmedRaw.replace(/^>\s*/, '').replace(/^[-*]\s+/, '• '));
+        } else {
+          preamble.push(trimmedRaw);
+        }
+      });
+      if (activeBlock) blocks.push(activeBlock);
+
+      if (blocks.length === 0) {
+        return `<p class="text-slate-700 leading-relaxed whitespace-pre-line">${formatMarkdownSafe(text)}</p>`;
+      }
+
+      const preHtml = preamble.length
+        ? `<p class="text-[11px] font-medium text-slate-600 bg-white/80 rounded-xl px-3 py-2 border border-slate-200">${formatMarkdownSafe(preamble.join(' '))}</p>`
+        : '';
+      const cardsHtml = blocks.map(b => `
+        <div class="rounded-xl border p-3 ${b.meta.cls} space-y-1">
+          <div class="flex items-center gap-1.5 text-[11px] font-bold ${b.meta.badge}">
+            <i class="fa-solid ${b.meta.icon}"></i>
+            <span>${escapeHtml(b.meta.title)}</span>
+          </div>
+          <p class="text-xs leading-relaxed whitespace-pre-line">${formatMarkdownSafe(b.parts.join('\n') || '-')}</p>
+        </div>
+      `).join('');
+      return preHtml + cardsHtml;
+    }
+
+    function filterOtherRankings(mode) {
+      currentOtherRankingsFilter = mode || 'all';
+      const buttons = {
+        all: document.getElementById('rankFilterAll'),
+        eligible: document.getElementById('rankFilterEligible'),
+        ineligible: document.getElementById('rankFilterIneligible')
+      };
+      Object.entries(buttons).forEach(([k, btn]) => {
+        if (!btn) return;
+        btn.className = k === currentOtherRankingsFilter
+          ? 'px-3 py-1 rounded-full font-bold bg-[#002D62] text-white transition'
+          : 'px-3 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+      if (currentSimulationResult) {
+        renderOtherRankingsList(currentSimulationResult.list);
+      }
+    }
+
+    function renderOtherRankingsList(fullList) {
+      const listContainer = document.getElementById('otherRankingsList');
+      if (!listContainer) return;
+      listContainer.innerHTML = '';
+
+      const withOrigIdx = (Array.isArray(fullList) ? fullList.slice(1) : []).map((item, idx) => ({ item, rankNo: idx + 2 }));
+      const filtered = withOrigIdx.filter(({ item }) => {
+        const isRekom = isStatusDirekomendasikan(item.status);
+        if (currentOtherRankingsFilter === 'eligible') return isRekom;
+        if (currentOtherRankingsFilter === 'ineligible') return !isRekom;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `
+          <div class="p-6 text-center rounded-2xl border border-dashed border-slate-200 text-xs text-slate-500">
+            Tidak ada program pada kategori filter ini.
+          </div>`;
+        return;
+      }
+
+      filtered.forEach(({ item, rankNo }) => {
+        const isRekom = isStatusDirekomendasikan(item.status);
+        const statusLabel = formatDisplayStatus(item.status);
+        const badgeColor = item.status === 'Sangat Direkomendasikan' ? 'bg-emerald-100 text-emerald-800' : (isRekom ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
+        const icon = isRekom ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-500';
+        const itemWajibEsai = item.wajibEsai !== false;
+        const methodPill = itemWajibEsai
+          ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Adaptive Hybrid</span>'
+          : '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Rule-Based</span>';
+
+        const bswId = Number.isInteger(Number(item.beasiswaId)) ? Number(item.beasiswaId) : null;
+        const detailButton = bswId === null ? '' : `
+          <button onclick="openBeasiswaDetailModal(${bswId})" class="text-[11px] text-[#002D62] hover:text-[#001733] font-bold inline-flex items-center gap-1">
+            <span>Lihat Syarat & Tautan Resmi</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+          </button>
+        `;
+        const itemLolosCount = item.evalDetail?.kriteriaLolos ?? Math.round((item.matchTerstruktur / 100) * (item.evalDetail?.totalKriteria || 4));
+        const itemTotalCount = item.evalDetail?.totalKriteria ?? 4;
+        const barPct = itemTotalCount > 0 ? Math.min(100, Math.round((itemLolosCount / itemTotalCount) * 100)) : 0;
+        const barCls = isRekom ? 'bg-emerald-600' : (barPct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+        const itemSyaratPill = `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${itemLolosCount === itemTotalCount ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${itemLolosCount}/${itemTotalCount} Syarat</span>`;
+        const temaLabel = item.evalDetail?.keselarasanTema;
+        const temaPill = itemWajibEsai && temaLabel
+          ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200">Esai: ${escapeHtml(temaLabel)}</span>`
+          : '';
+        const alasanTxt = item.evalDetail?.alasanRingkas || '';
+        const chipsHtml = renderCriteriaChipsHtml(item.evalDetail?.rincianKriteria || []);
+        const tfidfChipsHtml = itemWajibEsai
+          ? renderTfidfTopicsHtml(item.evalDetail?.kataKunciCocok, item.evalDetail?.kataKunciSaran, 5)
+          : '';
+
+        const cardAccentClass = isRekom
+          ? 'border-[#002D62]/30 bg-blue-50/20'
+          : 'border-rose-200/80 bg-rose-50/25';
+        const rankBadgeClass = isRekom
+          ? 'bg-[#002D62] text-white'
+          : 'bg-slate-200 text-slate-700';
+
+        const row = `
+          <div class="p-4 rounded-2xl border ${cardAccentClass} hover:border-[#002D62]/50 hover:shadow-sm transition space-y-2.5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full ${rankBadgeClass} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">#${rankNo}</span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h5 class="font-bold text-xs text-slate-900">${escapeHtml(item.nama)}</h5>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">
+                      <i class="fa-solid ${icon} mr-1"></i>${escapeHtml(statusLabel)}
+                    </span>
+                    ${itemSyaratPill}
+                    ${methodPill}
+                    ${temaPill}
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.penyelenggara)} • ${escapeHtml(item.nominal)} • ${escapeHtml(item.periode)}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-lg font-black ${isRekom ? 'text-[#002D62]' : 'text-slate-800'}">${itemLolosCount}/${itemTotalCount}</span>
+                <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemLolosCount} dari ${itemTotalCount} syarat</span>
+                <div class="w-16 h-1 rounded-full bg-slate-200 overflow-hidden ml-auto mt-1">
+                  <div class="h-full rounded-full ${barCls}" style="width: ${barPct}%"></div>
+                </div>
+              </div>
+            </div>
+            ${alasanTxt ? `<p class="text-[11px] text-slate-700 leading-relaxed bg-white/80 rounded-xl px-3 py-2 border border-slate-100">${escapeHtml(alasanTxt)}</p>` : ''}
+            ${chipsHtml ? `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div>` : ''}
+            ${tfidfChipsHtml ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5"><span class="text-[10px] font-bold text-indigo-700">Tema TF-IDF:</span>${tfidfChipsHtml}</div>` : ''}
+            <div class="pt-0.5">${detailButton}</div>
+          </div>
+        `;
+        listContainer.insertAdjacentHTML('beforeend', row);
+      });
+    }
+
     function renderSimulationUI(data) {
       const top = data.top;
       const isWajibEsai = top.wajibEsai !== false;
+
+      const noMatchBanner = document.getElementById('resNoMatchBanner');
+      if (noMatchBanner) {
+        const hasAnyEligible = Array.isArray(data.list) && data.list.some(item => isStatusDirekomendasikan(item.status));
+        noMatchBanner.classList.toggle('hidden', hasAnyEligible);
+      }
 
       document.getElementById('resTopNama').innerText = top.nama;
       document.getElementById('resTopPenyelenggara').innerText = `${top.penyelenggara} • Nominal: ${top.nominal} • Periode: ${top.periode}`;
       const lolosCount = top.evalDetail.kriteriaLolos ?? Math.round((top.matchTerstruktur / 100) * (top.evalDetail.totalKriteria || 4));
       const totalCount = top.evalDetail.totalKriteria ?? 4;
       document.getElementById('resTopHybrid').innerText = `${lolosCount}/${totalCount}`;
-      document.getElementById('resTopTerstruktur').innerText = `${top.matchTerstruktur}%`;
-      document.getElementById('resTopTerstrukturDetail').innerText = `${lolosCount}/${totalCount} Syarat Telah Terpenuhi`;
+      document.getElementById('resTopTerstruktur').innerText = `${lolosCount}/${totalCount}`;
+      document.getElementById('resTopTerstrukturDetail').innerText = lolosCount === totalCount
+        ? 'Semua syarat wajib cocok'
+        : `${totalCount - lolosCount} syarat belum cocok`;
+
+      const topBar = document.getElementById('resTopProgressBar');
+      if (topBar) {
+        const pct = totalCount > 0 ? Math.min(100, Math.round((lolosCount / totalCount) * 100)) : 0;
+        topBar.style.width = `${pct}%`;
+        topBar.className = `h-full rounded-full transition-all duration-300 ${isStatusDirekomendasikan(top.status) ? 'bg-emerald-600' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-500')}`;
+      }
+
+      const eligibleTotal = Array.isArray(data.list) ? data.list.filter(item => isStatusDirekomendasikan(item.status)).length : 0;
+      const sumEligibleEl = document.getElementById('sumEligibleCount');
+      const sumTopNameEl = document.getElementById('sumTopName');
+      const sumTopRatioEl = document.getElementById('sumTopRatio');
+      const sumEssayAlignEl = document.getElementById('sumEssayAlign');
+      if (sumEligibleEl) sumEligibleEl.innerText = `${eligibleTotal} dari ${data.list.length} Beasiswa`;
+      if (sumTopNameEl) sumTopNameEl.innerText = top.nama;
+      if (sumTopRatioEl) sumTopRatioEl.innerText = `${lolosCount}/${totalCount}`;
+      if (sumEssayAlignEl) sumEssayAlignEl.innerText = top.evalDetail.keselarasanTema || (isWajibEsai ? 'Evaluasi TF-IDF' : 'Tanpa Esai');
 
       // Dynamic Status Badge
       const statusBadge = document.getElementById('resTopStatusBadge');
@@ -2644,6 +2958,7 @@
 
       const aiFeedback = typeof top.aiFeedback === 'string' ? top.aiFeedback.trim() : '';
       const hasAiFeedback = Boolean(aiFeedback && aiFeedback !== '-');
+      const hasEsaiFilled = Boolean((document.getElementById('mhs_esai')?.value || '').trim());
 
       if (isWajibEsai) {
         if (methodBadge) {
@@ -2651,15 +2966,20 @@
           methodBadge.innerText = 'Adaptive Hybrid (Wajib Esai)';
         }
         if (scoreLabel) scoreLabel.innerText = `${lolosCount} terpenuhi dari ${totalCount} syarat`;
-        if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur';
-        if (tfidfLabel) tfidfLabel.innerText = 'Evaluasi Esai & Tema (AI)';
-        const hasEsaiFilled = Number(top.textSim) > 0;
+        if (terstrukturLabel) terstrukturLabel.innerHTML = '<i class="fa-solid fa-list-check text-emerald-600"></i> Kriteria Terstruktur';
+        if (tfidfLabel) tfidfLabel.innerHTML = '<i class="fa-solid fa-sparkles text-indigo-600"></i> Evaluasi Esai &amp; Tema';
         if (tfidfVal) {
-          tfidfVal.innerText = hasAiFeedback ? (hasEsaiFilled ? 'Ulasan AI Siap' : 'Cek Ulasan AI') : 'Belum Tersedia';
-          tfidfVal.className = 'text-lg font-black text-slate-800';
+          tfidfVal.innerText = top.evalDetail.keselarasanTema || (hasEsaiFilled ? 'Ulasan AI Siap' : 'Draf Esai Belum Diisi');
+          tfidfVal.className = 'text-base font-black text-slate-900';
         }
         if (tfidfDetail) {
-          tfidfDetail.innerText = hasEsaiFilled ? 'Lihat saran perbaikan di bawah' : 'Isi draf esai untuk saran kalimat';
+          if (!hasEsaiFilled) {
+            tfidfDetail.innerText = 'Isi draf esai untuk pemetaan TF-IDF & saran AI';
+          } else if (hasAiFeedback) {
+            tfidfDetail.innerText = 'Pemetaan TF-IDF & ulasan pelatih AI tersedia';
+          } else {
+            tfidfDetail.innerText = 'Tema dianalisis dengan TF-IDF Sastrawi';
+          }
           tfidfDetail.className = 'text-[11px] text-[#002D62] font-semibold';
         }
       } else {
@@ -2668,11 +2988,11 @@
           methodBadge.innerText = 'Rule-Based (Tanpa Esai)';
         }
         if (scoreLabel) scoreLabel.innerText = `${lolosCount} terpenuhi dari ${totalCount} syarat`;
-        if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur';
-        if (tfidfLabel) tfidfLabel.innerText = 'Evaluasi Esai & Tema (AI)';
+        if (terstrukturLabel) terstrukturLabel.innerHTML = '<i class="fa-solid fa-list-check text-emerald-600"></i> Kriteria Terstruktur';
+        if (tfidfLabel) tfidfLabel.innerHTML = '<i class="fa-solid fa-sparkles text-indigo-600"></i> Evaluasi Esai &amp; Tema';
         if (tfidfVal) {
           tfidfVal.innerText = hasAiFeedback && !aiFeedback.includes('tidak mensyaratkan unggahan esai') ? 'Tema Dievaluasi AI' : 'Tanpa Esai';
-          tfidfVal.className = 'text-lg font-black text-slate-800';
+          tfidfVal.className = 'text-base font-black text-slate-900';
         }
         if (tfidfDetail) {
           tfidfDetail.innerText = hasAiFeedback && !aiFeedback.includes('tidak mensyaratkan unggahan esai') ? 'Lihat kesesuaian tema di bawah' : 'Tidak Dipersyaratkan';
@@ -2680,11 +3000,42 @@
         }
       }
 
+      const topicsBox = document.getElementById('resTopTfidfTopicsBox');
+      const topicsChipsEl = document.getElementById('resTopTfidfTopicChips');
+      const topicSummaryEl = document.getElementById('resTopTfidfTopicSummary');
+      if (topicsBox && topicsChipsEl && topicSummaryEl) {
+        const matchedKw = top.evalDetail.kataKunciCocok || [];
+        const missingKw = top.evalDetail.kataKunciSaran || [];
+        if (isWajibEsai && (matchedKw.length > 0 || missingKw.length > 0)) {
+          topicsBox.classList.remove('hidden');
+          const totalKw = matchedKw.length + missingKw.length;
+          topicSummaryEl.innerText = `${matchedKw.length}/${totalKw} Fokus Terdeteksi`;
+          topicsChipsEl.innerHTML = renderTfidfTopicsHtml(matchedKw, missingKw, 10);
+        } else {
+          topicsBox.classList.add('hidden');
+          topicsChipsEl.innerHTML = '';
+        }
+      }
+
+      const aiBadgeEl = document.getElementById('resTopAiSourceBadge');
+      if (aiBadgeEl) {
+        const fbLower = aiFeedback.toLowerCase();
+        if (fbLower.includes('tidak tersedia')) {
+          aiBadgeEl.innerText = 'Fallback TF-IDF Lokal';
+          aiBadgeEl.className = 'text-[10px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full whitespace-nowrap';
+        } else if (!hasAiFeedback || fbLower.includes('tidak mensyaratkan') || fbLower.includes('belum diisi') || fbLower.includes('dilewati')) {
+          aiBadgeEl.innerText = 'Info Evaluasi';
+          aiBadgeEl.className = 'text-[10px] font-bold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full whitespace-nowrap';
+        } else {
+          aiBadgeEl.innerText = 'AI Cloud + TF-IDF';
+          aiBadgeEl.className = 'text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full whitespace-nowrap';
+        }
+      }
+
       const aiFeedbackEl = document.getElementById('resTopAiFeedback');
-      aiFeedbackEl.classList.add('whitespace-pre-line');
-      aiFeedbackEl.innerText = hasAiFeedback
-        ? aiFeedback
-        : 'Ulasan AI belum tersedia untuk hasil ini.';
+      if (aiFeedbackEl) {
+        aiFeedbackEl.innerHTML = renderAiFeedbackHtml(aiFeedback);
+      }
 
       // Verification Checkmarks
       const ipkOk = top.evalDetail.ipkOk;
@@ -2750,71 +3101,8 @@
         topChipsEl.innerHTML = renderCriteriaChipsHtml(top.evalDetail.rincianKriteria);
       }
 
-      // Render other rankings
-      const listContainer = document.getElementById('otherRankingsList');
-      listContainer.innerHTML = '';
-      const otherList = data.list.slice(1);
-      document.getElementById('totalAnalyzedCount').innerText = `Total ${data.list.length} Beasiswa Dianalisis`;
-
-      otherList.forEach((item, idx) => {
-        const isRekom = isStatusDirekomendasikan(item.status);
-        const statusLabel = formatDisplayStatus(item.status);
-        const badgeColor = item.status === 'Sangat Direkomendasikan' ? 'bg-emerald-100 text-emerald-800' : (isRekom ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
-        const icon = isRekom ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-500';
-        const itemWajibEsai = item.wajibEsai !== false;
-        const methodPill = itemWajibEsai
-          ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Adaptive Hybrid</span>'
-          : '<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Rule-Based</span>';
-
-        const bswId = Number.isInteger(Number(item.beasiswaId)) ? Number(item.beasiswaId) : null;
-        const detailButton = bswId === null ? '' : `
-          <button onclick="openBeasiswaDetailModal(${bswId})" class="text-[11px] text-[#002D62] hover:text-[#001733] font-bold flex items-center gap-1">
-            <span>Lihat Syarat & Tautan Resmi</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-          </button>
-        `;
-        const itemLolosCount = item.evalDetail?.kriteriaLolos ?? Math.round((item.matchTerstruktur / 100) * (item.evalDetail?.totalKriteria || 4));
-        const itemTotalCount = item.evalDetail?.totalKriteria ?? 4;
-        const itemSyaratPill = `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${itemLolosCount === itemTotalCount ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${itemLolosCount}/${itemTotalCount} Syarat Telah Terpenuhi</span>`;
-        const alasanTxt = item.evalDetail?.alasanRingkas || '';
-        const chipsHtml = renderCriteriaChipsHtml(item.evalDetail?.rincianKriteria || []);
-
-        const cardAccentClass = isRekom
-          ? 'border-[#002D62]/30 bg-blue-50/20'
-          : 'border-rose-200/80 bg-rose-50/25';
-        const rankBadgeClass = isRekom
-          ? 'bg-[#002D62] text-white'
-          : 'bg-slate-200 text-slate-700';
-
-        const row = `
-          <div class="p-4 rounded-2xl border ${cardAccentClass} hover:border-[#002D62]/50 transition space-y-2.5">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-full ${rankBadgeClass} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">#${idx + 2}</span>
-                <div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <h5 class="font-bold text-xs text-slate-900">${escapeHtml(item.nama)}</h5>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">
-                      <i class="fa-solid ${icon} mr-1"></i>${escapeHtml(statusLabel)}
-                    </span>
-                    ${itemSyaratPill}
-                    ${methodPill}
-                  </div>
-                  <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.penyelenggara)} • ${escapeHtml(item.nominal)} • ${escapeHtml(item.periode)}</p>
-                </div>
-              </div>
-              <div class="text-right shrink-0">
-                <span class="text-lg font-black ${isRekom ? 'text-[#002D62]' : 'text-slate-800'}">${itemLolosCount}/${itemTotalCount}</span>
-                <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemLolosCount} terpenuhi dari ${itemTotalCount} syarat</span>
-              </div>
-            </div>
-            ${alasanTxt ? `<p class="text-[11px] text-slate-700 leading-relaxed bg-white/80 rounded-xl px-3 py-2 border border-slate-100">${escapeHtml(alasanTxt)}</p>` : ''}
-            ${chipsHtml ? `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div>` : ''}
-            <div class="pt-0.5">${detailButton}</div>
-          </div>
-        `;
-        listContainer.insertAdjacentHTML('beforeend', row);
-      });
+      document.getElementById('totalAnalyzedCount').innerText = `Total ${data.list.length} Beasiswa Dianalisis (${eligibleTotal} Memenuhi Syarat)`;
+      filterOtherRankings('all');
     }
 
     // ================= KATALOG BEASISWA =================
@@ -3675,6 +3963,18 @@
           const statusClass = r.top_status === 'Sangat Direkomendasikan'
             ? 'bg-emerald-100 text-emerald-800'
             : (isRekomAdmin ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800');
+          let adminRatioText = '-';
+          try {
+            if (typeof r.top_kriteria_lolos === 'number' && typeof r.top_total_kriteria === 'number') {
+              adminRatioText = `${r.top_kriteria_lolos}/${r.top_total_kriteria} syarat`;
+            } else if (r.hasil_lengkap_json) {
+              const parsedList = JSON.parse(r.hasil_lengkap_json);
+              const det = Array.isArray(parsedList) && parsedList[0]?.detail_evaluasi;
+              if (det && typeof det.kriteria_lolos === 'number' && typeof det.total_kriteria === 'number') {
+                adminRatioText = `${det.kriteria_lolos}/${det.total_kriteria} syarat`;
+              }
+            }
+          } catch (_) {}
           const row = `
             <tr class="hover:bg-slate-50 transition">
               <td class="p-3.5 text-slate-400 text-[11px] whitespace-nowrap">${escapeHtml(timeStr)}</td>
@@ -3685,7 +3985,7 @@
               <td class="p-3.5 text-slate-600">${escapeHtml(r.prodi)} (Smt ${escapeHtml(r.semester)})</td>
               <td class="p-3.5 font-bold text-slate-800">${escapeHtml(r.ipk)}</td>
               <td class="p-3.5 font-bold text-[#002D62]">${escapeHtml(r.top_rekomendasi)}</td>
-              <td class="p-3.5 font-black text-slate-900">${escapeHtml(r.top_score_hybrid)}%</td>
+              <td class="p-3.5 font-black text-slate-900">${escapeHtml(adminRatioText)}</td>
               <td class="p-3.5">
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${statusClass}">
                   ${escapeHtml(formatDisplayStatus(r.top_status))}
@@ -4041,7 +4341,7 @@
           document.getElementById('profilNama').value = profil.nama_lengkap || '';
           document.getElementById('profilEmail').value = profil.email || '';
           document.getElementById('profilNim').value = profil.nim || '';
-          document.getElementById('profilIpk').value = profil.ipk && Number(profil.ipk) > 0 ? profil.ipk : '';
+          document.getElementById('profilIpk').value = profil.ipk && Number(profil.ipk) > 0 ? Number(profil.ipk).toFixed(2) : '';
           document.getElementById('profilSemester').value = profil.semester && Number(profil.semester) > 0 ? profil.semester : '';
           setProdiSelectValue('profilProdi', 'profilProdiCustom', profil.prodi || '');
         }
@@ -4236,25 +4536,32 @@
           </div>` : ''}
           <div class="space-y-2">
             <h4 class="font-bold text-slate-900">Peringkat Beasiswa</h4>
-            ${list.map((item, idx) => `
+            ${list.map((item, idx) => {
+              const det = item.detail_evaluasi || {};
+              const hasRatio = typeof det.kriteria_lolos === 'number' && typeof det.total_kriteria === 'number';
+              const ratioBadge = hasRatio ? `${det.kriteria_lolos}/${det.total_kriteria}` : '-';
+              const ratioText = hasRatio ? `${det.kriteria_lolos}/${det.total_kriteria} syarat terpenuhi` : 'Rasio syarat tidak tersedia';
+              const methodText = item.wajib_esai === false ? 'Rule-Based' : 'Adaptive Hybrid';
+              return `
               <div class="p-3 rounded-xl border border-slate-200 bg-white space-y-1">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-3">
                   <div>
                     <span class="font-bold text-[#002D62] mr-1.5">#${idx + 1}</span>
                     <span class="font-bold text-slate-800">${escapeHtml(item.nama || item.nama_beasiswa)}</span>
-                    <span class="block text-[11px] text-slate-500 mt-0.5">${escapeHtml(formatDisplayStatus(item.status || ''))} &bull; Struktur ${item.match_terstruktur ?? item.match_rate_terstruktur ?? '-'}%${item.wajib_esai === false ? ' &bull; 100% Rule-Based' : ` &bull; Similarity ${item.score_text_similarity ?? 0}%`}</span>
+                    <span class="block text-[11px] text-slate-500 mt-0.5">${escapeHtml(formatDisplayStatus(item.status || ''))} &bull; ${escapeHtml(ratioText)} &bull; ${methodText}</span>
                   </div>
-                  <span class="font-extrabold text-sm text-[#002D62]">${Number(item.score_hybrid || 0).toFixed(2)}%</span>
+                  <span class="font-extrabold text-sm text-[#002D62] shrink-0">${ratioBadge}</span>
                 </div>
                 ${item.detail_evaluasi?.alasan_ringkas ? `<p class="text-[11px] text-slate-600">${escapeHtml(item.detail_evaluasi.alasan_ringkas)}</p>` : ''}
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>`;
 
         useBtn.onclick = () => {
           document.getElementById('mhs_nama').value = detail.nama || currentUser?.nama_lengkap || '';
           setProdiSelectValue('mhs_prodi', 'mhs_prodi_custom', detail.prodi || '');
-          document.getElementById('mhs_ipk').value = detail.ipk || '';
+          document.getElementById('mhs_ipk').value = detail.ipk && Number(detail.ipk) > 0 ? Number(detail.ipk).toFixed(2) : '';
           document.getElementById('mhs_smt').value = detail.semester || '';
           document.getElementById('mhs_esai').value = detail.draf_esai || '';
           updateCharCounter();

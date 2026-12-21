@@ -415,6 +415,10 @@ class AkunSayaAndSessionTests(unittest.TestCase):
         hasil_s2 = {x["nama_beasiswa"]: x for x in r_s2.json()["hasil"]}
         self.assertTrue(hasil_s2["Beasiswa Yayasan Dana Darma Pancasila (DDP)"]["detail_evaluasi"]["proposal_ok"])
         self.assertFalse(hasil_s2["Dexa Award Science Scholarship (DASS)"]["detail_evaluasi"]["proposal_ok"])
+        ddp_det = hasil_s2["Beasiswa Yayasan Dana Darma Pancasila (DDP)"]["detail_evaluasi"]
+        self.assertIn("pancasila", ddp_det["kata_kunci_cocok"])
+        self.assertTrue(len(ddp_det["kata_kunci_saran"]) >= 1)
+        self.assertIn(ddp_det["keselarasan_tema"], ("Sangat Selaras", "Cukup Selaras", "Perlu Penguatan Tema"))
 
     def test_sync_default_beasiswa_upgrades_legacy_7_row_db(self):
         legacy_engine = create_engine("sqlite:///:memory:")

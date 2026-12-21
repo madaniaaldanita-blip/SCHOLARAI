@@ -4,7 +4,7 @@ from typing import List, Dict, Any, Optional
 from sqlalchemy.orm import Session
 from models.beasiswa import Beasiswa
 from models.riwayat import RiwayatSimulasi
-from text_processing import hitung_text_similarity
+from text_processing import hitung_text_similarity, analisis_kata_kunci_esai, preprocess_text
 from llm_evaluator import evaluasi_esai_ollama
 
 BOBOT_TERSTRUKTUR = 0.6
@@ -101,6 +101,7 @@ def proses_rekomendasi_hybrid(
     is_s1 = (not is_d3 and not is_d4 and not is_s2 and not is_s3) and bool(
         re.search(r"\b(s1|s-1|sarjana)\b", prodi_lower_mhs)
     )
+    esai_stems_cache = set(preprocess_text(draf_esai or "").split()) if (draf_esai or "").strip() else set()
 
     for bsw in beasiswa_list:
         keywords_list = [k.strip() for k in (bsw.keywords_esai or "").split(",") if k.strip()]
@@ -330,6 +331,15 @@ def proses_rekomendasi_hybrid(
             # TF-IDF (40%) hanya mengevaluasi draf esai; judul/tema proposal dievaluasi terpisah di kriteria terstruktur & AI
             teks_untuk_tf_idf = draf_esai or ""
             score_text_sim = hitung_text_similarity(teks_untuk_tf_idf, keywords_list)
+            kw_analysis = analisis_kata_kunci_esai(teks_untuk_tf_idf, keywords_list, esai_stems=esai_stems_cache)
+            if not teks_untuk_tf_idf.strip():
+                keselarasan_tema = "Draf Esai Belum Diisi"
+            elif score_text_sim >= 35 or len(kw_analysis["cocok"]) >= max(2, (len(keywords_list) + 1) // 2):
+                keselarasan_tema = "Sangat Selaras"
+            elif score_text_sim >= 15 or len(kw_analysis["cocok"]) >= 1:
+                keselarasan_tema = "Cukup Selaras"
+            else:
+                keselarasan_tema = "Perlu Penguatan Tema"
             hybrid_score = (match_terstruktur * BOBOT_TERSTRUKTUR) + (score_text_sim * BOBOT_TEKS)
             metode_perhitungan = "Hybrid (60% Rule-Based + 40% TF-IDF)"
             rumus_perhitungan = (
@@ -339,6 +349,8 @@ def proses_rekomendasi_hybrid(
             )
         else:
             score_text_sim = None
+            kw_analysis = {"cocok": [], "saran": []}
+            keselarasan_tema = "Tidak Dipersyaratkan"
             hybrid_score = match_terstruktur
             metode_perhitungan = "100% Rule-Based Filtering (Tanpa Esai)"
             rumus_perhitungan = (
@@ -362,7 +374,7 @@ def proses_rekomendasi_hybrid(
                 f"({', '.join(syarat_cocok)})."
             )
             if wajib_esai and (score_text_sim or 0) < 37.5:
-                alasan_ringkas += " Tingkatkan kesesuaian kata kunci pada draf esai agar skor hybrid mencapai predikat Sangat Direkomendasikan (>= 75%)."
+                alasan_ringkas += " Lengkapi atau sesuaikan draf esai dengan tema beasiswa untuk meningkatkan skor kesesuaian rekomendasi."
         else:
             alasan_ringkas = (
                 f"Belum direkomendasikan karena {len(syarat_tidak_cocok)} dari {total_kriteria} syarat tidak cocok: "
@@ -419,6 +431,9 @@ def proses_rekomendasi_hybrid(
                 "syarat_tidak_cocok": syarat_tidak_cocok,
                 "rincian_kriteria": rincian_kriteria,
                 "rumus_perhitungan": rumus_perhitungan,
+                "kata_kunci_cocok": kw_analysis["cocok"],
+                "kata_kunci_saran": kw_analysis["saran"],
+                "keselarasan_tema": keselarasan_tema,
             }
         })
 
@@ -438,6 +453,9 @@ def proses_rekomendasi_hybrid(
     if len(hasil_rekomendasi) > 0:
         top_bsw = hasil_rekomendasi[0]
         top_keywords = top_bsw.get("keywords_esai") or []
+        top_det = top_bsw.get("detail_evaluasi") or {}
+        top_matched_kw = top_det.get("kata_kunci_cocok") or []
+        top_missing_kw = top_det.get("kata_kunci_saran") or []
         top_wajib_proposal = bool(top_bsw.get("wajib_proposal_penelitian"))
         has_esai = bool(draf_esai and draf_esai.strip())
         has_proposal = bool(top_wajib_proposal and ringkasan_proposal and ringkasan_proposal.strip())
@@ -454,7 +472,7 @@ def proses_rekomendasi_hybrid(
             else:
                 top_bsw["umpan_balik_esai"] = (
                     "Beasiswa ini tidak mensyaratkan unggahan esai. "
-                    "Skor kelayakan dihitung 100% menggunakan Content-Based / Rule-Based Filtering berdasarkan persyaratan administratif."
+                    "Kelayakan dievaluasi penuh menggunakan Rule-Based Filtering berdasarkan persyaratan administratif."
                 )
         elif has_esai or has_proposal:
             if top_bsw["match_rate_terstruktur"] == 100:
@@ -464,11 +482,13 @@ def proses_rekomendasi_hybrid(
                     keywords_esai=top_keywords,
                     ringkasan_proposal=ringkasan_proposal or "",
                     wajib_proposal=top_wajib_proposal,
+                    matched_keywords=top_matched_kw,
+                    missing_keywords=top_missing_kw,
                 )
             else:
-                top_bsw["umpan_balik_esai"] = "Kriteria terstruktur tidak memenuhi 100%, evaluasi AI dilewati."
+                top_bsw["umpan_balik_esai"] = "Kriteria terstruktur belum memenuhi seluruh syarat wajib, sehingga ulasan AI dilewati."
         else:
-            top_bsw["umpan_balik_esai"] = "Draf esai belum diisi. Tambahkan draf esai motivasi untuk meningkatkan skor TF-IDF (40%) dan memperoleh ulasan AI."
+            top_bsw["umpan_balik_esai"] = "Draf esai belum diisi. Tambahkan draf esai motivasi agar TF-IDF Sastrawi dapat memetakan fokus tema dan AI dapat memberi saran perbaikan kalimat."
 
     return hasil_rekomendasi
 
