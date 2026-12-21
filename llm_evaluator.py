@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from typing import List, Optional
 from dotenv import load_dotenv
 import requests
 
@@ -14,15 +15,41 @@ DEFAULT_OLLAMA_URL = "http://localhost:11434/api/generate"
 DEFAULT_OLLAMA_MODEL = "qwen2.5"
 
 
-def _build_prompt(draf_esai: str, nama_beasiswa: str) -> str:
-    return (
-        "Bertindaklah sebagai reviewer beasiswa profesional.\n"
-        f"Evaluasi draf esai mahasiswa berikut untuk pendaftaran '{nama_beasiswa}':\n\n"
-        f"Esai Mahasiswa:\n\"{draf_esai}\"\n\n"
-        "Berikan umpan balik singkat dalam 2-3 kalimat yang mencakup:\n"
-        "1. Kekuatan utama dari esai ini.\n"
-        f"2. Saran perbaikan spesifik agar lebih relevan dengan {nama_beasiswa}."
-    )
+def _build_prompt(
+    draf_esai: str,
+    nama_beasiswa: str,
+    keywords_esai: Optional[List[str]] = None,
+    ringkasan_proposal: str = "",
+    wajib_proposal: bool = False,
+) -> str:
+    kw_text = ", ".join([k.strip() for k in (keywords_esai or []) if k.strip()])
+    has_esai = bool((draf_esai or "").strip())
+    has_proposal = bool(wajib_proposal and (ringkasan_proposal or "").strip())
+
+    parts = [
+        "Bertindaklah sebagai reviewer beasiswa profesional.",
+        f"Evaluasi berkas pendaftaran untuk beasiswa '{nama_beasiswa}'.",
+    ]
+    if kw_text:
+        parts.append(f"Kata kunci / fokus resmi beasiswa: {kw_text}.")
+
+    if has_esai:
+        parts.append(f'\nDraf Esai Mahasiswa:\n"{draf_esai.strip()}"')
+        parts.append(
+            "\nBerikan evaluasi esai dengan format 3 bagian terstruktur berikut (ringkas, jelas, dan langsung pada inti):\n"
+            "Sudah Baik: Sebutkan bagian atau kalimat dari esai yang sudah kuat dan relevan.\n"
+            "Bagian yang Perlu Diubah: Kutip langsung kalimat/bagian asli dari esai mahasiswa yang masih lemah atau belum menyentuh fokus beasiswa.\n"
+            "Saran Kalimat Pengganti: Berikan kalimat perbaikan yang siap pakai agar mahasiswa dapat langsung mengganti bagian tersebut."
+        )
+
+    if has_proposal:
+        parts.append(f'\nJudul / Tema Proposal Mahasiswa:\n"{ringkasan_proposal.strip()}"')
+        parts.append(
+            "\nTambahkan 1 bagian evaluasi judul/tema proposal:\n"
+            "Kesesuaian Tema Proposal: Jelaskan secara langsung bagaimana keselarasan judul/tema proposal mahasiswa terhadap syarat tema resmi beasiswa tersebut (tanpa menulis label perlu atau tidak perlu perbaikan)."
+        )
+
+    return "\n".join(parts)
 
 
 def _call_gemini(prompt: str, api_key: str, model: str, custom_url: str) -> str:
@@ -70,12 +97,26 @@ def _call_ollama(prompt: str, model: str, url: str) -> str:
     return "Model Ollama tidak merespons."
 
 
-def evaluasi_esai_ollama(draf_esai: str, nama_beasiswa: str) -> str:
-    """Evaluasi draf esai melalui API LLM Cloud (Groq/Gemini via .env) atau fallback ke Ollama lokal."""
-    if not (draf_esai or "").strip():
+def evaluasi_esai_ollama(
+    draf_esai: str,
+    nama_beasiswa: str,
+    keywords_esai: Optional[List[str]] = None,
+    ringkasan_proposal: str = "",
+    wajib_proposal: bool = False,
+) -> str:
+    """Evaluasi draf esai & tema proposal melalui API LLM Cloud (Groq/Gemini via .env) atau fallback ke Ollama lokal."""
+    has_esai = bool((draf_esai or "").strip())
+    has_proposal = bool(wajib_proposal and (ringkasan_proposal or "").strip())
+    if not has_esai and not has_proposal:
         return "Draf esai masih kosong. Silakan tulis draf esai Anda untuk mendapatkan masukan."
 
-    prompt = _build_prompt(draf_esai, nama_beasiswa)
+    prompt = _build_prompt(
+        draf_esai,
+        nama_beasiswa,
+        keywords_esai=keywords_esai,
+        ringkasan_proposal=ringkasan_proposal,
+        wajib_proposal=wajib_proposal,
+    )
     api_key = os.getenv("LLM_API_KEY", "").strip()
     provider = os.getenv("LLM_PROVIDER", "").strip().lower()
     custom_model = os.getenv("LLM_MODEL", "").strip()

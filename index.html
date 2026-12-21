@@ -400,7 +400,7 @@
                   </div>
                   <div class="text-right">
                     <span class="text-3xl font-black text-[#002D62] tracking-tight" id="resTopHybrid">—</span>
-                    <span class="block text-[10px] text-slate-400 uppercase font-semibold" id="resTopScoreLabel">Skor Hybrid</span>
+                    <span class="block text-[10px] text-slate-400 uppercase font-semibold" id="resTopScoreLabel">Syarat Terpenuhi</span>
                   </div>
                 </div>
 
@@ -419,10 +419,10 @@
                     </div>
                   </div>
                   <div class="space-y-1">
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" id="resTopTfidfLabel">Text Similarity Esai</span>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider" id="resTopTfidfLabel">Evaluasi Esai &amp; Tema (AI)</span>
                     <div class="flex items-baseline gap-2">
                       <span class="text-lg font-black text-slate-800" id="resTopTfidf">—</span>
-                      <span class="text-[11px] text-[#002D62] font-semibold" id="resTopTfidfDetail">TF-IDF Sastrawi</span>
+                      <span class="text-[11px] text-[#002D62] font-semibold" id="resTopTfidfDetail">Ulasan Terstruktur</span>
                     </div>
                   </div>
                 </div>
@@ -1011,7 +1011,7 @@
                 <th class="p-3.5">Tanggal</th>
                 <th class="p-3.5">Profil Akademik</th>
                 <th class="p-3.5">Rekomendasi #1</th>
-                <th class="p-3.5">Skor Akhir</th>
+                <th class="p-3.5">Syarat Terpenuhi</th>
                 <th class="p-3.5">Status</th>
                 <th class="p-3.5 text-right">Aksi</th>
               </tr>
@@ -2338,7 +2338,7 @@
       const box = document.getElementById('proposalRingkasanBox');
       const txt = document.getElementById('mhs_ringkasan_proposal');
       if (!wrapper) return;
-      const supportsProposal = (prodi === 'S1' || prodi === 'S2' || prodi === 'S3');
+      const supportsProposal = (prodi === 'S2' || prodi === 'S3');
       if (supportsProposal) {
         wrapper.classList.remove('hidden');
       } else {
@@ -2617,7 +2617,7 @@
       document.getElementById('resTopPenyelenggara').innerText = `${top.penyelenggara} • Nominal: ${top.nominal} • Periode: ${top.periode}`;
       const lolosCount = top.evalDetail.kriteriaLolos ?? Math.round((top.matchTerstruktur / 100) * (top.evalDetail.totalKriteria || 4));
       const totalCount = top.evalDetail.totalKriteria ?? 4;
-      document.getElementById('resTopHybrid').innerText = `${top.hybridScore}%`;
+      document.getElementById('resTopHybrid').innerText = `${lolosCount}/${totalCount}`;
       document.getElementById('resTopTerstruktur').innerText = `${top.matchTerstruktur}%`;
       document.getElementById('resTopTerstrukturDetail').innerText = `${lolosCount}/${totalCount} Syarat Telah Terpenuhi`;
 
@@ -2642,17 +2642,24 @@
       const tfidfVal = document.getElementById('resTopTfidf');
       const tfidfDetail = document.getElementById('resTopTfidfDetail');
 
+      const aiFeedback = typeof top.aiFeedback === 'string' ? top.aiFeedback.trim() : '';
+      const hasAiFeedback = Boolean(aiFeedback && aiFeedback !== '-');
+
       if (isWajibEsai) {
         if (methodBadge) {
           methodBadge.className = 'px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold';
           methodBadge.innerText = 'Adaptive Hybrid (Wajib Esai)';
         }
-        if (scoreLabel) scoreLabel.innerText = 'Skor Hybrid';
+        if (scoreLabel) scoreLabel.innerText = `${lolosCount} terpenuhi dari ${totalCount} syarat`;
         if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur';
-        if (tfidfLabel) tfidfLabel.innerText = 'Text Similarity Esai';
-        if (tfidfVal) tfidfVal.innerText = `${top.textSim}%`;
+        if (tfidfLabel) tfidfLabel.innerText = 'Evaluasi Esai & Tema (AI)';
+        const hasEsaiFilled = Number(top.textSim) > 0;
+        if (tfidfVal) {
+          tfidfVal.innerText = hasAiFeedback ? (hasEsaiFilled ? 'Ulasan AI Siap' : 'Cek Ulasan AI') : 'Belum Tersedia';
+          tfidfVal.className = 'text-lg font-black text-slate-800';
+        }
         if (tfidfDetail) {
-          tfidfDetail.innerText = 'TF-IDF Sastrawi';
+          tfidfDetail.innerText = hasEsaiFilled ? 'Lihat saran perbaikan di bawah' : 'Isi draf esai untuk saran kalimat';
           tfidfDetail.className = 'text-[11px] text-[#002D62] font-semibold';
         }
       } else {
@@ -2660,18 +2667,22 @@
           methodBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold';
           methodBadge.innerText = 'Rule-Based (Tanpa Esai)';
         }
-        if (scoreLabel) scoreLabel.innerText = 'Skor Rule-Based';
+        if (scoreLabel) scoreLabel.innerText = `${lolosCount} terpenuhi dari ${totalCount} syarat`;
         if (terstrukturLabel) terstrukturLabel.innerText = 'Kriteria Terstruktur';
-        if (tfidfLabel) tfidfLabel.innerText = 'Text Similarity Esai';
-        if (tfidfVal) tfidfVal.innerText = 'N/A';
+        if (tfidfLabel) tfidfLabel.innerText = 'Evaluasi Esai & Tema (AI)';
+        if (tfidfVal) {
+          tfidfVal.innerText = hasAiFeedback && !aiFeedback.includes('tidak mensyaratkan unggahan esai') ? 'Tema Dievaluasi AI' : 'Tanpa Esai';
+          tfidfVal.className = 'text-lg font-black text-slate-800';
+        }
         if (tfidfDetail) {
-          tfidfDetail.innerText = 'Tidak Dipersyaratkan';
+          tfidfDetail.innerText = hasAiFeedback && !aiFeedback.includes('tidak mensyaratkan unggahan esai') ? 'Lihat kesesuaian tema di bawah' : 'Tidak Dipersyaratkan';
           tfidfDetail.className = 'text-[11px] text-slate-500 font-semibold';
         }
       }
 
-      const aiFeedback = typeof top.aiFeedback === 'string' ? top.aiFeedback.trim() : '';
-      document.getElementById('resTopAiFeedback').innerText = aiFeedback && aiFeedback !== '-'
+      const aiFeedbackEl = document.getElementById('resTopAiFeedback');
+      aiFeedbackEl.classList.add('whitespace-pre-line');
+      aiFeedbackEl.innerText = hasAiFeedback
         ? aiFeedback
         : 'Ulasan AI belum tersedia untuk hasil ini.';
 
@@ -2793,8 +2804,8 @@
                 </div>
               </div>
               <div class="text-right shrink-0">
-                <span class="text-lg font-black ${isRekom ? 'text-[#002D62]' : 'text-slate-800'}">${item.hybridScore}%</span>
-                <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemWajibEsai ? 'Skor Hybrid' : 'Skor Rule-Based'}</span>
+                <span class="text-lg font-black ${isRekom ? 'text-[#002D62]' : 'text-slate-800'}">${itemLolosCount}/${itemTotalCount}</span>
+                <span class="block text-[9px] text-slate-400 uppercase font-semibold">${itemLolosCount} terpenuhi dari ${itemTotalCount} syarat</span>
               </div>
             </div>
             ${alasanTxt ? `<p class="text-[11px] text-slate-700 leading-relaxed bg-white/80 rounded-xl px-3 py-2 border border-slate-100">${escapeHtml(alasanTxt)}</p>` : ''}
@@ -4160,7 +4171,11 @@
                 <div class="text-[11px] text-slate-500">IPK ${Number(r.ipk).toFixed(2)} &bull; Smt ${escapeHtml(r.semester)}</div>
               </td>
               <td class="p-3.5 font-bold text-[#002D62]">${escapeHtml(r.top_rekomendasi)}</td>
-              <td class="p-3.5 font-bold text-slate-900">${Number(r.top_score_hybrid).toFixed(2)}%</td>
+              <td class="p-3.5 font-bold text-slate-900">${
+                (typeof r.top_kriteria_lolos === 'number' && typeof r.top_total_kriteria === 'number')
+                  ? `${r.top_kriteria_lolos}/${r.top_total_kriteria} syarat`
+                  : `${Number(r.top_score_hybrid).toFixed(2)}%`
+              }</td>
               <td class="p-3.5">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls}">${escapeHtml(formatDisplayStatus(r.top_status))}</span>
               </td>
@@ -4198,8 +4213,12 @@
               <strong class="text-slate-900">${escapeHtml(detail.top_rekomendasi)}</strong>
             </div>
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Skor Akhir</span>
-              <strong class="text-[#002D62]">${Number(detail.top_score_hybrid).toFixed(2)}%</strong>
+              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Syarat Terpenuhi</span>
+              <strong class="text-[#002D62]">${
+                (list[0]?.detail_evaluasi && typeof list[0].detail_evaluasi.kriteria_lolos === 'number' && typeof list[0].detail_evaluasi.total_kriteria === 'number')
+                  ? `${list[0].detail_evaluasi.kriteria_lolos}/${list[0].detail_evaluasi.total_kriteria} syarat`
+                  : `${Number(detail.top_score_hybrid).toFixed(2)}%`
+              }</strong>
             </div>
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
               <span class="block text-[10px] text-slate-400 uppercase font-semibold">Program Studi</span>

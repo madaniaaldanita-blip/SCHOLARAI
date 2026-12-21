@@ -1,3 +1,19 @@
+"""
+SCHOLARAI — Sistem Simulasi Rekomendasi Beasiswa (FastAPI Entry Point)
+
+Catatan Konfigurasi & Penyesuaian Aktif:
+- Cakupan proposal penelitian (`wajib_proposal_penelitian`):
+  Input proposal di frontend (`index.html`) ditampilkan khusus untuk jenjang S2 dan S3.
+  Proposal (`ringkasan_proposal`) dievaluasi tersendiri di kriteria terstruktur & kesesuaian tema AI,
+  terpisah dari perhitungan TF-IDF (40%) yang murni menghitung `draf_esai`.
+- Tampilan hasil simulasi & riwayat (`index.html`, `routers/mahasiswa.py`):
+  Kartu rekomendasi, daftar rekomendasi, tabel Riwayat Simulasi Saya, dan Detail Riwayat
+  menampilkan rasio syarat terpenuhi (`X/Y` / `X/Y syarat`), serta ringkasan Evaluasi AI terstruktur
+  (Esai: Sudah Baik, Bagian yang Perlu Diubah, Saran Kalimat Pengganti; Proposal: Kesesuaian Tema Proposal)
+  tanpa menonjolkan persentase mentah Text Similarity.
+- Evaluasi AI mendukung Cloud LLM (Groq/Gemini) dengan fallback Ollama lokal.
+"""
+
 import os
 from pathlib import Path
 from contextlib import asynccontextmanager

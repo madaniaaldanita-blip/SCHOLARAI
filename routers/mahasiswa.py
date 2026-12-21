@@ -97,11 +97,24 @@ def get_riwayat_saya(
 
     items = []
     for r in riwayat_list:
+        top_lolos = None
+        top_total = None
+        if r.hasil_lengkap_json:
+            try:
+                hasil_parsed = json.loads(r.hasil_lengkap_json)
+                if isinstance(hasil_parsed, list) and len(hasil_parsed) > 0:
+                    det = hasil_parsed[0].get("detail_evaluasi") or {}
+                    top_lolos = det.get("kriteria_lolos")
+                    top_total = det.get("total_kriteria")
+            except Exception:
+                pass
         items.append({
             "id": r.id,
             "created_at": r.created_at.strftime("%Y-%m-%d %H:%M") if r.created_at else "-",
             "top_rekomendasi": r.top_rekomendasi,
             "top_score_hybrid": float(r.top_score_hybrid),
+            "top_kriteria_lolos": top_lolos,
+            "top_total_kriteria": top_total,
             "top_status": r.top_status,
             "ipk": float(r.ipk),
             "semester": r.semester,
