@@ -781,7 +781,7 @@
           <span class="lbl">Metode (Rule-Based &amp; TF-IDF)</span>
         </div>
       </div>
-      <p class="hero-note reveal">TF-IDF mengukur kemiripan kata pada esai atau ringkasan proposal, bukan prediksi kelolosan. SCHOLARAI bukan portal pendaftaran resmi dan tidak menjamin penerimaan beasiswa.</p>
+      <p class="hero-note reveal">TF-IDF mengukur kemiripan kata pada draf esai, bukan prediksi kelolosan. SCHOLARAI bukan portal pendaftaran resmi dan tidak menjamin penerimaan beasiswa.</p>
     </div>
   </header>
 
@@ -791,7 +791,7 @@
       <div class="sec-head reveal">
         <span class="sec-tag">Katalog Beasiswa</span>
         <h2>Program beasiswa yang <span class="accent">dirujuk oleh SCHOLARAI</span></h2>
-        <p>Katalog diambil dari master data aplikasi, mencakup program pemerintah, yayasan, dan perusahaan. Status pendaftaran tidak dipantau real-time.</p>
+        <p>Katalog diambil dari master data aplikasi yang dikurasi manual oleh admin, mencakup program BUMN, yayasan, dan perusahaan swasta untuk mahasiswa aktif. Status pendaftaran tidak dipantau real-time.</p>
       </div>
       <div class="galeri-grid">
         <a href="https://djarumbeasiswaplus.org" target="_blank" rel="noopener noreferrer" class="photo-card reveal">
@@ -898,7 +898,7 @@
             Sistem menggunakan <strong>Hybrid Filtering</strong> dengan dua komponen:
             <ul>
               <li><strong>Rule-Based Filtering</strong> — verifikasi syarat resmi yang berlaku pada masing-masing beasiswa (IPK PTN/PTS, semester, jenjang pendidikan, cakupan kampus, batas usia, bebas beasiswa lain, syarat SKTM, organisasi, sertifikat prestasi, kesediaan ikatan dinas, dan proposal penelitian).</li>
-              <li><strong>Content-Based Similarity</strong> — analisis kemiripan draf esai atau ringkasan proposal terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity.</li>
+              <li><strong>Content-Based Similarity</strong> — analisis kemiripan draf esai terhadap kata kunci karakteristik beasiswa menggunakan TF-IDF Sastrawi dan Cosine Similarity, sedangkan tema proposal penelitian dievaluasi terpisah pada kriteria terstruktur dan ulasan AI.</li>
             </ul>
             Khusus beasiswa mahasiswa aktif yang <strong>tidak mensyaratkan dokumen esai</strong> (Djarum Plus, BCA Finance, dan BSI Scholarship Inspirasi), evaluasi dihitung langsung dari <strong>Rule-Based</strong> syarat resminya. Setiap hasil menampilkan status rekomendasi serta transparansi syarat yang cocok dan belum cocok.
           </div></div>
@@ -908,7 +908,7 @@
             <span class="chev">▼</span>
           </button>
           <div class="faq-a"><div class="faq-a-inner">
-            Daftar dan jumlah program diambil langsung dari <strong>master data server</strong>, sehingga dapat berubah ketika pengelola memperbarui katalog. Program untuk calon mahasiswa ditandai sebagai referensi dan tidak masuk peringkat simulasi mahasiswa aktif. Status buka/tutup tidak dipantau real-time.
+            Daftar dan jumlah program diambil langsung dari <strong>master data server</strong>, sehingga dapat berubah ketika pengelola memperbarui katalog. Program untuk calon mahasiswa ditandai sebagai referensi dan tidak masuk peringkat simulasi mahasiswa aktif. Status buka/tutup tidak dipantau real-time. Fokus katalog adalah beasiswa BUMN dan swasta untuk mahasiswa aktif; beasiswa pemerintah umum berskema APBN seperti LPDP dan KIP-K berada di luar batasan simulasi sistem.
           </div></div>
         </div>
         <div class="faq-item reveal">

@@ -12,6 +12,11 @@ Catatan Konfigurasi & Penyesuaian Aktif:
   (Esai: Sudah Baik, Bagian yang Perlu Diubah, Saran Kalimat Pengganti; Proposal: Kesesuaian Tema Proposal)
   tanpa menonjolkan persentase mentah Text Similarity.
 - Evaluasi AI mendukung Cloud LLM (Groq/Gemini) dengan fallback Ollama lokal.
+- Revisi Salma (`REV-S1` s.d. `REV-S4` pada `landing.html` & `index.html`):
+  * `REV-S1` (`landing.html`): penegasan kurasi manual 12 beasiswa BUMN/swasta (LPDP & KIP-K di luar sistem) serta pemisahan TF-IDF (khusus draf esai) dari proposal penelitian.
+  * `REV-S2` (`index.html`): label tombol pilihan cepat katalog diubah menjadi `Afirmasi / Keringanan UKT` (tanpa `KIP`).
+  * `REV-S3` (`index.html`): label & hint input proposal diselaraskan untuk evaluasi tema resmi & AI (tetap khusus jenjang S2 dan S3).
+  * `REV-S4` (`index.html`): Tab Eksplorasi TF-IDF dilengkapi penjelasan Stopword Removal & Mode Hybrid (prioritas bobot lebih besar pada Kriteria Terstruktur + kemiripan teks TF-IDF draf esai, tanpa angka persen).
 """
 
 import os
