@@ -3,7 +3,8 @@ SCHOLARAI — Sistem Simulasi Rekomendasi Beasiswa (FastAPI Entry Point)
 
 Catatan Konfigurasi & Penyesuaian Aktif:
 - Cakupan proposal penelitian (`wajib_proposal_penelitian`):
-  Input proposal di frontend (`index.html`) ditampilkan khusus untuk jenjang S2 dan S3.
+  Input proposal di frontend (`index.html`) ditampilkan khusus untuk jenjang S2 dan S3,
+  selaras dengan `prodi_diizinkan` pada DDP (`S2/S3`) dan Dexa Award (`S2`).
   Proposal (`ringkasan_proposal`) dievaluasi tersendiri di kriteria terstruktur & kesesuaian tema AI,
   terpisah dari perhitungan TF-IDF (40%) yang murni menghitung `draf_esai`.
 - Tampilan hasil simulasi & riwayat (`index.html`, `routers/mahasiswa.py`):
@@ -17,6 +18,10 @@ Catatan Konfigurasi & Penyesuaian Aktif:
   * `REV-S2` (`index.html`): label tombol pilihan cepat katalog diubah menjadi `Afirmasi / Keringanan UKT` (tanpa `KIP`).
   * `REV-S3` (`index.html`): label & hint input proposal diselaraskan untuk evaluasi tema resmi & AI (tetap khusus jenjang S2 dan S3).
   * `REV-S4` (`index.html`): Tab Eksplorasi TF-IDF dilengkapi penjelasan Stopword Removal & Mode Hybrid (prioritas bobot lebih besar pada Kriteria Terstruktur + kemiripan teks TF-IDF draf esai, tanpa angka persen).
+- Sinkronisasi kode & dokumentasi:
+  * Input `#mhs_smt` (`index.html`) disamakan menjadi `max="14"` mengikuti validasi backend (`routers/mahasiswa.py`).
+  * `services/recommendation_service.py` dibersihkan dari sisa cabang `lpdp`, `bpi`, dan `unggulan` di luar 12 beasiswa BUMN/swasta.
+  * `docs/PROJECT_SPEC.md` diselaraskan ke alur terbaru (landing page `/`, login email + OTP, Sastrawi Stopword Removal + Stemmer, serta Cloud LLM Groq/Gemini dengan fallback Ollama).
 """
 
 import os
@@ -255,7 +260,7 @@ DATA_BEASISWA_DEFAULT = [
         "max_semester": 8,
         "max_usia": None,
         "max_penghasilan_ortu": None,
-        "prodi_diizinkan": "Semua Program Studi (S1/S2)",
+        "prodi_diizinkan": "Semua Program Studi (S2)",
         "jenis_pt_diizinkan": "PTN/PTS",
         "wajib_esai": True,
         "wajib_bebas_beasiswa": True,

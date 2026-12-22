@@ -120,16 +120,9 @@ def proses_rekomendasi_hybrid(
         nama_lower = bsw.nama.lower()
         min_ipk_pts = getattr(bsw, "min_ipk_pts", None)
         ipk_threshold = float(min_ipk_pts) if (jenis_pt_clean == "PTS" and min_ipk_pts is not None) else float(bsw.min_ipk)
-        ipk_note = ""
-        if ("lpdp" in nama_lower or "pendidikan indonesia" in nama_lower or "(bpi)" in nama_lower) and is_s3:
-            ipk_threshold = max(ipk_threshold, 3.25)
-            ipk_note = " (khusus S3)"
-        elif "unggulan" in nama_lower and (is_s2 or is_s3):
-            ipk_threshold = max(ipk_threshold, 3.00)
-            ipk_note = " (khusus S2/S3)"
         layak_ipk = ipk >= ipk_threshold
         ipk_syarat_txt = f">= {ipk_threshold:.2f} ({jenis_pt_clean})" if min_ipk_pts is not None else (
-            "Tanpa batas IPK kaku" if ipk_threshold <= 0 else f">= {ipk_threshold:.2f}{ipk_note}"
+            "Tanpa batas IPK kaku" if ipk_threshold <= 0 else f">= {ipk_threshold:.2f}"
         )
         _add_check("IPK Minimum", layak_ipk, ipk_syarat_txt, f"{ipk:.2f}")
 
@@ -163,7 +156,7 @@ def proses_rekomendasi_hybrid(
         else:
             pt_ok = None
 
-        # Batas usia maksimum dinamis per jenjang (GenBI D3 22/23; LPDP S2 35/S3 40; BPI S1 30/S2 40/S3 51; Unggulan S1 22/S2 33/S3 47)
+        # Batas usia maksimum dinamis per jenjang (mis. GenBI D3 <= 22 thn)
         raw_max_usia = getattr(bsw, "max_usia", None)
         if raw_max_usia is not None and usia is not None:
             effective_max_usia = int(raw_max_usia)
@@ -171,26 +164,6 @@ def proses_rekomendasi_hybrid(
             if is_d3 and "genbi" in nama_lower:
                 effective_max_usia = min(effective_max_usia, 22)
                 usia_note = " (khusus D3)"
-            elif "lpdp" in nama_lower and is_s3:
-                effective_max_usia = 40
-                usia_note = " (khusus S3)"
-            elif "pendidikan indonesia" in nama_lower or "(bpi)" in nama_lower:
-                if is_s1:
-                    effective_max_usia = 30
-                    usia_note = " (khusus S1)"
-                elif is_s2:
-                    effective_max_usia = 40
-                    usia_note = " (khusus S2)"
-                elif is_s3:
-                    effective_max_usia = 51
-                    usia_note = " (khusus S3)"
-            elif "unggulan" in nama_lower:
-                if is_s2:
-                    effective_max_usia = 33
-                    usia_note = " (khusus S2)"
-                elif is_s3:
-                    effective_max_usia = 47
-                    usia_note = " (khusus S3)"
             usia_ok = usia <= effective_max_usia
             usia_syarat = f"<= {effective_max_usia} tahun{usia_note}"
             _add_check("Batas Usia", usia_ok, usia_syarat, f"{usia} tahun")

@@ -1,17 +1,17 @@
 # Spesifikasi Proyek SCHOLARAI (Final)
 
 ## 1. Ringkasan Sistem
-SCHOLARAI adalah sistem simulasi rekomendasi beasiswa berbasis web untuk mahasiswa perguruan tinggi (jenjang **D3, D4, S1, S2, dan S3**) menggunakan pendekatan **Adaptive Hybrid Recommendation**:
-- **Content-Based / Rule-Based Filtering**: Evaluasi dinamis terhadap seluruh syarat resmi yang berlaku pada masing-masing beasiswa (bobot 60% jika bersyarat esai, atau 100% jika tanpa syarat esai).
-- **Text Similarity**: Berdasarkan kemiripan teks esai motivasi terhadap kata kunci beasiswa menggunakan TF-IDF dan Cosine Similarity (bobot 40% untuk beasiswa bersyarat esai).
+SCHOLARAI adalah sistem simulasi rekomendasi beasiswa BUMN dan swasta berbasis web untuk mahasiswa perguruan tinggi (jenjang **D3, D4, S1, S2, dan S3**, dikurasi manual oleh admin pada 12 program aktif di luar LPDP/KIP-K) menggunakan pendekatan **Adaptive Hybrid Recommendation**:
+- **Content-Based / Rule-Based Filtering**: Evaluasi dinamis terhadap seluruh syarat resmi yang berlaku pada masing-masing beasiswa (bobot 60% jika bersyarat esai, atau 100% jika tanpa syarat esai), ditampilkan di antarmuka sebagai rasio syarat terpenuhi (`X/Y`).
+- **Text Similarity**: Berdasarkan kemiripan teks **draf esai** terhadap kata kunci beasiswa menggunakan TF-IDF dan Cosine Similarity (bobot 40% untuk beasiswa bersyarat esai); tema proposal penelitian (`S2/S3`) dievaluasi terpisah pada kriteria terstruktur dan ulasan AI.
 
 Sistem dilengkapi dengan sistem manajemen peran terpadu (Role-Based Access Control) untuk **Mahasiswa** dan **Administrator**.
 
 ## 2. Arsitektur & Teknologi
 - **Backend Framework**: Python 3.10+, FastAPI, Uvicorn
 - **Basis Data**: MySQL (`db_simulasi_beasiswa`), diakses via SQLAlchemy ORM & PyMySQL
-- **Pemrosesan Teks**: Sastrawi (Stopword Removal Bahasa Indonesia), Scikit-Learn (`TfidfVectorizer`, `cosine_similarity`)
-- **Reviewer AI (Opsional)**: Groq Cloud API (`LLM_PROVIDER=groq`) atau Ollama lokal (`qwen2.5`) dengan penanganan fallback offline
+- **Pemrosesan Teks**: Sastrawi (Stopword Removal & Stemmer Bahasa Indonesia), Scikit-Learn (`TfidfVectorizer`, `cosine_similarity`)
+- **Reviewer AI (Opsional)**: Cloud LLM (**Groq** / **Gemini** via `.env`) dengan fallback **Ollama lokal** (`qwen2.5`) untuk ulasan terstruktur esai & kesesuaian tema proposal
 - **Frontend**: HTML5, Tailwind CSS, Vanilla JavaScript SPA
 - **Keamanan**: PBKDF2-HMAC-SHA256 Password Hashing, Session Token HMAC, Backend RBAC, dan DOM sanitasi XSS
 
@@ -23,9 +23,9 @@ Dievaluasi secara dinamis berdasarkan kriteria yang berlaku pada tiap beasiswa (
 $$\text{Match Rate Terstruktur} = \left(\frac{\text{Jumlah Syarat Terpenuhi}}{\text{Total Syarat Berlaku}}\right) \times 100\%$$
 
 ### 3.2 Text Similarity (Bobot 40%)
-1. Pembersihan teks (lowercasing, pembuangan karakter non a-z, penghapusan stopword Bahasa Indonesia via Sastrawi).
+1. Pembersihan teks (lowercasing, pembuangan karakter non a-z, penghapusan stopword dan stemming Bahasa Indonesia via Sastrawi).
 2. Vektorisasi TF-IDF antara draf esai mahasiswa dengan gabungan kata kunci beasiswa.
-3. Perhitungan Cosine Similarity menghasilkan skor persentase (0–100%).
+3. Perhitungan Cosine Similarity menghasilkan skor kemiripan (0–100%) dan pemetaan fokus tema kata kunci.
 
 ### 3.3 Skor Akhir, Pengurutan & Penentuan Kelayakan
 - Untuk beasiswa dengan `wajib_esai = true`:
@@ -43,8 +43,8 @@ Label status kelayakan:
 ## 4. Peran dan Hak Akses (RBAC)
 
 ### 4.1 Mahasiswa
-- Registrasi mandiri dan login menggunakan NIM/username.
-- Mengelola data profil akademik pribadi.
+- Registrasi mandiri menggunakan email + verifikasi **OTP** (`verify-otp` / `resend-otp`), login email/NIM/username, serta fitur lupa/reset password via OTP (`forgot-password`, `verify-reset-otp`, `reset-password`).
+- Mengelola data profil akademik pribadi (semester `1–14`).
 - Menjalankan simulasi rekomendasi beasiswa.
 - Melihat dan membuka kembali riwayat simulasi miliknya (*data isolation*).
 - Logout.
@@ -57,11 +57,15 @@ Label status kelayakan:
 - Logout.
 
 ## 5. Spesifikasi Endpoint API Modular
-- `GET /`: Menyajikan halaman antarmuka SPA [index.html](file:///d:/TA/index.html).
+- `GET /`: Menyajikan halaman landing page publik [landing.html](file:///e:/TA/landing.html).
+- `GET /app`: Menyajikan halaman antarmuka SPA utama [index.html](file:///e:/TA/index.html).
 - `GET /api/beasiswa`: Endpoint publik daftar beasiswa aktif.
 - **Autentikasi (`/api/auth`)**:
-  - `POST /login`: Autentikasi user & pengembalian session token.
-  - `POST /register`: Pendaftaran akun mahasiswa baru.
+  - `POST /login`: Autentikasi user (email / NIM / username) & pengembalian session token.
+  - `POST /register`: Pendaftaran akun mahasiswa baru & pengiriman kode OTP email.
+  - `POST /verify-otp` & `POST /resend-otp`: Verifikasi dan kirim ulang OTP aktivasi akun.
+  - `POST /forgot-password`, `POST /verify-reset-otp`, `POST /reset-password`: Alur pemulihan password via OTP email.
+  - `POST /change-password`: Penggantian password akun aktif.
   - `GET /me`: Data profil akun yang sedang login.
   - `POST /logout`: Penghapusan session cookie.
 - **Simulasi (`/api/simulasi-rekomendasi`)**:
