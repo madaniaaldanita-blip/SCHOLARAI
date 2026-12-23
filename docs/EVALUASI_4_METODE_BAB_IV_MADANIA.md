@@ -1,8 +1,8 @@
-# Dokumentasi Evaluasi 4 Metode & Pembahasan Bab IV — Bagian Madania (`SCHOLARAI`)
+# Dokumentasi Evaluasi 4 Metode & Analisis Hasil — Bagian Madania (`SCHOLARAI`)
 
 **Kontributor:** Madania (`madaniaaldanita-blip`)  
 **Tanggal Eksekusi:** 14 Desember 2026  
-**Ruang Lingkup Revisi:** Tindak lanjut hasil bimbingan TA terkait eksperimen perbandingan 4 metode (*Ablation Study*), perhitungan metrik kinerja rekomendasi di Python, analisis pembahasan Bab IV, serta klarifikasi makna skor kesesuaian (`%`).
+**Ruang Lingkup Revisi:** Tindak lanjut hasil bimbingan TA terkait eksperimen perbandingan 4 metode (*Ablation Study*), perhitungan metrik kinerja rekomendasi di Python, analisis hasil pengujian, serta klarifikasi makna skor kesesuaian.
 
 ---
 
@@ -60,7 +60,7 @@ Seluruh eksperimen dijalankan secara terisolasi pada SQLite in-memory melalui [e
 
 ---
 
-## 4. Draft Analisis & Pembahasan Siap Tempel untuk Bab IV
+## 4. Analisis & Pembahasan Hasil Pengujian
 
 ### 4.1 Perbandingan Kinerja 4 Metode
 1. **Kelemahan *Rule-Based Filtering Only* (Metode 1):**  
@@ -75,7 +75,7 @@ Seluruh eksperimen dijalankan secara terisolasi pada SQLite in-memory melalui [e
    Pada ambang produksi saat ini (`>= 75%` untuk label *Sangat Direkomendasikan*, setara `TF-IDF >= 37.5%`), *Precision* tetap `100.00%` tetapi *Recall* berada di `68.35%` (`F1 = 81.20%`) karena esai pendek alami mahasiswa cenderung meraih kemiripan `TF-IDF` di rentang `20%–36%` (`Hybrid Score 68%–74.7%`). Oleh karena itu, temuan empiris ini merekomendasikan kalibrasi ambang atau perluasan kamus sinonim kata kunci esai ke depan.
 
 ### 4.2 Makna Skor Sistem & Penyajian ke Pengguna
-Pada tahap komputasi internal, skor hybrid skala `0–100` (bobot `60%` kesesuaian syarat terstruktur dan `40%` kemiripan teks TF-IDF esai) digunakan untuk mengurutkan peringkat beasiswa serta menghitung error prediksi (`MAE` dan `RMSE`) pada pengujian Bab IV. Sementara itu, pada antarmuka web SCHOLARAI, nilai persentase tersebut tidak ditampilkan langsung kepada pengguna dan diringkas dalam bentuk rasio pemenuhan syarat (`X/Y`, misalnya `6/6` atau `5/6`). Penyajian ini menegaskan bahwa rekomendasi yang muncul menggambarkan tingkat kecocokan profil terhadap persyaratan resmi dan relevansi draf esai, bukan kepastian diterima oleh penyelenggara beasiswa, karena hasil seleksi akhir tetap bergantung pada kuota, verifikasi berkas asli, dan wawancara.
+Pada tahap komputasi internal, skor hybrid skala `0–100` (bobot `60%` kesesuaian syarat terstruktur dan `40%` kemiripan teks TF-IDF esai) digunakan untuk mengurutkan peringkat beasiswa serta menghitung error prediksi (`MAE` dan `RMSE`) pada pengujian sistem. Sementara itu, pada antarmuka web SCHOLARAI, nilai persentase tersebut tidak ditampilkan langsung kepada pengguna dan diringkas dalam bentuk rasio pemenuhan syarat (`X/Y`, misalnya `6/6` atau `5/6`). Penyajian ini menegaskan bahwa rekomendasi yang muncul menggambarkan tingkat kecocokan profil terhadap persyaratan resmi dan relevansi draf esai, bukan kepastian diterima oleh penyelenggara beasiswa, karena hasil seleksi akhir tetap bergantung pada kuota, verifikasi berkas asli, dan wawancara.
 
 ---
 

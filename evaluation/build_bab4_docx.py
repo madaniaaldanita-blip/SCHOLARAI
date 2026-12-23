@@ -1,5 +1,5 @@
 """
-Membangun dokumen Word (.docx) Dokumentasi Evaluasi 4 Metode & Pembahasan Bab IV (Bagian Madania).
+Membangun dokumen Word (.docx) Dokumentasi Evaluasi 4 Metode & Analisis Hasil (Bagian Madania).
 Membaca angka langsung dari evaluation/evaluation_results.json dan menyematkan 3 grafik PNG.
 """
 
@@ -164,7 +164,7 @@ def build_docx():
     r_k.bold = True
     r_k.font.size = Pt(10)
     r_k.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
-    r_m = bp.add_run("SCHOLARAI — Eksperimen 4 Metode, Metrik Kinerja Python, & Pembahasan Bab IV\n")
+    r_m = bp.add_run("SCHOLARAI — Eksperimen 4 Metode, Metrik Kinerja Python, & Analisis Hasil\n")
     r_m.bold = True
     r_m.font.size = Pt(15)
     r_m.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
@@ -177,7 +177,7 @@ def build_docx():
     add_heading_1(doc, "1. Ruang Lingkup Pekerjaan & Posisi Data Uji")
     add_body(
         doc,
-        "Dokumen ini merangkum seluruh pekerjaan evaluasi teknis dan penulisan hasil Bab IV yang dikerjakan pada bagian Madania "
+        "Dokumen ini merangkum seluruh pekerjaan evaluasi teknis dan analisis hasil pengujian yang dikerjakan pada bagian Madania "
         "berdasarkan arahan dosen pembimbing tanggal 14 Desember 2026.",
     )
     add_bullet(
@@ -264,7 +264,7 @@ def build_docx():
         highlight_row_idx=1,
     )
 
-    add_heading_1(doc, "4. Visualisasi Grafik Perbandingan (Siap Tempel Bab IV)")
+    add_heading_1(doc, "4. Visualisasi Grafik Perbandingan")
     for fname, cap in [
         ("chart_01_perbandingan_metrik.png", "Gambar 4.1 Perbandingan Accuracy, Precision, Recall, F1-Score, Precision@3, dan Recall@3."),
         ("chart_02_confusion_matrix_4_metode.png", "Gambar 4.2 Confusion Matrix 4 Metode Evaluasi SCHOLARAI pada 480 Pasangan Uji."),
@@ -283,7 +283,7 @@ def build_docx():
             rc.font.size = Pt(9.2)
             rc.font.color.rgb = SLATE
 
-    add_heading_1(doc, "5. Narasi Pembahasan Ilmiah untuk Bab IV & Tanya-Jawab Sidang")
+    add_heading_1(doc, "5. Narasi Pembahasan Hasil Evaluasi & Tanya-Jawab Sidang")
     add_bullet(
         doc,
         "1. Mengapa Rule-Based Filtering Only kurang memadai: ",
