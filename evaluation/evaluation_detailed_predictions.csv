@@ -129,7 +129,7 @@ MHS-11,Beasiswa Bakti BCA,1,100.0,1,100.0,1,44.94,1,77.98,1,1,66.96
 MHS-11,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,1,27.62,0,61.05,0,0,49.9
 MHS-11,Beasiswa DataPrint,1,100.0,1,100.0,1,44.94,1,77.98,1,1,66.96
 MHS-11,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-11,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-11,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-11,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,18.91,0,58.99,0,0,45.63
 MHS-12,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-12,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
@@ -141,7 +141,7 @@ MHS-12,Beasiswa Bakti BCA,1,100.0,1,100.0,1,57.97,1,83.19,1,1,74.78
 MHS-12,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,1,26.05,0,60.42,0,0,48.96
 MHS-12,Beasiswa DataPrint,1,90.0,1,100.0,0,18.27,0,67.31,0,0,50.96
 MHS-12,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-12,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-12,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-12,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,10.6,0,55.67,0,0,40.64
 MHS-13,Beasiswa Djarum Plus,1,100.0,1,100.0,0,0.0,1,100.0,1,0,40.0
 MHS-13,Beasiswa BCA Finance,1,100.0,1,100.0,0,0.0,1,100.0,1,0,40.0
@@ -153,7 +153,7 @@ MHS-13,Beasiswa Bakti BCA,0,81.43,0,85.71,1,22.57,0,60.46,0,0,47.83
 MHS-13,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,10.01,0,54.0,0,0,39.34
 MHS-13,Beasiswa DataPrint,1,100.0,1,100.0,1,38.98,1,75.59,1,1,63.39
 MHS-13,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-13,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-13,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-13,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,9.27,0,55.14,0,0,39.85
 MHS-14,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-14,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -165,7 +165,7 @@ MHS-14,Beasiswa Bakti BCA,0,51.43,0,85.71,1,22.57,0,60.46,0,0,47.83
 MHS-14,Beasiswa CIMB Niaga (#KejarMimpi),1,100.0,1,100.0,1,49.36,1,79.74,1,1,69.62
 MHS-14,Beasiswa DataPrint,1,90.0,1,100.0,0,15.91,0,66.36,0,0,49.55
 MHS-14,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-14,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-14,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-14,CIMB ASEAN Scholarship,1,100.0,1,100.0,1,53.69,1,81.48,1,1,72.21
 MHS-15,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-15,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -177,32 +177,32 @@ MHS-15,Beasiswa Bakti BCA,0,51.43,0,85.71,1,27.21,0,62.31,0,0,50.61
 MHS-15,Beasiswa CIMB Niaga (#KejarMimpi),1,100.0,1,100.0,1,60.94,1,84.38,1,1,76.56
 MHS-15,Beasiswa DataPrint,1,100.0,1,100.0,1,27.21,1,70.88,0,1,56.33
 MHS-15,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-15,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-15,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-15,CIMB ASEAN Scholarship,0,91.43,0,85.71,1,42.72,0,68.52,0,0,59.92
-MHS-16,Beasiswa Djarum Plus,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
-MHS-16,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
-MHS-16,Beasiswa Karya Salemba Empat (KSE),0,50.0,0,83.33,0,0.0,0,50.0,0,0,33.33
-MHS-16,BRILiaN Scholarship Program (BSP),0,50.0,0,83.33,0,0.0,0,50.0,0,0,33.33
+MHS-16,Beasiswa Djarum Plus,0,40.0,0,40.0,0,0.0,0,40.0,0,0,16.0
+MHS-16,Beasiswa BCA Finance,0,40.0,0,40.0,0,0.0,0,40.0,0,0,16.0
+MHS-16,Beasiswa Karya Salemba Empat (KSE),0,40.0,0,66.67,0,0.0,0,40.0,0,0,26.67
+MHS-16,BRILiaN Scholarship Program (BSP),0,20.0,0,33.33,0,0.0,0,20.0,0,0,13.33
 MHS-16,Beasiswa Pertamina Sobat Bumi,0,36.0,0,60.0,0,4.89,0,37.96,0,0,26.93
 MHS-16,Beasiswa BSI Scholarship (Inspirasi),0,66.67,0,66.67,0,0.0,0,66.67,0,0,26.67
 MHS-16,Beasiswa Bakti BCA,0,34.29,0,57.14,0,0.0,0,34.29,0,0,22.86
-MHS-16,Beasiswa CIMB Niaga (#KejarMimpi),0,40.0,0,66.67,0,0.0,0,40.0,0,0,26.67
-MHS-16,Beasiswa DataPrint,0,48.0,0,80.0,0,0.0,0,48.0,0,0,32.0
-MHS-16,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,6.37,0,32.57,0,0,23.82
+MHS-16,Beasiswa CIMB Niaga (#KejarMimpi),0,20.0,0,33.33,0,0.0,0,20.0,0,0,13.33
+MHS-16,Beasiswa DataPrint,0,36.0,0,60.0,0,0.0,0,36.0,0,0,24.0
+MHS-16,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,45.0,0,75.0,0,6.37,0,47.57,0,0,33.82
 MHS-16,Dexa Award Science Scholarship (DASS),1,100.0,1,100.0,1,68.43,1,71.44,0,1,81.06
 MHS-16,CIMB ASEAN Scholarship,0,34.29,0,57.14,0,0.0,0,34.29,0,0,22.86
-MHS-17,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
-MHS-17,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
-MHS-17,Beasiswa Karya Salemba Empat (KSE),0,50.0,0,83.33,0,6.1,0,52.44,0,0,36.99
-MHS-17,BRILiaN Scholarship Program (BSP),0,40.0,0,66.67,0,19.05,0,47.62,0,0,38.1
+MHS-17,Beasiswa Djarum Plus,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
+MHS-17,Beasiswa BCA Finance,0,40.0,0,40.0,0,0.0,0,40.0,0,0,16.0
+MHS-17,Beasiswa Karya Salemba Empat (KSE),0,40.0,0,66.67,0,6.1,0,42.44,0,0,30.33
+MHS-17,BRILiaN Scholarship Program (BSP),0,20.0,0,33.33,0,19.05,0,27.62,0,0,24.76
 MHS-17,Beasiswa Pertamina Sobat Bumi,0,48.0,0,80.0,0,19.05,0,55.62,0,0,43.43
 MHS-17,Beasiswa BSI Scholarship (Inspirasi),0,66.67,0,66.67,0,0.0,0,66.67,0,0,26.67
-MHS-17,Beasiswa Bakti BCA,0,42.86,0,71.43,1,27.21,0,53.74,0,0,44.9
-MHS-17,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,19.05,0,57.62,0,0,44.76
-MHS-17,Beasiswa DataPrint,1,100.0,1,100.0,1,36.64,1,74.66,0,1,61.98
-MHS-17,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,2.47,0,30.0,0,0,21.48
+MHS-17,Beasiswa Bakti BCA,0,34.29,0,57.14,1,27.21,0,45.17,0,0,39.18
+MHS-17,Beasiswa CIMB Niaga (#KejarMimpi),0,30.0,0,50.0,0,19.05,0,37.62,0,0,31.43
+MHS-17,Beasiswa DataPrint,0,88.0,0,80.0,1,36.64,0,62.66,0,0,53.98
+MHS-17,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,45.0,0,75.0,0,2.47,0,45.0,0,0,31.48
 MHS-17,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,3.09,0,45.0,0,0,31.85
-MHS-17,CIMB ASEAN Scholarship,0,42.86,0,71.43,0,11.03,0,47.27,0,0,35.19
+MHS-17,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,11.03,0,55.84,0,0,40.9
 MHS-18,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-18,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
 MHS-18,Beasiswa Karya Salemba Empat (KSE),1,100.0,1,100.0,1,48.27,1,79.31,1,1,68.96
@@ -213,7 +213,7 @@ MHS-18,Beasiswa Bakti BCA,0,51.43,0,85.71,1,24.12,0,61.08,0,0,48.76
 MHS-18,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,5.04,0,52.02,0,0,36.36
 MHS-18,Beasiswa DataPrint,1,90.0,1,100.0,1,32.33,1,72.93,0,1,59.4
 MHS-18,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-18,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-18,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-18,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,0.0,0,51.43,0,0,34.28
 MHS-19,Beasiswa Djarum Plus,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
 MHS-19,Beasiswa BCA Finance,0,40.0,0,40.0,0,0.0,0,40.0,0,0,16.0
@@ -225,7 +225,7 @@ MHS-19,Beasiswa Bakti BCA,0,42.86,0,71.43,0,12.44,0,47.83,0,0,36.04
 MHS-19,Beasiswa CIMB Niaga (#KejarMimpi),0,40.0,0,66.67,0,12.44,0,44.98,0,0,34.13
 MHS-19,Beasiswa DataPrint,1,100.0,1,100.0,1,64.4,1,85.76,1,1,78.64
 MHS-19,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,15.0,0,25.0,0,0.0,0,15.0,0,0,10.0
-MHS-19,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-19,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-19,CIMB ASEAN Scholarship,0,42.86,0,71.43,0,11.52,0,47.47,0,0,35.48
 MHS-20,Beasiswa Djarum Plus,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
 MHS-20,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
@@ -237,7 +237,7 @@ MHS-20,Beasiswa Bakti BCA,0,72.86,0,71.43,1,35.62,0,57.11,0,0,49.94
 MHS-20,Beasiswa CIMB Niaga (#KejarMimpi),0,90.0,0,83.33,1,27.76,0,61.1,0,0,49.99
 MHS-20,Beasiswa DataPrint,1,100.0,1,100.0,1,28.4,1,71.36,0,1,57.04
 MHS-20,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,15.0,0,25.0,0,0.0,0,15.0,0,0,10.0
-MHS-20,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-20,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-20,CIMB ASEAN Scholarship,0,91.43,0,85.71,1,48.95,0,71.01,0,0,63.65
 MHS-21,Beasiswa Djarum Plus,1,100.0,1,100.0,0,0.0,1,100.0,1,0,40.0
 MHS-21,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -249,7 +249,7 @@ MHS-21,Beasiswa Bakti BCA,0,42.86,0,71.43,0,0.0,0,42.86,0,0,28.57
 MHS-21,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,0.0,0,50.0,0,0,33.33
 MHS-21,Beasiswa DataPrint,0,60.0,1,100.0,0,0.0,0,60.0,0,0,40.0
 MHS-21,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-21,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-21,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-21,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,0.0,0,51.43,0,0,34.28
 MHS-22,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-22,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
@@ -261,7 +261,7 @@ MHS-22,Beasiswa Bakti BCA,0,51.43,0,85.71,0,0.0,0,51.43,0,0,34.28
 MHS-22,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,0.0,0,50.0,0,0,33.33
 MHS-22,Beasiswa DataPrint,0,60.0,1,100.0,0,0.0,0,60.0,0,0,40.0
 MHS-22,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-22,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-22,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-22,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,0.0,0,51.43,0,0,34.28
 MHS-23,Beasiswa Djarum Plus,1,100.0,1,100.0,0,0.0,1,100.0,1,0,40.0
 MHS-23,Beasiswa BCA Finance,1,100.0,1,100.0,0,0.0,1,100.0,1,0,40.0
@@ -273,7 +273,7 @@ MHS-23,Beasiswa Bakti BCA,0,72.86,0,71.43,0,19.05,0,50.48,0,0,40.0
 MHS-23,Beasiswa CIMB Niaga (#KejarMimpi),0,80.0,0,83.33,0,11.91,0,54.76,0,0,40.48
 MHS-23,Beasiswa DataPrint,1,100.0,1,100.0,1,36.64,1,74.66,0,1,61.98
 MHS-23,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-23,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-23,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-23,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,11.03,0,55.84,0,0,40.9
 MHS-24,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-24,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -285,18 +285,18 @@ MHS-24,Beasiswa Bakti BCA,0,64.29,0,57.14,1,35.02,0,48.29,0,0,43.87
 MHS-24,Beasiswa CIMB Niaga (#KejarMimpi),0,80.0,0,83.33,1,57.97,0,73.19,0,0,68.11
 MHS-24,Beasiswa DataPrint,1,90.0,1,100.0,1,35.02,1,74.01,0,1,61.01
 MHS-24,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-24,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-24,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-24,CIMB ASEAN Scholarship,1,100.0,1,100.0,1,63.48,1,85.39,1,1,78.09
-MHS-25,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
-MHS-25,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
-MHS-25,Beasiswa Karya Salemba Empat (KSE),0,40.0,0,66.67,0,10.96,0,44.38,0,0,33.24
-MHS-25,BRILiaN Scholarship Program (BSP),0,50.0,0,83.33,0,10.01,0,54.0,0,0,39.34
-MHS-25,Beasiswa Pertamina Sobat Bumi,1,80.0,1,100.0,0,10.01,0,64.0,0,0,46.01
+MHS-25,Beasiswa Djarum Plus,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
+MHS-25,Beasiswa BCA Finance,0,20.0,0,20.0,0,0.0,0,20.0,0,0,8.0
+MHS-25,Beasiswa Karya Salemba Empat (KSE),0,30.0,0,50.0,0,10.96,0,34.38,0,0,26.58
+MHS-25,BRILiaN Scholarship Program (BSP),0,20.0,0,33.33,0,10.01,0,24.0,0,0,19.34
+MHS-25,Beasiswa Pertamina Sobat Bumi,0,68.0,0,80.0,0,10.01,0,52.0,0,0,38.01
 MHS-25,Beasiswa BSI Scholarship (Inspirasi),0,50.0,0,50.0,0,0.0,0,50.0,0,0,20.0
-MHS-25,Beasiswa Bakti BCA,0,42.86,0,71.43,0,10.01,0,46.86,0,0,34.58
-MHS-25,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,10.01,0,54.0,0,0,39.34
-MHS-25,Beasiswa DataPrint,1,90.0,1,100.0,1,38.98,1,75.59,1,1,63.39
-MHS-25,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,4.15,0,31.19,0,0,22.49
+MHS-25,Beasiswa Bakti BCA,0,25.71,0,42.86,0,10.01,0,29.72,0,0,23.15
+MHS-25,Beasiswa CIMB Niaga (#KejarMimpi),0,30.0,0,50.0,0,10.01,0,34.0,0,0,26.01
+MHS-25,Beasiswa DataPrint,0,78.0,0,80.0,1,38.98,0,63.59,0,0,55.39
+MHS-25,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,45.0,0,75.0,0,4.15,0,46.19,0,0,32.49
 MHS-25,Dexa Award Science Scholarship (DASS),1,100.0,1,100.0,1,59.71,1,79.33,1,1,75.83
 MHS-25,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,9.27,0,55.14,0,0,39.85
 MHS-26,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -309,7 +309,7 @@ MHS-26,Beasiswa Bakti BCA,0,91.43,0,85.71,1,41.87,0,68.18,0,0,59.41
 MHS-26,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,0,16.97,0,56.79,0,0,43.51
 MHS-26,Beasiswa DataPrint,1,90.0,1,100.0,1,32.33,1,72.93,0,1,59.4
 MHS-26,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-26,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-26,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-26,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,9.87,0,55.38,0,0,40.21
 MHS-27,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-27,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -321,7 +321,7 @@ MHS-27,Beasiswa Bakti BCA,0,51.43,0,85.71,0,0.0,0,51.43,0,0,34.28
 MHS-27,Beasiswa CIMB Niaga (#KejarMimpi),0,60.0,1,100.0,0,0.0,0,60.0,0,0,40.0
 MHS-27,Beasiswa DataPrint,0,60.0,1,100.0,0,0.0,0,60.0,0,0,40.0
 MHS-27,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-27,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-27,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-27,CIMB ASEAN Scholarship,0,60.0,1,100.0,0,0.0,0,60.0,0,0,40.0
 MHS-28,Beasiswa Djarum Plus,1,100.0,1,100.0,0,0.0,1,100.0,1,0,40.0
 MHS-28,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -333,7 +333,7 @@ MHS-28,Beasiswa Bakti BCA,0,51.43,0,85.71,0,18.27,0,58.74,0,0,45.25
 MHS-28,Beasiswa CIMB Niaga (#KejarMimpi),0,40.0,0,66.67,0,5.4,0,42.16,0,0,29.91
 MHS-28,Beasiswa DataPrint,0,60.0,1,100.0,0,11.45,0,64.58,0,0,46.87
 MHS-28,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-28,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-28,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-28,CIMB ASEAN Scholarship,0,42.86,0,71.43,0,0.0,0,42.86,0,0,28.57
 MHS-29,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-29,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -345,7 +345,7 @@ MHS-29,Beasiswa Bakti BCA,0,51.43,0,85.71,1,21.89,0,60.18,0,0,47.42
 MHS-29,Beasiswa CIMB Niaga (#KejarMimpi),0,50.0,0,83.33,1,21.89,0,58.76,0,0,46.47
 MHS-29,Beasiswa DataPrint,1,90.0,1,100.0,1,21.89,1,68.76,0,1,53.13
 MHS-29,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-29,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-29,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-29,CIMB ASEAN Scholarship,1,100.0,1,100.0,1,51.87,1,80.75,1,1,71.12
 MHS-30,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-30,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
@@ -357,7 +357,7 @@ MHS-30,Beasiswa Bakti BCA,0,91.43,0,85.71,1,55.41,0,73.59,0,0,67.53
 MHS-30,Beasiswa CIMB Niaga (#KejarMimpi),0,80.0,0,83.33,1,33.59,0,63.44,0,0,53.49
 MHS-30,Beasiswa DataPrint,1,90.0,1,100.0,1,25.03,1,70.01,0,1,55.02
 MHS-30,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-30,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-30,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-30,CIMB ASEAN Scholarship,0,51.43,0,85.71,0,16.18,0,57.9,0,0,43.99
 MHS-31,Beasiswa Djarum Plus,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
 MHS-31,Beasiswa BCA Finance,0,40.0,0,40.0,0,0.0,0,40.0,0,0,16.0
@@ -441,7 +441,7 @@ MHS-37,Beasiswa Bakti BCA,0,51.43,0,85.71,0,15.91,0,57.79,0,0,43.83
 MHS-37,Beasiswa CIMB Niaga (#KejarMimpi),1,100.0,1,100.0,1,30.17,1,72.07,0,1,58.1
 MHS-37,Beasiswa DataPrint,0,70.0,1,100.0,0,10.01,0,64.0,0,0,46.01
 MHS-37,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-37,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-37,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-37,CIMB ASEAN Scholarship,1,100.0,1,100.0,1,43.59,1,77.44,1,1,66.15
 MHS-38,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-38,Beasiswa BCA Finance,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
@@ -453,7 +453,7 @@ MHS-38,Beasiswa Bakti BCA,0,42.86,0,71.43,1,23.3,0,52.18,0,0,42.55
 MHS-38,Beasiswa CIMB Niaga (#KejarMimpi),0,40.0,0,66.67,1,23.3,0,49.32,0,0,40.65
 MHS-38,Beasiswa DataPrint,0,88.0,0,80.0,0,16.41,0,54.56,0,0,41.85
 MHS-38,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,15.0,0,25.0,0,0.0,0,15.0,0,0,10.0
-MHS-38,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
+MHS-38,Dexa Award Science Scholarship (DASS),0,15.0,0,25.0,0,0.0,0,15.0,0,0,10.0
 MHS-38,CIMB ASEAN Scholarship,0,91.43,0,85.71,1,36.12,0,65.88,0,0,55.96
 MHS-39,Beasiswa Djarum Plus,0,80.0,0,80.0,0,0.0,0,80.0,0,0,32.0
 MHS-39,Beasiswa BCA Finance,0,60.0,0,60.0,0,0.0,0,60.0,0,0,24.0
@@ -465,7 +465,7 @@ MHS-39,Beasiswa Bakti BCA,0,42.86,0,71.43,0,0.0,0,42.86,0,0,28.57
 MHS-39,Beasiswa CIMB Niaga (#KejarMimpi),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-39,Beasiswa DataPrint,0,48.0,0,80.0,0,0.0,0,48.0,0,0,32.0
 MHS-39,Beasiswa Yayasan Dana Darma Pancasila (DDP),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
-MHS-39,Dexa Award Science Scholarship (DASS),0,45.0,0,75.0,0,0.0,0,45.0,0,0,30.0
+MHS-39,Dexa Award Science Scholarship (DASS),0,30.0,0,50.0,0,0.0,0,30.0,0,0,20.0
 MHS-39,CIMB ASEAN Scholarship,0,34.29,0,57.14,0,0.0,0,34.29,0,0,22.86
 MHS-40,Beasiswa Djarum Plus,0,20.0,0,20.0,0,0.0,0,20.0,0,0,8.0
 MHS-40,Beasiswa BCA Finance,0,20.0,0,20.0,0,0.0,0,20.0,0,0,8.0

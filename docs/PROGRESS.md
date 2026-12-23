@@ -386,3 +386,8 @@ Dokumen ini mencatat setiap tahapan pekerjaan, status implementasi, dan pengujia
   - Mereset `#resultsContainer` ke `#resultsEmptyState` saat logout di `setUserLoggedOut()`.
   - Memformat input IPK 2 desimal (`toFixed(2)`) pada prefill simulasi, profil, dan muat ulang riwayat, serta merapikan 6 tab navbar Admin menjadi 1 baris (`whitespace-nowrap`, `h: 28px`).
 - **Verifikasi**: `tests/test_akun_saya.py` + `tests/test_security_sqli.py` **11/11 PASS** (`Ran 11 tests in 1.783s`, SQLite fallback), verifikasi Playwright E2E `1440x900` PASS (`AI_CARDS_COUNT: 3`, `HAS_RAW_STARS: False`, `PAGE_ERRORS: []`, `CLEANED_TEST_ROWS` tuntas), dan inspeksi visual screenshot `e2e_fix_results.png` bersih.
+
+### [2026-12-23] Sinkronisasi Dataset & Evaluasi Bab IV pasca `git pull` (`7d797bc` — DASS `S2`)
+- **Sinkronisasi `evaluation/build_dataset.py`**: Menyesuaikan profil `MHS-16`, `MHS-17`, dan `MHS-25` dari jenjang `S1` menjadi `S2` agar selaras dengan pembaruan syarat `Dexa Award Science Scholarship (DASS)` (`S2`) di `main.py` (`7d797bc`).
+- **Eksekusi Ulang Pipeline Evaluasi & Grafik**: Menjalankan ulang `build_dataset.py`, `evaluate_methods.py`, dan `plot_charts.py` pada `40` profil (`480` pasangan uji: `Positif=79`, `Negatif=401`), dengan hasil `Hybrid 1 (Filtering-First 60:40)` mencapai `Accuracy 99.17%`, `Precision 100.00%`, `Recall 94.94%`, `F1-Score 97.40%`, `P@3 67.74%`, `MAE 5.79`, `RMSE 10.48`, dan `Latensi 21.98 ms`.
+- **Regenerasi Dokumen Bab IV**: Memperbarui `docs/Dokumentasi_Evaluasi_Madania_Bab_IV.docx` via `evaluation/build_bab4_docx.py` serta menyinkronkan angka pada `docs/EVALUASI_4_METODE_BAB_IV_MADANIA.md` dan `docs/TESTING_REPORT.md`.

@@ -593,3 +593,20 @@ Keterangan singkat: **Sangat** = Sangat Direkomendasikan; **Lolos** = Lolos Syar
     - `PAGE_ERRORS: []` *(hanya 401 awal `/api/auth/me` sebelum login dan 404 resource non-kritis)*; seluruh baris riwayat uji `Madania Uji*` dibersihkan dari `scholarai.db` (`CLEANED_TEST_ROWS: 4` + `1`).
 - **Sisa Di Luar Bagian Madania**: Item `REV-S1..S4` milik Salma (`landing.html`, tombol `KIP/Afirmasi`, visibilitas proposal `S1` DASS, Tab TF-IDF) belum diubah sesuai pembagian tugas di `docs/RENCANA_REVISI_MADANIA_SALMA.md`.
 - **Status**: **PASS**.
+
+---
+
+## 35. Re-Run Pipeline Evaluasi 4 Metode & Regenerasi Dokumen Bab IV pasca `7d797bc` (2026-12-23)
+
+- **Latar Belakang**: Setelah `git pull` (`7d797bc`) mengubah syarat jenjang `Dexa Award Science Scholarship (DASS)` di `main.py` menjadi `S2`, profil uji `MHS-16`, `MHS-17`, dan `MHS-25` di `evaluation/build_dataset.py` disinkronkan ke `S2`.
+- **Perintah & Hasil Eksekusi**:
+  1. `python d:\TA\evaluation\build_dataset.py`: **PASS** — `40 profil, 480 pasangan uji (Positif=79, Negatif=401)`.
+  2. `python d:\TA\evaluation\evaluate_methods.py`: **PASS** (`exit code 0`) — Ringkasan metrik terbaru:
+     - `Rule-Based Filtering Only`: `TP=79, FP=18, TN=383, FN=0 | Acc=96.25% | Prec=81.44% | Rec=100.00% | Spec=95.51% | F1=89.77% | P@3=66.67% | R@3=88.12% | P@5=50.32% | R@5=99.46% | MRR=1.0000 | MAE=14.30 | RMSE=19.52 | Lat=1.71ms (P95=2.48ms) | Div=12/12 (100.0%) | Entropy=0.9615`
+     - `TF-IDF Cosine Similarity Only`: `TP=61, FP=52, TN=349, FN=18 | Acc=85.42% | Prec=53.98% | Rec=77.22% | Spec=87.03% | F1=63.54% | P@3=55.91% | R@3=73.87% | P@5=42.58% | R@5=90.48% | MRR=0.9366 | MAE=45.62 | RMSE=50.19 | Lat=72.28ms (P95=276.14ms) | Div=11/12 (91.67%) | Entropy=0.9403`
+     - `Hybrid 1 (Filtering-First 60:40)`: `TP=75, FP=0, TN=401, FN=4 | Acc=99.17% | Prec=100.00% | Rec=94.94% | Spec=100.00% | F1=97.40% | P@3=67.74% | R@3=89.19% | P@5=50.32% | R@5=99.46% | MRR=1.0000 | MAE=5.79 | RMSE=10.48 | Lat=21.98ms (P95=29.27ms) | Div=12/12 (100.0%) | Entropy=0.9644`
+     - `Hybrid 2 (Cosine-First 40:60)`: `TP=61, FP=0, TN=401, FN=18 | Acc=96.25% | Prec=100.00% | Rec=77.22% | Spec=100.00% | F1=87.14% | P@3=59.14% | R@3=77.90% | P@5=46.45% | R@5=94.95% | MRR=0.9382 | MAE=22.17 | RMSE=27.09 | Lat=37.15ms (P95=49.78ms) | Div=11/12 (91.67%) | Entropy=0.8843`
+     - Kalibrasi `Hybrid 1`: Ketat Produksi (`>=75%`, `TP=54, FP=0, TN=401, FN=25, Acc=94.79%, Prec=100.00%, Rec=68.35%, F1=81.20%`); Terkalibrasi (`>=68%`, `TP=75, FP=0, TN=401, FN=4, Acc=99.17%, Prec=100.00%, Rec=94.94%, F1=97.40%`); Longgar (`>=60%`, `TP=79, FP=18, TN=383, FN=0, Acc=96.25%, Prec=81.44%, Rec=100.00%, F1=89.77%`).
+  3. `python d:\TA\evaluation\plot_charts.py`: **PASS** — 3 grafik PNG (`chart_01`, `chart_02`, `chart_03`) di `evaluation/charts/` diperbarui.
+  4. `python d:\TA\evaluation\build_bab4_docx.py`: **PASS** — `docs/Dokumentasi_Evaluasi_Madania_Bab_IV.docx` ter-generate (`379,596 bytes`).
+- **Status**: **PASS**.

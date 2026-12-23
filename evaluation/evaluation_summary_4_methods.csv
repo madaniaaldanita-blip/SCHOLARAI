@@ -1,5 +1,5 @@
 ﻿method_code,method_name,TP,FP,TN,FN,accuracy_pct,precision_pct,recall_pct,specificity_pct,f1_score_pct,precision_at_3_pct,recall_at_3_pct,precision_at_5_pct,recall_at_5_pct,mrr,mae_100,rmse_100,mae_01,rmse_01,avg_latency_ms,p95_latency_ms,diversity_coverage_pct,diversity_unique_top3,diversity_entropy_norm
-M1_Rule_Based_Only,Rule-Based Filtering Only,82,18,380,0,96.25,82.0,100.0,95.48,90.11,67.71,88.49,50.62,99.48,1.0,14.95,20.3,0.1495,0.203,1.58,2.42,100.0,12,0.9582
-M2_TFIDF_Cosine_Only,TF-IDF Cosine Similarity Only,63,50,348,19,85.62,55.75,76.83,87.44,64.62,56.25,73.65,43.12,90.78,0.9385,46.93,51.19,0.4693,0.5119,66.76,234.23,91.67,11,0.9403
-M3_Hybrid_1_Filtering_First,Hybrid 1 (Filtering-First 60:40),77,0,398,5,98.96,100.0,93.9,100.0,96.86,68.75,89.53,50.62,99.48,1.0,5.79,10.48,0.0579,0.1048,17.48,22.76,100.0,12,0.9608
-M4_Hybrid_2_Cosine_First,Hybrid 2 (Cosine-First 40:60),63,0,398,19,96.04,100.0,76.83,100.0,86.9,60.42,78.59,46.88,95.1,0.9401,22.65,27.44,0.2265,0.2744,33.02,42.24,91.67,11,0.8869
+M1_Rule_Based_Only,Rule-Based Filtering Only,79,18,383,0,96.25,81.44,100.0,95.51,89.77,66.67,88.12,50.32,99.46,1.0,14.3,19.52,0.143,0.1952,1.71,2.48,100.0,12,0.9615
+M2_TFIDF_Cosine_Only,TF-IDF Cosine Similarity Only,61,52,349,18,85.42,53.98,77.22,87.03,63.54,55.91,73.87,42.58,90.48,0.9366,45.62,50.19,0.4562,0.5019,72.28,276.14,91.67,11,0.9403
+M3_Hybrid_1_Filtering_First,Hybrid 1 (Filtering-First 60:40),75,0,401,4,99.17,100.0,94.94,100.0,97.4,67.74,89.19,50.32,99.46,1.0,5.79,10.48,0.0579,0.1048,21.98,29.27,100.0,12,0.9644
+M4_Hybrid_2_Cosine_First,Hybrid 2 (Cosine-First 40:60),61,0,401,18,96.25,100.0,77.22,100.0,87.14,59.14,77.9,46.45,94.95,0.9382,22.17,27.09,0.2217,0.2709,37.15,49.78,91.67,11,0.8843
