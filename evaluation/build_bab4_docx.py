@@ -287,23 +287,23 @@ def build_docx():
     add_bullet(
         doc,
         "1. Mengapa Rule-Based Filtering Only kurang memadai: ",
-        "Meski cepat (1,44 ms) dan Recall administrasi 100%, metode ini menghasilkan 18 False Positive (Precision 82,00%) dan MAE 14,95 karena tetap meloloskan mahasiswa dengan skor 100% walaupun draf esai kosong atau melenceng jauh dari topik beasiswa.",
+        "Meskipun cepat (1,71 ms) dan Recall administrasi mencapai 100%, metode ini menghasilkan 18 False Positive (Precision 81,44%) dengan MAE 14,30 karena tetap meloloskan mahasiswa dengan skor 100 walaupun draf esainya kosong atau topiknya tidak sesuai dengan beasiswa.",
     )
     add_bullet(
         doc,
-        "2. Mengapa TF-IDF Cosine Similarity Only berisiko tinggi: ",
-        "Tanpa filter syarat resmi, metode ini menghasilkan 50 False Positive (Precision hanya 55,75%, MAE 46,93) karena mahasiswa ber-IPK rendah, salah jenjang (Vokasi vs S1), atau sedang menerima beasiswa lain tetap direkomendasikan hanya karena esainya memuat kata kunci. Selain itu terjadi 19 False Negative pada program non-esai (Djarum, BCA Finance, BSI Inspirasi).",
+        "2. Keterbatasan TF-IDF Cosine Similarity Only: ",
+        "Tanpa penyaringan syarat resmi, metode ini menghasilkan 52 False Positive (Precision 53,98%, MAE 45,62) karena mahasiswa dengan IPK di bawah batas, jenjang berbeda, atau sedang menerima beasiswa lain tetap direkomendasikan hanya karena esainya memuat kata kunci yang mirip. Sebaliknya, terjadi 18 False Negative pada program non-esai (Djarum Plus, BCA Finance, BSI Inspirasi).",
     )
     add_bullet(
         doc,
-        "3. Mengapa Hybrid 1 (Filtering-First 60:40) paling unggul dibanding Hybrid 2 (Cosine-First): ",
-        "Hybrid 1 meraih Accuracy tertinggi (98,96%), Precision 100% (FP=0), F1-Score tertinggi (96,86%), P@3 tertinggi (68,75%), R@3 tertinggi (89,53%), serta MAE (5,69) dan RMSE (10,32) terendah dengan latensi ringan 16,44 ms dan Diversity 12/12 (entropi 0,9608). Sebaliknya, membalik alur menjadi Cosine-First (Hybrid 2) menjatuhkan program non-esai dari prioritas awal sehingga memicu 19 False Negative (Recall turun ke 76,83%, MAE naik ke 22,65, dan keragaman turun ke 11/12).",
+        "3. Keunggulan Hybrid 1 (Filtering-First 60:40) dibanding Hybrid 2 (Cosine-First): ",
+        "Hybrid 1 memperoleh Accuracy tertinggi (99,17%), Precision 100% (FP=0), F1-Score tertinggi (97,40%), P@3 tertinggi (67,74%), R@3 tertinggi (89,19%), serta MAE (5,79) dan RMSE (10,48) terendah dengan latensi 21,98 ms dan Diversity 12/12 (entropi 0,9644). Ketika alur dibalik menjadi Cosine-First (Hybrid 2), program non-esai tergeser dari prioritas awal sehingga memicu 18 False Negative (Recall turun ke 77,22%, MAE naik ke 22,17, dan keragaman turun ke 11/12).",
     )
 
     add_callout(
         doc,
-        "KLARIFIKASI TEGAS MAKNA SKOR PERSENTASE (%) DI BAB IV & SIDANG",
-        "Angka persentase pada kartu hasil rekomendasi (misal 61%, 78,2%, atau 81,7%) adalah SKOR KESESUAIAN / KELAYAKAN PROFIL terhadap syarat administratif resmi (60%) dan relevansi kata kunci draf esai (40%), BUKAN persentase peluang atau kepastian diterima 100% oleh penyelenggara. Keputusan kelulusan akhir tetap bergantung pada kuota, verifikasi berkas asli, dan tahap seleksi wawancara masing-masing penyelenggara.",
+        "Catatan Makna Skor Rekomendasi & Tampilan Antarmuka",
+        "Pada proses perhitungan internal, sistem menggunakan skor hybrid skala 0–100 (gabungan 60% kecocokan syarat terstruktur dan 40% kemiripan teks TF-IDF esai) untuk mengurutkan peringkat serta mengevaluasi metrik MAE dan RMSE. Pada tampilan web bagi mahasiswa, angka persentase tersebut tidak ditampilkan dan diringkas menjadi rasio pemenuhan syarat (format X/Y, misalnya 6/6) agar pengguna memahami bahwa hasil rekomendasi menunjukkan tingkat kesesuaian profil terhadap kriteria, bukan jaminan lolos seleksi.",
         bg_hex="F0FDF4",
     )
 

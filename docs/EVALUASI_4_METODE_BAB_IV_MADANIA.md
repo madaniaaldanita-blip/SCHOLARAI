@@ -74,8 +74,8 @@ Seluruh eksperimen dijalankan secara terisolasi pada SQLite in-memory melalui [e
 5. **Temuan Kalibrasi Ambang Produksi:**  
    Pada ambang produksi saat ini (`>= 75%` untuk label *Sangat Direkomendasikan*, setara `TF-IDF >= 37.5%`), *Precision* tetap `100.00%` tetapi *Recall* berada di `68.35%` (`F1 = 81.20%`) karena esai pendek alami mahasiswa cenderung meraih kemiripan `TF-IDF` di rentang `20%–36%` (`Hybrid Score 68%–74.7%`). Oleh karena itu, temuan empiris ini merekomendasikan kalibrasi ambang atau perluasan kamus sinonim kata kunci esai ke depan.
 
-### 4.2 Penegasan Makna Skor Persentase (`%`)
-Nilai persentase akhir (seperti `61%`, `78.2%`, atau `81.7%`) pada kartu rekomendasi SCHOLARAI merepresentasikan **Skor Kesesuaian (*Suitability / Match Score*)** profil mahasiswa terhadap persyaratan administratif resmi (`60%`) dan relevansi kata kunci draf esai (`40%`), **bukan probabilitas atau jaminan kelulusan mutlak (`100%` diterima)** oleh penyelenggara. Keputusan penerimaan akhir tetap bergantung pada kuota, tahapan wawancara, verifikasi berkas asli, serta kebijakan internal masing-masing lembaga pemberi beasiswa.
+### 4.2 Makna Skor Sistem & Penyajian ke Pengguna
+Pada tahap komputasi internal, skor hybrid skala `0–100` (bobot `60%` kesesuaian syarat terstruktur dan `40%` kemiripan teks TF-IDF esai) digunakan untuk mengurutkan peringkat beasiswa serta menghitung error prediksi (`MAE` dan `RMSE`) pada pengujian Bab IV. Sementara itu, pada antarmuka web SCHOLARAI, nilai persentase tersebut tidak ditampilkan langsung kepada pengguna dan diringkas dalam bentuk rasio pemenuhan syarat (`X/Y`, misalnya `6/6` atau `5/6`). Penyajian ini menegaskan bahwa rekomendasi yang muncul menggambarkan tingkat kecocokan profil terhadap persyaratan resmi dan relevansi draf esai, bukan kepastian diterima oleh penyelenggara beasiswa, karena hasil seleksi akhir tetap bergantung pada kuota, verifikasi berkas asli, dan wawancara.
 
 ---
 
